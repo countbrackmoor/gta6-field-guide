@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 Field Guide · gorgon.live</title>
+<meta name="description" content="Fan field guide for GTA 6: RDR2-style controls, Focus, inventory, Criminal Profile, wanted heat and robberies, with PlayStation / Xbox and control-scheme toggles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd36e'/%3E%3Cstop offset='1' stop-color='%23ff4fa3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='%23241046'/%3E%3Ccircle cx='16' cy='17' r='9' fill='url(%23g)'/%3E%3Crect x='4' y='19' width='24' height='1.6' fill='%23241046'/%3E%3Crect x='4' y='22.4' width='24' height='2' fill='%23241046'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* GTA 6 Field Guide — synthwave beach.
+   Sunset sky, striped sun, palm silhouettes; everything breathes slowly. */
+:root {
+  --bg: #160a2c; --bg2: #0d0619;
+  --panel: rgba(40,17,70,0.82); --panel2: rgba(56,24,96,0.78);
+  --line: #4d2a7e; --line2: #3a2066;
+  --text: #FBF2FF; --muted: #D3BFEC; --dim: #B9A1DC;
+  --pink: #FF4FA3; --cyan: #3FE3FF; --sun: #FFA05C; --gold: #FFD36E;
+  --pinkrgb: 255,79,163; --cyanrgb: 63,227,255; --sunrgb: 255,160,92;
+  --v: #3FE3FF; --r: #FFC15C; --u: #FF8AC9;
+  --chip-bg: #2b1452; --chip-line: #7046b8;
+  --f-head: 'Orbitron', 'Space Grotesk', sans-serif;
+  --f-ui: 'Space Grotesk', system-ui, sans-serif;
+  --f-body: 'Inter', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 150px; }
+body {
+  margin: 0; color: var(--text); font: 15px/1.5 var(--f-body);
+  background:
+    radial-gradient(900px 420px at 15% 0%, rgba(255,79,163,0.14), transparent 70%),
+    radial-gradient(800px 380px at 90% 20%, rgba(63,227,255,0.08), transparent 70%),
+    linear-gradient(180deg, #1d0c3a 0%, var(--bg) 35%, var(--bg2) 100%);
+  background-color: var(--bg);
+}
+a { color: var(--cyan); }
+::selection { background: rgba(var(--pinkrgb), 0.4); }
+
+/* ── Breathing ── */
+@keyframes breathe { 0%,100% { opacity: .55; -webkit-transform: scale(.97); transform: scale(.97); } 50% { opacity: 1; -webkit-transform: scale(1.04); transform: scale(1.04); } }
+@keyframes title-glow {
+  0%,100% { text-shadow: 0 0 10px rgba(var(--pinkrgb),.55), 0 0 26px rgba(var(--pinkrgb),.25), 0 3px 0 rgba(60,12,90,.55); }
+  50%     { text-shadow: 0 0 18px rgba(var(--pinkrgb),.95), 0 0 48px rgba(var(--pinkrgb),.55), 0 0 80px rgba(var(--sunrgb),.35), 0 3px 0 rgba(60,12,90,.55); }
+}
+@keyframes line-glow { 0%,100% { opacity: .45; box-shadow: 0 0 6px rgba(var(--pinkrgb),.5); } 50% { opacity: 1; box-shadow: 0 0 16px rgba(var(--pinkrgb),1); } }
+@keyframes btn-glow { 0%,100% { box-shadow: 0 0 10px rgba(var(--pinkrgb),.35); } 50% { box-shadow: 0 0 22px rgba(var(--pinkrgb),.8); } }
+@keyframes card-glow { 0%,100% { box-shadow: 0 0 0 1px rgba(255,79,163,.06), 0 10px 36px rgba(122,60,255,.14); } 50% { box-shadow: 0 0 0 1px rgba(255,79,163,.16), 0 10px 44px rgba(255,79,163,.20); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* ── Hero scene ── */
+.hero { position: relative; min-height: 440px; overflow: hidden; display: flex; align-items: flex-end; }
+.hero svg.scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+.hero .halo { -webkit-transform-origin: 840px 262px; transform-origin: 840px 262px; transform-box: view-box; animation: breathe 6s ease-in-out infinite; }
+.hero .palms-back { animation: sway 9s ease-in-out infinite; -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; }
+@keyframes sway { 0%,100% { -webkit-transform: translate3d(0,0,0); transform: translate3d(0,0,0); } 50% { -webkit-transform: translate3d(4px,0,0); transform: translate3d(4px,0,0); } }
+.hero-copy { position: relative; width: 100%; max-width: 1180px; margin: 0 auto; padding: 120px 20px 34px; }
+.eyebrow { font: 700 12px/1 var(--f-ui); letter-spacing: .22em; text-transform: uppercase; color: #fff; opacity: .92; text-shadow: 0 1px 8px rgba(60,10,80,.6); }
+.hero h1 { margin: 12px 0 10px; font: 900 clamp(34px, 6.4vw, 64px)/1.02 var(--f-head); letter-spacing: .02em; color: #fff; animation: title-glow 5s ease-in-out infinite; }
+.hero p.sub { margin: 0; max-width: 640px; font-size: 16px; color: #fff; text-shadow: 0 1px 10px rgba(50,8,70,.75); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.legend .lbl { font: 700 11px/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: .85; margin-right: 2px; }
+.legend .badge { background: rgba(22,10,44,.72); }
+
+/* ── Sticky control bar ── */
+.topbar {
+  position: -webkit-sticky; position: sticky; top: 0; z-index: 50;
+  background: rgba(20,9,40,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--pink), var(--sun), var(--cyan), transparent); animation: line-glow 5s ease-in-out infinite; }
+.tb-inner { max-width: 1180px; margin: 0 auto; padding: 10px 20px 8px; display: flex; flex-direction: column; gap: 8px; }
+.ctls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.ctl { display: flex; align-items: center; gap: 10px; }
+.ctl-lbl { font: 700 11px/1.2 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: rgba(40,17,70,.9); }
+.seg button { -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--muted); font: 600 13px/1 var(--f-ui); padding: 0 14px; min-height: 38px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.seg button:focus-visible, .toc a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.seg button[aria-pressed="true"] { background: linear-gradient(180deg, #ff6db5, var(--pink)); color: #22062e; animation: btn-glow 4.5s ease-in-out infinite; }
+.scheme-note { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.scheme-note:empty { display: none; }
+.scheme-note b { color: #fff; }
+.toc { display: flex; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -6px; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: 0 0 auto; text-decoration: none; color: var(--muted); font: 500 13px/1 var(--f-body); padding: 9px 10px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.toc a:hover, .toc a.on { color: #fff; border-color: var(--line); background: var(--panel); }
+
+/* ── Sections ── */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 72px; }
+.section { padding-top: 44px; }
+.sec-head h2 { position: relative; display: inline-block; margin: 0 0 16px; font: 700 21px/1.2 var(--f-head); letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+.sec-head h2 .num { color: var(--pink); margin-right: 12px; font-size: .78em; }
+.sec-head h2::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 64px; height: 2px; background: linear-gradient(90deg, var(--pink), var(--sun)); animation: line-glow 5s ease-in-out infinite; }
+.intro { color: var(--muted); margin: 8px 0 18px; max-width: 760px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.card { position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; animation: card-glow 7s ease-in-out infinite; }
+.card.wide { grid-column: 1 / -1; }
+.card h3 { margin: 0 0 8px; font: 700 18px/1.25 var(--f-ui); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* Control rows */
+.row { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line2); }
+.row:first-child { border-top: 0; }
+.row .keys { flex: 0 0 132px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.row .act { min-width: 0; font-size: 14px; line-height: 1.4; }
+.row.changed .keys .chip { border-color: var(--sun); }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 7px; background: var(--chip-bg); border: 1px solid var(--chip-line); color: #fff; font: 600 12.5px/1 var(--f-ui); white-space: nowrap; vertical-align: middle; }
+.chip.face { padding: 0; border-radius: 50%; font-size: 13px; }
+.chip.ps-cross { color: #9cc0ff; } .chip.ps-circle { color: #ff8f8f; } .chip.ps-square { color: #f6b0ea; } .chip.ps-triangle { color: #7fe8cb; }
+.chip.xb-a { color: #8de67c; } .chip.xb-b { color: #ff8080; } .chip.xb-x { color: #78bcff; } .chip.xb-y { color: #ffd75c; }
+.chip.lbl { color: var(--text); }
+.mod { font: 700 10.5px/1 var(--f-body); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+.plus { color: var(--dim); font-size: 12px; }
+.inline .chip { height: 22px; min-width: 22px; font-size: 11.5px; padding: 0 6px; margin: 0 1px; }
+.inline .chip.face { padding: 0; }
+
+.badge { display: inline-flex; align-items: center; font: 700 9.5px/1 var(--f-body); letter-spacing: .09em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; vertical-align: 1px; margin-left: 6px; }
+.badge.v { color: var(--v); } .badge.r { color: var(--r); } .badge.u { color: var(--u); }
+.legend .badge { margin: 0; font-size: 11px; padding: 6px 10px; }
+
+ul.notes { list-style: none; margin: 6px 0 0; padding: 0; }
+ul.notes li { position: relative; padding: 6px 0 6px 16px; font-size: 14px; line-height: 1.45; }
+ul.notes li::before { content: ''; position: absolute; left: 2px; top: 13px; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 8px rgba(var(--pinkrgb), .9); }
+ul.notes li b { color: #fff; }
+ol.steps { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line2); font-size: 14px; line-height: 1.45; }
+ol.steps li:first-child { border-top: 0; }
+ol.steps li::before { content: counter(s); flex: 0 0 28px; height: 26px; border-radius: 7px; background: var(--chip-bg); border: 1px solid var(--chip-line); display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--f-ui); color: var(--sun); }
+
+.ladder { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 6px; }
+.ladder div { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.ladder .sw { flex: 0 0 14px; height: 14px; border-radius: 4px; }
+.ladder .nm { flex: 0 0 116px; font: 700 15px/1.2 var(--f-ui); color: #fff; }
+.ladder .ds { color: var(--muted); min-width: 0; }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 600px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+.stat { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--panel2); }
+.stat .ic { width: 30px; height: 30px; margin-bottom: 6px; display: block; }
+.stat .ttl { font: 700 15px/1.2 var(--f-ui); color: #fff; }
+.stat .ds { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+.target .tier { font: 700 11px/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+.target .take { display: inline-block; margin: 2px 0 8px; font: 600 13px/1.3 var(--f-ui); color: var(--sun); }
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; line-height: 1.6; }
+@media (max-width: 600px) {
+  .hero { min-height: 400px; }
+  .hero-copy { padding-top: 96px; }
+  .row .keys { flex-basis: 112px; }
+  .ctl { width: 100%; justify-content: space-between; }
+  .seg button { padding: 0 11px; font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3a1b7c"/>
+        <stop offset=".38" stop-color="#9d3aae"/>
+        <stop offset=".62" stop-color="#e9469d"/>
+        <stop offset=".8" stop-color="#ff6f8e"/>
+        <stop offset="1" stop-color="#ff9e6c"/>
+      </linearGradient>
+      <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe58a"/>
+        <stop offset=".55" stop-color="#ffa05c"/>
+        <stop offset="1" stop-color="#ff4fa3"/>
+      </linearGradient>
+      <radialGradient id="haloG" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffd36e" stop-opacity=".55"/>
+        <stop offset=".55" stop-color="#ff4fa3" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#ff4fa3" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7a2a8f"/>
+        <stop offset="1" stop-color="#1d0c3a"/>
+      </linearGradient>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset=".55" stop-color="#160a2c" stop-opacity="0"/>
+        <stop offset="1" stop-color="#160a2c" stop-opacity=".92"/>
+      </linearGradient>
+      <mask id="sunCut">
+        <rect x="0" y="0" width="1200" height="440" fill="#fff"/>
+        <rect x="0" y="236" width="1200" height="4" fill="#000"/>
+        <rect x="0" y="250" width="1200" height="6" fill="#000"/>
+        <rect x="0" y="266" width="1200" height="8" fill="#000"/>
+        <rect x="0" y="284" width="1200" height="10" fill="#000"/>
+      </mask>
+      <path id="leaf" d="M0 0 C 26 -24, 74 -30, 118 -8 C 96 -12, 84 -8, 74 -2 C 62 -10, 50 -8, 40 0 C 30 -6, 16 -4, 0 0 Z"/>
+      <g id="palm">
+        <path d="M-7 0 C -4 -60, 2 -126, 16 -196 L 24 -194 C 12 -126, 8 -60, 7 0 Z"/>
+        <g transform="translate(20 -196)">
+          <use href="#leaf" transform="rotate(-24)"/>
+          <use href="#leaf" transform="rotate(8)"/>
+          <use href="#leaf" transform="rotate(38) scale(.9)"/>
+          <use href="#leaf" transform="rotate(-62) scale(.75)"/>
+          <use href="#leaf" transform="scale(-1 1) rotate(-20)"/>
+          <use href="#leaf" transform="scale(-1 1) rotate(12)"/>
+          <use href="#leaf" transform="scale(-1 1) rotate(42) scale(.9)"/>
+          <use href="#leaf" transform="scale(-1 1) rotate(-58) scale(.75)"/>
+        </g>
+      </g>
+    </defs>
+    <rect width="1200" height="440" fill="url(#sky)"/>
+    <circle class="halo" cx="840" cy="262" r="250" fill="url(#haloG)"/>
+    <circle cx="840" cy="262" r="140" fill="url(#sunG)" mask="url(#sunCut)"/>
+    <rect y="300" width="1200" height="140" fill="url(#sea)"/>
+    <g fill="#ffb36e" opacity=".55">
+      <rect x="760" y="310" width="160" height="3" rx="1.5"/>
+      <rect x="785" y="324" width="110" height="3" rx="1.5"/>
+      <rect x="805" y="338" width="70" height="2.5" rx="1.25"/>
+      <rect x="822" y="351" width="36" height="2" rx="1"/>
+    </g>
+    <g class="palms-back" fill="#7a1f78" opacity=".55">
+      <use href="#palm" transform="translate(300 360) scale(1.05)"/>
+      <use href="#palm" transform="translate(640 364) scale(-.9 .9)"/>
+      <use href="#palm" transform="translate(70 380) scale(.8)"/>
+    </g>
+    <g fill="#4a0f5a" opacity=".88">
+      <use href="#palm" transform="translate(110 446) scale(1.45)"/>
+      <use href="#palm" transform="translate(1100 448) scale(-1.5 1.5)"/>
+      <use href="#palm" transform="translate(1010 440) scale(-1.05 1.05)"/>
+    </g>
+    <rect width="1200" height="440" fill="url(#fade)"/>
+  </svg>
+  <div class="hero-copy">
+    <div class="eyebrow">Fan field guide · Leonida</div>
+    <h1>GTA 6 Field Guide</h1>
+    <p class="sub">Controls and systems for playing GTA 6 the Red Dead way: Focus, a car that works like your horse, a body to keep in shape, a reputation that sticks, and robberies that pay best when nobody sees you.</p>
+    <div class="legend">
+      <span class="lbl">Confidence</span>
+      <span class="badge v">Verified</span>
+      <span class="badge r">Reported · one source</span>
+      <span class="badge u">Unverified · test it</span>
+    </div>
+  </div>
+</header>
+
+<div class="topbar" id="topbar">
+  <div class="tb-inner">
+    <div class="ctls">
+      <div class="ctl">
+        <span class="ctl-lbl" id="lbl-plat">Controller</span>
+        <div class="seg" role="group" aria-labelledby="lbl-plat">
+          <button type="button" data-plat="ps" aria-pressed="true">PlayStation</button>
+          <button type="button" data-plat="xb" aria-pressed="false">Xbox</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="ctl-lbl" id="lbl-scheme">Control scheme</span>
+        <div class="seg" role="group" aria-labelledby="lbl-scheme">
+          <button type="button" data-scheme="default" aria-pressed="true">Default</button>
+          <button type="button" data-scheme="classic" aria-pressed="false">Classic</button>
+          <button type="button" data-scheme="left" aria-pressed="false">Left-handed</button>
+        </div>
+      </div>
+    </div>
+    <div class="scheme-note" id="schemeNote" aria-live="polite"></div>
+    <nav class="toc" id="toc" aria-label="Sections"></nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <main id="guide"></main>
+  <footer>
+    Unofficial fan reference. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Change your scheme in game under Settings › Control Scheme; Default, Classic and Left-handed are the three presets, and buttons can't be rebound on console.
+    Confidence badges reflect what post-launch guides, the in-game settings screens and in-game tips confirm. Anything marked reported or unverified is worth testing yourself.
+    <br>Sources: allthings.how, gtabase, PC Gamer, GameSpot, gta6bible, Beebom, Insider Gaming, gamerfuzion, vulkk, AlcastHQ, Neon Lights Media, meowdb, IGN, Hazard (YouTube), keengamer, gamerblurb, Destructoid, TweakTown and others.
+  </footer>
+</div>
+
+<script src="../nav.js" onerror="this.remove()"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ═══════ STORAGE (schema-versioned) ═══════
+  var KEY = 'gta6-field-guide';
+  var SCHEMA = 1;
+  function load() {
+    var d = { schema: SCHEMA, platform: 'ps', scheme: 'default' };
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!raw || typeof raw !== 'object') return d;
+      // Migrations: bump SCHEMA and translate older shapes here.
+      if (raw.platform === 'ps' || raw.platform === 'xb') d.platform = raw.platform;
+      if (raw.scheme === 'default' || raw.scheme === 'classic' || raw.scheme === 'left') d.scheme = raw.scheme;
+      return d;
+    } catch (e) { return d; }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var state = load();
+
+  // ═══════ BUTTONS ═══════
+  var BTN = {
+    cross:    { ps: '✕', xb: 'A', face: ['ps-cross', 'xb-a'], nm: ['Cross', 'A'] },
+    circle:   { ps: '○', xb: 'B', face: ['ps-circle', 'xb-b'], nm: ['Circle', 'B'] },
+    square:   { ps: '□', xb: 'X', face: ['ps-square', 'xb-x'], nm: ['Square', 'X'] },
+    triangle: { ps: '△', xb: 'Y', face: ['ps-triangle', 'xb-y'], nm: ['Triangle', 'Y'] },
+    l1: { ps: 'L1', xb: 'LB' }, r1: { ps: 'R1', xb: 'RB' },
+    l2: { ps: 'L2', xb: 'LT' }, r2: { ps: 'R2', xb: 'RT' },
+    l3: { ps: 'L3', xb: 'LS' }, r3: { ps: 'R3', xb: 'RS' },
+    up: { ps: 'D-pad ↑', xb: 'D-pad ↑' }, down: { ps: 'D-pad ↓', xb: 'D-pad ↓' },
+    left: { ps: 'D-pad ←', xb: 'D-pad ←' }, right: { ps: 'D-pad →', xb: 'D-pad →' },
+    touchpad: { ps: 'Touchpad', xb: 'View' }, options: { ps: 'Options', xb: 'Menu' },
+    lstick: { ps: 'Left stick', xb: 'Left stick' }, rstick: { ps: 'Right stick', xb: 'Right stick' }
+  };
+  // Left-handed mirrors sticks, bumpers and triggers; face buttons and D-pad stay put.
+  var MIRROR = { l1: 'r1', r1: 'l1', l2: 'r2', r2: 'l2', l3: 'r3', r3: 'l3', lstick: 'rstick', rstick: 'lstick' };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function chip(tok) {
+    if (state.scheme === 'left' && MIRROR[tok]) tok = MIRROR[tok];
+    var b = BTN[tok];
+    if (!b) return esc('{' + tok + '}');
+    var i = state.platform === 'ps' ? 0 : 1;
+    var label = i === 0 ? b.ps : b.xb;
+    if (b.face) return '<span class="chip face ' + b.face[i] + '" title="' + b.nm[i] + '">' + esc(label) + '</span>';
+    return '<span class="chip">' + esc(label) + '</span>';
+  }
+  function rich(s) {
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/\*(.+?)\*/g, '<i>$1</i>')
+      .replace(/\{([a-z0-9]+)\}/g, function (_, t) { return chip(t); })
+      .replace(/\[([^\]]+)\]/g, '<span class="mod">$1</span>');
+  }
+  function badge(c) {
+    return c === 'r' ? '<span class="badge r">Reported</span>'
+         : c === 'u' ? '<span class="badge u">Unverified</span>'
+         : c === 'v' ? '<span class="badge v">Verified</span>' : '';
+  }
+
+  // ═══════ CONTENT ═══════
+  // rows: { k: keys, a: action, c: conf, cl: Classic keys (only where guides list a Classic change) }
+  // notes: [text, conf]   conf: 'v' verified | 'r' reported | 'u' unverified
+  function R(k, a, c, cl) { return { k: k, a: a, c: c, cl: cl }; }
+
+  var SECTIONS = [
+    { id: 'controls', title: 'Core controls', nav: 'Controls', cards: [
+      { title: 'On foot', conf: 'v', rows: [
+        R('{l3}', 'Run · press again to sprint', null, '{cross}'),
+        R('{cross}', 'Jump / climb', null, '{square}'),
+        R('{circle}', 'Crouch', null, '{l3}'),
+        R('{square}', 'Melee', null, '{circle}'),
+        R('{triangle}', 'Interact'),
+        R('{l2}', 'Aim · hold on a person to talk'),
+        R('{r2}', 'Shoot'),
+        R('{r1}', 'Cover'),
+        R('{l1}', 'Holster · hold for the loadout wheel'),
+        R('{r3}', 'Look behind'),
+        R('{l3}<+>{r3}', '**Focus** (click both sticks)')
+      ], notes: [
+        ['Default and Left-handed put Run on a stick click, RDR2\'s layout. Classic puts it back on the bottom face button, GTA 5 style.']
+      ]},
+      { title: 'D-pad and menus', conf: 'v', rows: [
+        R('{up}', 'Phone · hold: WAINK app'),
+        R('{left}', 'Radio · hold: radio menu'),
+        R('{down}', 'Objective / minimap · hold: quick navigation'),
+        R('{right}', 'Detonate explosives · hold: **Partner menu**'),
+        R('{touchpad}', 'Map'),
+        R('{options}', 'Pause')
+      ], notes: [
+        ['A **tap** of {right} detonates explosives, so hold it when you want the partner menu.']
+      ]},
+      { title: 'Aiming & gunplay', conf: 'v', rows: [
+        R('{l2} / {r2}', 'Aim / shoot'),
+        R('{left}', 'Switch shoulder while aiming'),
+        R('{up} {down}', 'Scope zoom in / out'),
+        R('{r3}', 'Zoom / throw arc'),
+        R('{triangle}', 'Quick-swap weapon while aiming'),
+        R('{square} [up close]', '**Pistol whip** with a gun in hand · knocks them out')
+      ], notes: [
+        ['Shots to an arm or leg take people down without killing them, and a good shot can knock the gun out of their hand.'],
+        ['Cover supports blind-fire, and bullets visibly punch through walls.', 'r'],
+        ['Clicking {r3} with an optic snaps to a first-person sight view.', 'u']
+      ]},
+      { title: 'Melee', conf: 'v', rows: [
+        R('{square}', 'Punch / kick', null, '{circle}'),
+        R('{cross} [hold]', 'Block', null, '{square} [hold]'),
+        R('{cross} [tap]', 'Dodge, timed just before the hit', null, '{square} [tap]'),
+        R('{l2} [hold]', 'Lock on / strafe'),
+        R('{r2}', 'Grapple / clinch'),
+        R('{r2} [hold] → {square}', 'Grab from behind, then choke out'),
+        R('{circle} [mash]', 'Break free when pinned'),
+        R('{triangle}', 'Counter / disarm (timed window)'),
+        R('{circle}', 'Standing takedown', 'r'),
+        R('{triangle}', 'Pick up a knocked-out body', 'r')
+      ], notes: [
+        ['**Lucia** fights technical kickboxing/MMA. **Jason** is a heavy-hitting street brawler.'],
+        ['Named wrestling combos (German suplex, Rock Bottom, flying arm-triangle, wall slam) and their stick inputs.', 'u']
+      ]}
+    ]},
+
+    { id: 'focus', title: 'Focus = Dead Eye + Eagle Eye', nav: 'Focus', intro: 'Click both sticks. It is RDR2\'s Dead Eye and Eagle Eye in one meter.', cards: [
+      { title: 'How it works', conf: 'v', wide: true, notes: [
+        ['**In combat:** time slows and the purple meter drains. Slow-mo targeting in gunfights unlocks partway into the story, so early on Focus only works for exploring.'],
+        ['**Red markers** are lethal (head, heart). **Yellow markers** are non-lethal (limbs, disarm).'],
+        ['**Out of combat:** no drain. Highlights cameras, alarm panels, safe codes, valuables, police and points of interest. This is your robbery scouting tool.'],
+        ['**Level it up:** meditation spots and focus activities such as basketball, pool, golf and fishing.'],
+        ['4 Focus levels and 10 meditation spots.', 'r'],
+        ['**Refill faster:** coffee or tea, cigarettes, adrenaline.'],
+        ['White/red door outlines for unlocked/alarmed doors, and a Focus slow-mo while driving.', 'u']
+      ]}
+    ]},
+
+    { id: 'gear', title: 'Your car is the horse', nav: 'Gear', intro: 'Rockstar ended "unlimited pockets". It is RDR2\'s saddlebag model, with the car trunk playing the horse.', cards: [
+      { title: 'What you carry', conf: 'v', notes: [
+        ['**Carry limit:** 2 sidearms + 2 long guns (confirmed by an in-game tip), plus a melee weapon, throwables and a few consumables.'],
+        ['One long gun slung, one in hand.', 'r'],
+        ['**The trunk** is your mobile armory. Walk up and interact to swap, and grab heavy gear before the fight, not during it.'],
+        ['**Ammu-Nation Weapon Locker** moves guns into or out of your personal car\'s trunk.'],
+        ['**Trunk wardrobe:** outfits stored there let you change mid-chase and drop the clothing description.'],
+        ['The trunk holds up to 5 outfits.', 'r'],
+        ['**Open carry:** NPCs notice a drawn weapon. Holster when you walk around; pistols stay concealed.']
+      ]},
+      { title: 'Weapon wheel', conf: 'v', rows: [
+        R('{l1} [hold]', 'Open the wheel'),
+        R('{r1}', 'Switch tab: Weapons ↔ Items'),
+        R('{square}', 'Quick health: Zombix'),
+        R('{triangle}', 'Quick adrenaline'),
+        R('{circle}', 'Drop highlighted weapon', 'r')
+      ], notes: [
+        ['The **Items** tab holds masks, sunglasses, caps, outfits and bags. That is your disguise kit.']
+      ]}
+    ]},
+
+    { id: 'body', title: 'Body & daily routine', nav: 'Body', intro: 'Three cores you keep up, like Arthur\'s, plus food and sleep.', custom: 'stats', cards: [
+      { title: 'Upkeep', conf: 'v', wide: true, notes: [
+        ['**Three exercises a day, three days in a row** levels you up (Rockstar North\'s Rob Nelson). Short daily sessions beat one marathon.'],
+        ['**Train for free** at Jason\'s house from Chapter 1; no gym membership needed.'],
+        ['**Sleep:** skipping it for a couple of days slows health and stamina refill, and the characters visibly look worn out.'],
+        ['**Diet:** overeating adds weight, and it shows. Food and drink give short buffs on top of your trained base: protein bars and soda for stamina, coffee and tea for Focus.'],
+        ['**Check stats:** {touchpad} › Jason & Lucia › pick a character › scroll down.']
+      ]}
+    ]},
+
+    { id: 'people', title: 'People & partner', nav: 'People', cards: [
+      { title: 'Talking to people', conf: 'v', notes: [
+        ['Holster first (with a gun out, {l2} aims), face the person and **hold {l2}**. Prompts appear on the face buttons: **greet, taunt or provoke, defuse**. They vary by person and situation, so read the prompt.'],
+        ['NPCs remember and react. A badly chosen line can start a fight, and bystanders may step in during a crime.'],
+        ['Pet / Scold / Study buttons for animals, and a lean/sit rest pose.', 'u']
+      ]},
+      { title: 'Jason & Lucia', conf: 'v', rows: [
+        R('{l2}', 'Address your partner'),
+        R('{circle}', 'Hurry them up'),
+        R('{r2}', 'Hold hands (on prompt, calm walking)'),
+        R('{right} [hold]', 'Partner menu: commands, relationship'),
+        R('{r1}', 'In the partner menu: switch character'),
+        R('{right} [hold]', 'Pass a duffel bag to your partner', 'r')
+      ], notes: [
+        ['Free switching unlocks after **Breakfast Run** (Chapter 2).'],
+        ['The relationship has 4 levels. Time together (dates, gym, pool, kayaking, robbing as a pair) raises it; ignoring texts lowers it.'],
+        ['Whether they can actually break up: sources conflict.', 'r'],
+        ['Handing bags over sometimes glitches and the bag vanishes; switching characters to keep looting is safer (one creator).', 'r']
+      ]}
+    ]},
+
+    { id: 'driving', title: 'Driving & auto-travel', nav: 'Driving', cards: [
+      { title: 'Driving', conf: 'v', rows: [
+        R('{r2} / {l2}', 'Accelerate / brake, reverse'),
+        R('{cross}', 'Handbrake'),
+        R('{l3}', 'Horn / nitrous'),
+        R('{triangle}', 'Exit vehicle'),
+        R('{triangle}{triangle}', 'Exit with the **engine left running** (getaways)'),
+        R('{circle}', 'Headlights', null, '{square}'),
+        R('{left} {right}', 'Turn signals'),
+        R('{r1}', 'Drive-by shoot'),
+        R('{r3}', 'Look behind')
+      ], notes: [
+        ['Tapping {triangle} again to prop the door open, a right-stick vehicle menu (windows, top, anchor), and pushing a flipped car or beached boat upright.', 'u']
+      ]},
+      { title: 'Auto-drive: the cinematic ride', conf: 'v', steps: [
+        'Set a waypoint on the map.',
+        'Hold {down} to bring up the camera options.',
+        'Press {options} for the cinematic view.',
+        'Hold {circle} to start auto-drive. {r2} / {l2} change speed; hold {down} to exit.',
+        'Optional: Settings › Gameplay › **Auto Drive › Unrestricted** so it works in more situations.'
+      ]}
+    ]},
+
+    { id: 'heat', title: 'Wanted & Criminal Profile', nav: 'Wanted', cards: [
+      { title: 'Wanted: 6 stars + heat icons', conf: 'v', rows: [
+        R('#Weapon', 'Police know a weapon was used'),
+        R('#Person', 'Physical description: mask up before the crime'),
+        R('#Outfit', 'Clothing: change it from the trunk wardrobe'),
+        R('#Car', 'Vehicle: swap cars or respray at Pay ’N’ Spray'),
+        R('#CCTV', 'Camera footage: wipe it in the security room'),
+        R('#Pair', 'Seen together: split up, reportedly −1 star', 'r')
+      ], notes: [
+        ['A crime has to be **witnessed or set off an alarm** before it is reported.'],
+        ['**Hollow or flashing stars** mean they are searching, not locked on. Break line of sight and leave the red zone.'],
+        ['Witnesses may livestream your crime, and {r3} lets you watch it.', 'r']
+      ]},
+      { title: 'Criminal Profile (the Honor system)', conf: 'v', ladder: true, notes: [
+        ['Jason and Lucia each keep a **separate** profile. It is driven mostly by how much you kill.'],
+        ['You can move between the first four tiers. **Staying Psycho too long tips you into Irredeemable, which is permanent.**'],
+        ['It reads context: petting dogs for an hour won\'t wash off a massacre.'],
+        ['At low tiers, ordinary NPCs treat you very differently.'],
+        ['Whether only crimes you are caught for count: sources conflict. Play as if everything counts.', 'r']
+      ]}
+    ]},
+
+    { id: 'robbery', title: 'Robberies', nav: 'Robberies', intro: 'Quiet pays. Control the staff, kill the alarm, wipe the cameras, take the loot, then leave looking like someone else.', custom: 'targets', cards: [
+      { title: 'Unlock these first', conf: 'v', notes: [
+        ['**Snap Gun:** from Yasmani in Chapter 3. Finish one of his jewelry jobs and bring him the piece. It picks locked doors without tripping their alarm: work {lstick} until the lock turns purple, then pump {r2}.'],
+        ['**Dye Pack Jammer:** from Raul\'s crew in *Credit Check* (Chapter 3). Fences won\'t buy marked bills without it. That mission also opens payday loans and small banks.'],
+        ['**Vaults** open up after an optional mission at the very end of Chapter 4.'],
+        ['**Kit:** a suppressor on every gun you\'ll use, masks (gun-store neckwear) and spare outfits in the trunk.']
+      ]},
+      { title: 'The quiet robbery', conf: 'v', steps: [
+        'Check the map card: security level (Low / Med / High), whether there is a safe, and the rough take.',
+        'Mask up before anyone sees you. Park out of sight and double-tap {triangle} getting out to leave the engine running.',
+        'Make the clerk empty the register at gunpoint, or knock them out. Hold your aim on guards until they kneel and drop their guns.',
+        'Kill the alarm: a white wall panel, usually in the back room. Focus highlights it.',
+        'Cameras: wipe the footage in the security room. Shoot cloud-uploading cameras first, ideally suppressed.',
+        'Safe codes change every visit: sticky notes, computer screens, whiteboards, staff. Blowing a safe is loud and destroys part of what\'s inside.',
+        'Loot goes in duffel bags (2 each, 4 for the pair) and is worth nothing until you fence it.',
+        'Marked bills burst a dye pack if you go too far without the Jammer.',
+        'Don\'t hit the same shop back to back; it needs time to restock.'
+      ]},
+      { title: 'Getaway', conf: 'v', wide: true, notes: [
+        ['**Park out of sight:** around the back, in an alley or a parking garage, so witnesses don\'t get your car.'],
+        ['**After you\'re out:** swap outfits from the trunk, change glasses or hat, take off the mask, and put long guns in the trunk. That drops you to hollow stars.'],
+        ['**Splitting up, where sources conflict:** written guides say split Jason and Lucia when you\'re made, and whoever escapes keeps the bags; one creator says stay together once you\'re both in the car. Default: split if you\'re spotted on foot, stay together if you\'re already driving away clean.'],
+        ['**Protect the loot:** don\'t leave bags in the getaway car, which can be impounded (Scooter Bros gets it back for a fee).'],
+        ['Stash bags in a second car you own; a van holds 10.', 'r'],
+        ['**Fence it yourself.** Yasmani pays the most for marked bills.'],
+        ['More jobs for Yasmani unlock his top jewelry rate; your partner tends to pick a worse fence.', 'r'],
+        ['A dark green map icon means a place you\'ve already hit; light green means fresh.', 'r'],
+        ['Getaway car: a sporty sedan, pickup or SUV with 4+ trunk slots for stores, a van for banks.', 'r']
+      ]}
+    ]},
+
+    { id: 'money', title: 'Money', nav: 'Money', cards: [
+      { title: 'Cash vs. bank', conf: 'v', wide: true, notes: [
+        ['**Carried cash is lost when you die or get arrested.**'],
+        ['Up to $20,000 can be carried on you.', 'r'],
+        ['**Bank it at an ATM:** BuckMe › ATM Finder › Set Destination.'],
+        ['You can\'t bank from your phone.', 'r'],
+        ['**No bank account yet?** Stash cash under the loose floorboards in Jason\'s bedroom.'],
+        ['Death or arrest also takes a small fee from your BuckMe balance.', 'r']
+      ]}
+    ]},
+
+    { id: 'settings', title: 'Settings for the RDR2 feel', nav: 'Settings', cards: [
+      { title: 'Recommended', conf: 'v', wide: true, notes: [
+        ['**Control scheme: Default.** Run on a stick click, as in RDR2. Settings › Control Scheme cycles Default, Classic and Left-handed.'],
+        ['**Auto Drive: Unrestricted** (Gameplay tab).'],
+        ['**Minimap:** shrink or hide it and navigate by {down} plus the cinematic camera.'],
+        ['**Camera:** turn down camera shake and motion blur (motion blur strength is a listed setting).'],
+        ['**Aim:** lower the aim assist strength or use free aim, and lean on Focus for precision.'],
+        ['Menu names Aim Response Curve, Weapon Sway and a Dynamic minimap. Go by what your Settings menu shows.', 'u']
+      ]}
+    ]}
+  ];
+
+  var STATS = [
+    { t: 'Strength', c: '#FF6FB5', d: 'Pink heart · max health. Bench press, deadlifts, squats.', svg: '<path d="M15 25s-10-6-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 25 12c0 7-10 13-10 13Z" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity=".2" stroke-linejoin="round"/>' },
+    { t: 'Cardio', c: '#5BE38B', d: 'Green bolt · max stamina. Bag, treadmill, bike, running, swimming, kayaking.', svg: '<path d="M17 3 6 17h8l-2 10 12-15h-8l1-9Z" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity=".2" stroke-linejoin="round"/>' },
+    { t: 'Focus', c: '#B892FF', d: 'Purple eye · slow-mo time. Meditation spots and focus activities.', svg: '<path d="M2 15s4.8-8.5 13-8.5S28 15 28 15s-4.8 8.5-13 8.5S2 15 2 15Z" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity=".14"/><circle cx="15" cy="15" r="3.8" stroke="currentColor" stroke-width="1.8"/>' }
+  ];
+
+  var TARGETS = [
+    { tier: 'Stick-up', name: 'Convenience store', take: 'Small · a roadside store shows $50–$500', notes: [
+      ['A clerk, one camera, one alarm. No Snap Gun needed.'],
+      ['Mask up, clear the register, wipe the footage in the back.'],
+      ['Small safes and lockboxes open without a code.'],
+      ['The register pays little; the money is in the back room (wallets, small safes, pawnable items).', 'r']
+    ]},
+    { tier: 'Smash ’n’ Grab', name: 'Jewelry / diamond store', take: '$15,000–$20,000 per store (one creator)', takeConf: 'r', notes: [
+      ['Guards across several rooms, an alarm panel, a CCTV room, a code safe and display cases.'],
+      ['Case it unmasked first, then come in the **back door with the Snap Gun**.'],
+      ['Order: knock out staff › alarm › footage › safe › **display cases last** (smashing one while the alarm is live trips it).'],
+      ['Bring your partner: 4 bags between you is what a high-end store takes.'],
+      ['Holster before you walk out; passersby report drawn guns.'],
+      ['About 10 seconds to reach the panel after forcing a door; staff glowing green in Focus know the safe code.', 'r']
+    ]},
+    { tier: 'Bank', name: 'Payday loans & small banks', take: 'A high-security Fleeca: $10,000–$30,000 (drawer + safe)', notes: [
+      ['Cameras **upload to the cloud**: footage can\'t be wiped, so shoot the cameras out before anyone sees you.'],
+      ['Snap Gun on the back door; you need the Dye Pack Jammer for the bills.'],
+      ['Don\'t blow a bank safe; it sets off the alarm.'],
+      ['Zero-star job: the safe or the cash drawers, not both (IGN). Take the safe.', 'r'],
+      ['Back-room guards won\'t surrender and show blue in Focus; take them from behind ({r2} [hold] → {square}).', 'r'],
+      ['About 90 seconds before high-security cloud cameras alert police.', 'r']
+    ]},
+    { tier: 'Vault', name: 'Large-bank vaults', take: 'Up to about $205,000 per large bank', notes: [
+      ['**Can\'t be picked, drilled, coded or blown.** Follow an armored security truck and go in while its guard has the vault open. Stay back; a driver who sees you gets suspicious.'],
+      ['After two payday loan jobs for Yasmani, he sells a tip on the next delivery for $10,000.'],
+      ['**Instant 4 stars**, with roadblocks, spike strips and helicopters. Rob the safe first, leave the vault for last, grab the bills you can see and go: about 30 seconds before police arrive.'],
+      ['Clearing every locker (shoot the ones Focus highlights, or one sticky bomb) costs time you likely don\'t have.', 'r']
+    ]}
+  ];
+
+  var LADDER = [
+    ['#F2D04B', 'Professional', 'Incapacitate, stay undetected'],
+    ['#F28A3B', 'Hardened', 'Still restrained, one step down'],
+    ['#A77BF2', 'Violent', 'Killing cops and civilians freely'],
+    ['#C9CED6', 'Psycho', 'Killing pets, defenseless animals'],
+    ['#5A6170', 'Irredeemable', 'Permanent']
+  ];
+
+  var SCHEME_NOTES = {
+    'default': '',
+    classic: '<b>Classic:</b> highlighted rows are the buttons guides list as changed (Run, Jump, Crouch, Melee, melee Punch / Block / Dodge, car Headlights). Other rows show the Default button, which may differ in Classic.',
+    left: '<b>Left-handed:</b> sticks, bumpers and triggers swap sides (move with the right stick, look with the left); face buttons and the D-pad stay put.'
+  };
+
+  // ═══════ RENDER ═══════
+  function keysHtml(k) {
+    if (k.charAt(0) === '#') return '<span class="chip lbl">' + esc(k.slice(1)) + '</span>';
+    return rich(k.replace(/<\+>/g, '\u0001')).replace(/\u0001/g, '<span class="plus">+</span>');
+  }
+  function renderRows(rows) {
+    return '<div class="rows">' + rows.map(function (r) {
+      var useClassic = state.scheme === 'classic' && r.cl;
+      return '<div class="row' + (useClassic ? ' changed' : '') + '"><div class="keys">' + keysHtml(useClassic ? r.cl : r.k) + '</div><div class="act inline">' + rich(r.a) + badge(r.c) + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function renderNotes(notes) {
+    if (!notes || !notes.length) return '';
+    return '<ul class="notes inline">' + notes.map(function (n) { return '<li>' + rich(n[0]) + badge(n[1]) + '</li>'; }).join('') + '</ul>';
+  }
+  function renderSteps(steps) {
+    return '<ol class="steps inline">' + steps.map(function (s) { return '<li><span>' + rich(s) + '</span></li>'; }).join('') + '</ol>';
+  }
+  function renderLadder() {
+    return '<div class="ladder">' + LADDER.map(function (l) {
+      return '<div><span class="sw" style="background:' + l[0] + (l[1] === 'Irredeemable' ? ';border:1px solid #8A93A3' : '') + '"></span><span class="nm">' + l[1] + '</span><span class="ds">' + l[2] + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function renderCard(c) {
+    var h = '<article class="card' + (c.wide ? ' wide' : '') + '"><h3><span>' + esc(c.title) + '</span>' + badge(c.conf) + '</h3>';
+    if (c.ladder) h += renderLadder();
+    if (c.rows) h += renderRows(c.rows);
+    if (c.steps) h += renderSteps(c.steps);
+    return h + renderNotes(c.notes) + '</article>';
+  }
+  function renderStats() {
+    return '<div class="stats">' + STATS.map(function (s) {
+      return '<div class="stat"><svg class="ic" viewBox="0 0 30 30" fill="none" style="color:' + s.c + '" aria-hidden="true">' + s.svg + '</svg><div class="ttl">' + s.t + '</div><div class="ds">' + s.d + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function renderTargets() {
+    return '<div class="grid" style="margin-bottom:18px">' + TARGETS.map(function (t) {
+      return '<article class="card target"><div class="tier">' + esc(t.tier) + '</div><h3><span>' + esc(t.name) + '</span></h3><span class="take">' + esc(t.take) + '</span>' + badge(t.takeConf) + renderNotes(t.notes) + '</article>';
+    }).join('') + '</div>';
+  }
+
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      document.querySelectorAll('[data-toc]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-toc') === e.target.id); });
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' }) : null;
+
+  function render() {
+    document.getElementById('guide').innerHTML = SECTIONS.map(function (s, i) {
+      var h = '<section class="section" id="' + s.id + '"><div class="sec-head"><h2><span class="num">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + esc(s.title) + '</h2></div>';
+      if (s.intro) h += '<p class="intro">' + esc(s.intro) + '</p>';
+      if (s.custom === 'stats') h += renderStats();
+      if (s.custom === 'targets') h += renderTargets();
+      return h + '<div class="grid">' + s.cards.map(renderCard).join('') + '</div></section>';
+    }).join('');
+    document.getElementById('schemeNote').innerHTML = SCHEME_NOTES[state.scheme];
+    document.querySelectorAll('[data-plat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-plat') === state.platform)); });
+    document.querySelectorAll('[data-scheme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scheme') === state.scheme)); });
+    if (io) { io.disconnect(); document.querySelectorAll('.section').forEach(function (s) { io.observe(s); }); }
+  }
+
+  document.getElementById('toc').innerHTML = SECTIONS.map(function (s) {
+    return '<a href="#' + s.id + '" data-toc="' + s.id + '">' + esc(s.nav) + '</a>';
+  }).join('');
+  document.querySelectorAll('[data-plat]').forEach(function (b) {
+    b.addEventListener('click', function () { state.platform = b.getAttribute('data-plat'); save(); render(); });
+  });
+  document.querySelectorAll('[data-scheme]').forEach(function (b) {
+    b.addEventListener('click', function () { state.scheme = b.getAttribute('data-scheme'); save(); render(); });
+  });
+
+  // Keep the sticky bar under the shared gorgon.live nav bar when it loads.
+  window.addEventListener('load', function () {
+    if (document.getElementById('gorgon-nav')) document.getElementById('topbar').style.top = '36px';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

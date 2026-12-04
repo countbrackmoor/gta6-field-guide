@@ -1,2 +1,20 @@
-# gta6-field-guide
-GTA 6 Field Guide — fan reference for RDR2-style controls and systems, with PS/Xbox and control-scheme toggles. Live at gorgon.live/gta6-field-guide/
+# GTA 6 Field Guide
+
+Fan reference for playing GTA 6 the Red Dead way: controls, Focus, the car-as-horse inventory, body upkeep, Criminal Profile, wanted heat, robberies and money.
+
+**Live:** https://gorgon.live/gta6-field-guide/
+
+- **Controller toggle:** PlayStation (default) or Xbox. Every button in the guide switches, including buttons inside sentences.
+- **Control scheme toggle:** Default, Classic or Left-handed, the game's three presets (Settings › Control Scheme). Left-handed mirrors sticks, bumpers and triggers. Classic swaps only the rows guides list as changed; those rows are highlighted.
+- **Confidence badges:** each item is marked verified, reported (one source) or unverified. Temporary until every item is checked.
+- **Look:** synthwave beach. Sunset sky, striped sun and palm silhouettes; slow breathing glow, off under reduced motion.
+
+## Storage
+
+`localStorage` key `gta6-field-guide`, schema-versioned (`schema: 1`): `{ schema, platform: 'ps' | 'xb', scheme: 'default' | 'classic' | 'left' }`. Migrations go in `load()`. No backend.
+
+## Stack
+
+Single `index.html`, vanilla JS, no build step. Google Fonts (Orbitron, Space Grotesk, Inter) is the only external request. Loads the shared `../nav.js` bar on gorgon.live and fails silently elsewhere.
+
+Unofficial; not affiliated with Rockstar Games or Take-Two Interactive.
