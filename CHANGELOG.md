@@ -3,6 +3,21 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] — 2026-12-04
+
+### Changed
+- Seven items checked against post-launch guides and marked verified (badges removed):
+  - Focus: 4 permanent levels; 10 meditation spots giving 18 meditations.
+  - Criminal Profile: only witnessed or reported crimes count (was "sources conflict").
+  - Wrestling moves: grapple + left-stick direction + melee button; German suplex and Attitude Adjustment are Jason's, the flying triangle choke is Lucia's; Rock Bottom comes from a Scoop Slam on a healthy opponent; Lift Slam uses a nearby surface.
+  - Yasmani pays the most for jewelry and his rates rise with more jobs.
+  - Partner fencing: the Fence Goods order pays slightly less (was "partner picks a worse fence").
+  - Jewelry / diamond store take: $10,000–$25,000 depending on the store (was $15,000–$20,000 from one creator).
+  - Cash: $20,000 pocket limit per character; stores take cash only up to $1,000.
+
+### Removed
+- The note on whether Jason and Lucia can break up (story spoiler).
+
 ## [1.0.0] — 2026-12-03
 
 ### Added
