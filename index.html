@@ -314,7 +314,15 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   var MIRROR = { l1: 'r1', r1: 'l1', l2: 'r2', r2: 'l2', l3: 'r3', r3: 'l3', lstick: 'rstick', rstick: 'lstick' };
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // Scheme-aware tokens for prose: {melee}, {guard}, {crouch}, {run} resolve per control scheme.
+  var VIRT = {
+    melee:  { 'default': 'square', classic: 'circle', left: 'square' },
+    guard:  { 'default': 'cross',  classic: 'square', left: 'cross' },
+    crouch: { 'default': 'circle', classic: 'l3',     left: 'circle' },
+    run:    { 'default': 'l3',     classic: 'cross',  left: 'l3' }
+  };
   function chip(tok) {
+    if (VIRT[tok]) tok = VIRT[tok][state.scheme];
     if (state.scheme === 'left' && MIRROR[tok]) tok = MIRROR[tok];
     var b = BTN[tok];
     if (!b) return esc('{' + tok + '}');
@@ -347,6 +355,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         R('{l3}', 'Run · press again to sprint', null, '{cross}'),
         R('{cross}', 'Jump / climb', null, '{square}'),
         R('{circle}', 'Crouch', null, '{l3}'),
+        R('{circle} [hold]', 'Rest: stand at ease; crouched, sit cross-legged; by some walls or benches, lean or sit', null, '{l3} [hold]'),
         R('{square}', 'Melee', null, '{circle}'),
         R('{triangle}', 'Interact'),
         R('{l2}', 'Aim · hold on a person to talk'),
@@ -367,8 +376,11 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         R('{options}', 'Pause')
       ], notes: [
         ['A **tap** of {right} detonates explosives, so hold it when you want the partner menu.']
-      ]},
-      { title: 'Aiming & gunplay', conf: 'v', rows: [
+      ]}
+    ]},
+
+    { id: 'gunplay', title: 'Gunplay', nav: 'Gunplay', cards: [
+      { title: 'Aiming & shooting', conf: 'v', wide: true, rows: [
         R('{l2} / {r2}', 'Aim / shoot'),
         R('{left}', 'Switch shoulder while aiming'),
         R('{up} {down}', 'Scope zoom in / out'),
@@ -377,23 +389,55 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         R('{square} [up close]', '**Pistol whip** with a gun in hand · knocks them out')
       ], notes: [
         ['Shots to an arm or leg take people down without killing them, and a good shot can knock the gun out of their hand.'],
-        ['Cover supports blind-fire, and bullets visibly punch through walls.', 'r'],
+        ['**Cover** supports blind-fire, and bullets go through thin walls and doors, especially drywall and wood.'],
         ['Clicking {r3} with an optic snaps to a first-person sight view.', 'u']
-      ]},
-      { title: 'Melee', conf: 'v', rows: [
-        R('{square}', 'Punch / kick', null, '{circle}'),
+      ]}
+    ]},
+
+    { id: 'melee', title: 'Hand-to-hand', nav: 'Melee', intro: 'Open fights. Most moves start from a grab, and the stick direction plus how you press the attack button decide what comes out.', cards: [
+      { title: 'Basics', conf: 'v', rows: [
+        R('{square}', 'Punch / kick (distance picks which)', null, '{circle}'),
         R('{cross} [hold]', 'Block', null, '{square} [hold]'),
-        R('{cross} [tap]', 'Dodge, timed just before the hit', null, '{square} [tap]'),
+        R('{cross} [tap]', 'Dodge, timed just before the hit, then attack straight away to counter', null, '{square} [tap]'),
         R('{l2} [hold]', 'Lock on / strafe'),
-        R('{r2}', 'Grapple / clinch'),
-        R('{r2} [hold] → {square}', 'Grab from behind, then choke out'),
+        R('{r2}', 'Grab / clinch'),
+        R('[sprint] + {square}', 'Running attack', null, '[sprint] + {circle}'),
+        R('[sprint] + {r2}', 'Running grab'),
         R('{circle} [mash]', 'Break free when pinned'),
-        R('{triangle}', 'Counter / disarm (timed window)'),
-        R('{circle}', 'Standing takedown', 'r'),
-        R('{triangle}', 'Pick up a knocked-out body', 'r')
+        R('{triangle}', 'Counter or disarm when the prompt flashes while pinned')
       ], notes: [
         ['**Lucia** fights technical kickboxing/MMA. **Jason** is a heavy-hitting street brawler.'],
-        ['**Wrestling moves** come out of the grapple: {r2}, a {lstick} direction, then the melee button ({square}; {circle} on Classic). **Jason** gets the German suplex and Attitude Adjustment; **Lucia** gets the flying triangle choke. A Scoop Slam on a healthy opponent can play as a Rock Bottom, and the Lift Slam uses a nearby surface.']
+        ['**Running attacks:** Jason clotheslines, dropkicks or spears depending on the angle. Lucia does a spinning single-leg kick, or a super kick if you hold {melee}.'],
+        ['**Holding** {melee} with a {lstick} direction changes the move. For Lucia it brings out her heavy spinning and hook kicks.']
+      ]},
+      { title: 'Grapple moves', conf: 'v', notes: [
+        ['**Choke or throw:** mashing {melee} in a grab usually locks in a choke. For a throw, let go of {melee}, then press it again with a stick direction.'],
+        ['**Throws (both):** in the clinch, push {lstick} toward a wall, door, railing or water and press {r2} again.'],
+        ['**Jason · take the back:** hold {melee} in the clinch to spin behind them.'],
+        ['**Jason · German suplex:** from behind, let go of {melee}, pull {lstick} back and press {melee} once. Instant knockout.'],
+        ['**Jason · Lift Slam:** push {lstick} toward a wall and press {r2}. He locks a guillotine; mash {melee} to lift and slam. Instant knockout.'],
+        ['**Jason · Scoop Slam / Rock Bottom:** in the clinch, hold {l2}, push {lstick} down-right and press {melee} twice. An injured opponent gets the Scoop Slam; a healthy one gets a Rock Bottom-style slam.'],
+        ['**Lucia · flying triangle choke:** pull {lstick} straight back and press {melee}, then mash it. A near-certain knockout one-on-one, but it leaves you open to a group.'],
+        ['**Lucia · front choke:** hold {melee} in the clinch.'],
+        ['**Single-leg takedown / hip toss:** push {lstick} down-left and hold {melee}. Weight, health and distance decide which you get.'],
+        ['**Arm break:** push {lstick} diagonally down and press {melee} to trip them, then straight down and {melee} to break the arm (standing or on the ground, by context). Keep tapping {melee} instead to hit them while they\'re down.', 'r']
+      ]}
+    ]},
+
+    { id: 'stealth', title: 'Stealth', nav: 'Stealth', intro: 'Quiet takedowns and cleanup. Keep the Criminal Profile clean by knocking people out instead of killing them.', cards: [
+      { title: 'Takedowns', conf: 'v', rows: [
+        R('{circle}', 'Crouch to sneak', null, '{l3}'),
+        R('{r2} [hold] → {square} [mash]', 'From behind: grab and choke them out (both characters)', null, '{r2} [hold] → {circle} [mash]'),
+        R('{square} [up close]', 'Pistol whip: a quiet knockout with a gun in hand')
+      ], notes: [
+        ['Sneak up behind an unaware target before you grab.'],
+        ['Jason can also German-suplex a target from behind (see Hand-to-hand).']
+      ]},
+      { title: 'Bodies', conf: 'v', rows: [
+        R('{triangle} [hold]', 'Pick up a knocked-out body'),
+        R('{triangle}', 'Loot the body (if you haven\'t yet)')
+      ], notes: [
+        ['Carry bodies out of other people\'s paths so nobody stumbles onto them.']
       ]}
     ]},
 
@@ -405,18 +449,19 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['**Level it up:** meditation spots and focus activities such as basketball, pool, golf and fishing.'],
         ['Focus has **4 levels**, and each one is permanent. **10 meditation spots** give 18 meditations, since most count once for Jason and once for Lucia.'],
         ['**Refill faster:** coffee or tea, cigarettes, adrenaline.'],
-        ['White/red door outlines for unlocked/alarmed doors, and a Focus slow-mo while driving.', 'u']
+        ['**While driving:** Focus slows time too, and shows nearby events as a pulsing ripple where they\'re happening.'],
+        ['White/red door outlines for unlocked/alarmed doors.', 'u']
       ]}
     ]},
 
     { id: 'gear', title: 'Your car is the horse', nav: 'Gear', intro: 'Rockstar ended "unlimited pockets". It is RDR2\'s saddlebag model, with the car trunk playing the horse.', cards: [
       { title: 'What you carry', conf: 'v', notes: [
         ['**Carry limit:** 2 sidearms + 2 long guns (confirmed by an in-game tip), plus a melee weapon, throwables and a few consumables.'],
-        ['One long gun slung, one in hand.', 'r'],
+        ['One long gun slung on your back, one in hand.'],
         ['**The trunk** is your mobile armory. Walk up and interact to swap, and grab heavy gear before the fight, not during it.'],
         ['**Ammu-Nation Weapon Locker** moves guns into or out of your personal car\'s trunk.'],
         ['**Trunk wardrobe:** outfits stored there let you change mid-chase and drop the clothing description.'],
-        ['The trunk holds up to 5 outfits.', 'r'],
+        ['The trunk holds up to **5 outfits and 3 hats**.'],
         ['**Open carry:** NPCs notice a drawn weapon. Holster when you walk around; pistols stay concealed.']
       ]},
       { title: 'Weapon wheel', conf: 'v', rows: [
@@ -424,7 +469,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         R('{r1}', 'Switch tab: Weapons ↔ Items'),
         R('{square}', 'Quick health: Zombix'),
         R('{triangle}', 'Quick adrenaline'),
-        R('{circle}', 'Drop highlighted weapon', 'r')
+        R('{circle}', 'Drop highlighted weapon')
       ], notes: [
         ['The **Items** tab holds masks, sunglasses, caps, outfits and bags. That is your disguise kit.']
       ]}
@@ -444,7 +489,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       { title: 'Talking to people', conf: 'v', notes: [
         ['Holster first (with a gun out, {l2} aims), face the person and **hold {l2}**. Prompts appear on the face buttons: **greet, taunt or provoke, defuse**. They vary by person and situation, so read the prompt.'],
         ['NPCs remember and react. A badly chosen line can start a fight, and bystanders may step in during a crime.'],
-        ['Pet / Scold / Study buttons for animals, and a lean/sit rest pose.', 'u']
+        ['**Animals:** dogs and cats give Pet / Scold / Study prompts. Dangerous animals such as alligators and tigers don\'t.']
       ]},
       { title: 'Jason & Lucia', conf: 'v', rows: [
         R('{l2}', 'Address your partner'),
@@ -472,7 +517,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         R('{r1}', 'Drive-by shoot'),
         R('{r3}', 'Look behind')
       ], notes: [
-        ['Tapping {triangle} again to prop the door open, a right-stick vehicle menu (windows, top, anchor), and pushing a flipped car or beached boat upright.', 'u']
+        ['**Vehicle menu:** hold {left} (listed on the Control Scheme screen).', 'r'],
+        ['Pushing a flipped car or beached boat upright.', 'u']
       ]},
       { title: 'Auto-drive: the cinematic ride', conf: 'v', steps: [
         'Set a waypoint on the map.',
@@ -527,7 +573,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['**Park out of sight:** around the back, in an alley or a parking garage, so witnesses don\'t get your car.'],
         ['**After you\'re out:** swap outfits from the trunk, change glasses or hat, take off the mask, and put long guns in the trunk. That drops you to hollow stars.'],
         ['**Splitting up, where sources conflict:** written guides say split Jason and Lucia when you\'re made, and whoever escapes keeps the bags; one creator says stay together once you\'re both in the car. Default: split if you\'re spotted on foot, stay together if you\'re already driving away clean.'],
-        ['**Protect the loot:** don\'t leave bags in the getaway car, which can be impounded (Scooter Bros gets it back for a fee).'],
+        ['**Protect the loot:** don\'t leave bags in the getaway car. It can be impounded if you\'re busted, and you lose any bags you\'re carrying if you die.'],
         ['Stash bags in a second car you own; a van holds 10.', 'r'],
         ['**Fence it yourself.** Yasmani pays the most for marked bills.'],
         ['Yasmani also pays the most for jewelry, and more jobs for him raise his rates. Sending your partner with the **Fence Goods** order saves the drive but pays slightly less.'],
@@ -537,13 +583,15 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     ]},
 
     { id: 'money', title: 'Money', nav: 'Money', cards: [
-      { title: 'Cash vs. bank', conf: 'v', wide: true, notes: [
+      { title: 'Cash vs. bank', conf: 'v', notes: [
         ['**Carried cash is lost when you die or get arrested.**'],
         ['Up to **$20,000** in pocket cash each. Stores take cash only for buys up to $1,000; anything bigger comes out of BuckMe.'],
-        ['**Bank it at an ATM:** BuckMe › ATM Finder › Set Destination.'],
-        ['You can\'t bank from your phone.', 'r'],
-        ['**No bank account yet?** Stash cash under the loose floorboards in Jason\'s bedroom.'],
-        ['Death or arrest also takes a small fee from your BuckMe balance.', 'r']
+        ['**Bank it at an ATM:** BuckMe › ATM Finder › Set Destination. There\'s no deposit from the phone.'],
+        ['**No bank account yet?** Stash cash under the loose floorboards in Jason\'s bedroom.']
+      ]},
+      { title: 'Wasted vs. Busted', conf: 'v', notes: [
+        ['**Wasted:** you lose pocket cash, pay a BuckMe fee, and drop looted weapons and any stash bags (with the loot inside). Weapons you own are safe in your trunk or an Ammu-Nation locker. You wake at the nearest safe location.'],
+        ['**Busted:** you lose pocket cash and pay a BuckMe fine. Looted weapons and some clothing are taken; bought gear and anything in your car stays. The car you were driving goes to the nearest lockup, so you\'ll have to sneak in or break it out. You respawn at your last safehouse.']
       ]}
     ]},
 
@@ -554,7 +602,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['**Minimap:** shrink or hide it and navigate by {down} plus the cinematic camera.'],
         ['**Camera:** turn down camera shake and motion blur (motion blur strength is a listed setting).'],
         ['**Aim:** lower the aim assist strength or use free aim, and lean on Focus for precision.'],
-        ['Menu names Aim Response Curve, Weapon Sway and a Dynamic minimap. Go by what your Settings menu shows.', 'u']
+        ['**Also worth a look:** Aim Response Curve, Weapon Sway and the Dynamic minimap.']
       ]}
     ]}
   ];
@@ -570,7 +618,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       ['A clerk, one camera, one alarm. No Snap Gun needed.'],
       ['Mask up, clear the register, wipe the footage in the back.'],
       ['Small safes and lockboxes open without a code.'],
-      ['The register pays little; the money is in the back room (wallets, small safes, pawnable items).', 'r']
+      ['The register pays little; the money is in the back room (wallets, small safes, pawnable items).']
     ]},
     { tier: 'Smash ’n’ Grab', name: 'Jewelry / diamond store', take: '$10,000–$25,000, depending on the store', notes: [
       ['Guards across several rooms, an alarm panel, a CCTV room, a code safe and display cases.'],
@@ -585,7 +633,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       ['Snap Gun on the back door; you need the Dye Pack Jammer for the bills.'],
       ['Don\'t blow a bank safe; it sets off the alarm.'],
       ['Zero-star job: the safe or the cash drawers, not both (IGN). Take the safe.', 'r'],
-      ['Back-room guards won\'t surrender and show blue in Focus; take them from behind ({r2} [hold] → {square}).', 'r'],
+      ['Back-room guards won\'t surrender and show blue in Focus; take them from behind ({r2} [hold] → {melee}).', 'r'],
       ['About 90 seconds before high-security cloud cameras alert police.', 'r']
     ]},
     { tier: 'Vault', name: 'Large-bank vaults', take: 'Up to about $205,000 per large bank', notes: [
@@ -606,8 +654,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
   var SCHEME_NOTES = {
     'default': '',
-    classic: '<b>Classic:</b> highlighted rows are the buttons guides list as changed (Run, Jump, Crouch, Melee, melee Punch / Block / Dodge, car Headlights). Other rows show the Default button, which may differ in Classic.',
-    left: '<b>Left-handed:</b> sticks, bumpers and triggers swap sides (move with the right stick, look with the left); face buttons and the D-pad stay put.'
+    classic: '<b>Classic:</b> highlighted rows changed from Default: Run, Jump, Crouch, Rest, Melee, Block / Dodge and car Headlights. Grapple moves swap the melee button too. Classic also moves Swim faster to {cross} and vehicle melee to {circle}. Rows that aren\'t highlighted are the same as Default.',
+    left: '<b>Left-handed:</b> sticks, bumpers, triggers and stick clicks swap sides, on foot and in vehicles (move with the right stick, look with the left; accelerate with the left trigger). Face buttons, the D-pad, map and pause stay put.'
   };
 
   // ═══════ RENDER ═══════
@@ -666,7 +714,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       if (s.custom === 'targets') h += renderTargets();
       return h + '<div class="grid">' + s.cards.map(renderCard).join('') + '</div></section>';
     }).join('');
-    document.getElementById('schemeNote').innerHTML = SCHEME_NOTES[state.scheme];
+    document.getElementById('schemeNote').innerHTML = SCHEME_NOTES[state.scheme].replace(/\{([a-z0-9]+)\}/g, function (_, t) { return chip(t); });
     document.querySelectorAll('[data-plat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-plat') === state.platform)); });
     document.querySelectorAll('[data-scheme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scheme') === state.scheme)); });
     if (io) { io.disconnect(); document.querySelectorAll('.section').forEach(function (s) { io.observe(s); }); }

@@ -3,6 +3,27 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] — 2026-12-06
+
+### Added
+- **Gunplay**, **Hand-to-hand** and **Stealth** sections (split out of Core controls).
+- Hand-to-hand: block / dodge-and-counter, lock-on, grab, running attacks and running grab; a Grapple moves card covering choke vs. throw, contextual throws, Jason's take the back, German suplex, Lift Slam and Scoop Slam / Rock Bottom, Lucia's flying triangle and front choke, single-leg takedown / hip toss, and the arm break (still reported).
+- Stealth: crouch, grab-from-behind choke (both characters), pistol whip, picking up (hold) and looting (tap) bodies.
+- Rest on foot (hold Circle / B; hold L3 / LS on Classic).
+- Wasted vs. Busted card: what you lose and where you respawn.
+- Scheme-aware prose tokens (`{melee}`, `{guard}`, `{crouch}`, `{run}`), so buttons inside sentences follow the Control Scheme toggle.
+
+### Changed
+- Results from the in-game check sheet applied: blind-fire and wall penetration, long gun slung, trunk holds 5 outfits and 3 hats, drop weapon, animal prompts (dogs and cats only), register vs. back room, no phone deposits, settings names, Focus while driving (also shows nearby events).
+- Classic and Left-handed checked against the in-game Control Scheme screens (two transcriptions): Classic adds Rest; scheme notes now list Classic's swim and vehicle-melee changes, and that Left-handed also swaps stick clicks and vehicle triggers.
+- Vehicle menu: hold D-pad Left, per the Control Scheme screen (reported).
+- Getaway impound note reworded to match the Wasted / Busted rules.
+
+### Removed
+- Standing takedown on Circle (tested: wrong; Circle crouches).
+- "Tap Triangle again to prop the door open" (tested: wrong; double-tap leaves the engine running, already listed).
+- The right-stick vehicle menu claim, replaced by the D-pad Left listing.
+
 ## [1.1.0] — 2026-12-04
 
 ### Changed

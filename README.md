@@ -1,11 +1,11 @@
 # GTA 6 Field Guide
 
-Fan reference for playing GTA 6 the Red Dead way: controls, Focus, the car-as-horse inventory, body upkeep, Criminal Profile, wanted heat, robberies and money.
+Fan reference for playing GTA 6 the Red Dead way: controls, gunplay, hand-to-hand, stealth, Focus, the car-as-horse inventory, body upkeep, Criminal Profile, wanted heat, robberies and money.
 
 **Live:** https://gorgon.live/gta6-field-guide/
 
 - **Controller toggle:** PlayStation (default) or Xbox. Every button in the guide switches, including buttons inside sentences.
-- **Control scheme toggle:** Default, Classic or Left-handed, the game's three presets (Settings › Control Scheme). Left-handed mirrors sticks, bumpers and triggers. Classic swaps only the rows guides list as changed; those rows are highlighted.
+- **Control scheme toggle:** Default, Classic or Left-handed, the game's three presets (Settings › Control Scheme). Left-handed mirrors sticks, bumpers, triggers and stick clicks. Classic swaps the rows the in-game Control Scheme screen lists as changed; those rows are highlighted. Prose uses scheme-aware tokens (`{melee}`, `{guard}`, `{crouch}`, `{run}`) that resolve per scheme.
 - **Confidence badges:** each item is marked verified, reported (one source) or unverified. Temporary until every item is checked.
 - **Look:** synthwave beach. Sunset sky, striped sun and palm silhouettes; slow breathing glow, off under reduced motion.
 
