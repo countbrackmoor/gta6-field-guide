@@ -144,6 +144,45 @@ ol.steps li::before { content: counter(s); flex: 0 0 28px; height: 26px; border-
 .target .tier { font: 700 11px/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
 .target .take { display: inline-block; margin: 2px 0 8px; font: 600 13px/1.3 var(--f-ui); color: var(--sun); }
 
+/* ── Move demos ── */
+.demo-btns { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; vertical-align: 1px; }
+.demo-btn { -webkit-appearance: none; appearance: none; border: 1px solid var(--pink); background: rgba(var(--pinkrgb), .12); color: #fff; font: 600 11.5px/1 var(--f-ui); padding: 6px 10px; min-height: 28px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.demo-btn:hover { background: rgba(var(--pinkrgb), .28); }
+.demo-btn:focus-visible, .demo-ctl button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.demo-ov { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(8,3,18,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.demo-ov.open { display: flex; }
+.demo-box { position: relative; width: 100%; max-width: 560px; max-height: calc(100vh - 32px); overflow-y: auto; background: #1d0c3a; border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 14px; box-shadow: 0 0 0 1px rgba(255,79,163,.18), 0 20px 60px rgba(0,0,0,.6); }
+.demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.demo-head h3 { margin: 0; font: 700 19px/1.25 var(--f-ui); color: #fff; }
+.demo-who { display: block; margin-top: 4px; font: 700 10.5px/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
+.demo-x { -webkit-appearance: none; appearance: none; border: 1px solid var(--line); background: transparent; color: var(--muted); width: 38px; height: 38px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.demo-x:hover { color: #fff; border-color: var(--pink); }
+.demo-pad { display: block; width: 100%; height: auto; margin: 6px 0 4px; }
+.demo-pad .body { fill: #241046; stroke: #5b3394; stroke-width: 2; }
+.demo-pad .k { fill: #2b1452; stroke: #7046b8; stroke-width: 1.5; }
+.demo-pad .kt { font: 700 12px/1 'Space Grotesk', sans-serif; fill: #D3BFEC; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.demo-pad .base { fill: #1a0a33; stroke: #5b3394; stroke-width: 1.5; }
+.demo-pad .trail { stroke: var(--pink); stroke-width: 3; stroke-linecap: round; }
+.demo-pad .on { fill: var(--pink); stroke: #fff; filter: drop-shadow(0 0 6px rgba(255,79,163,.9)); }
+.demo-pad .on + .kt, .demo-pad .kt.on-t { fill: #22062e; }
+.demo-pad .tap { animation: dk-tap .9s ease-out 1 both; }
+.demo-pad .twice { animation: dk-tap .55s ease-out 2 both; }
+.demo-pad .mash { animation: dk-mash .2s linear infinite; }
+@keyframes dk-tap { 0% { fill: #fff; } 35% { fill: #FF4FA3; } 100% { fill: #c23a82; } }
+@keyframes dk-mash { 0%, 100% { fill: #FF4FA3; } 50% { fill: #5a2a8f; } }
+.demo-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; min-height: 26px; align-items: center; font: 600 12px/1.3 var(--f-ui); color: var(--muted); }
+.demo-legend span { display: inline-flex; align-items: center; gap: 5px; }
+ol.demo-steps { list-style: none; counter-reset: d; margin: 10px 0 0; padding: 0; }
+ol.demo-steps li { counter-increment: d; display: flex; gap: 10px; align-items: flex-start; padding: 7px 8px; border-radius: 8px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+ol.demo-steps li::before { content: counter(d); flex: 0 0 24px; height: 24px; border-radius: 6px; background: var(--chip-bg); border: 1px solid var(--chip-line); display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--f-ui); color: var(--sun); }
+ol.demo-steps li.cur { background: rgba(var(--pinkrgb), .14); color: #fff; }
+ol.demo-steps li.cur::before { background: var(--pink); color: #22062e; border-color: var(--pink); }
+.demo-ctl { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.demo-ctl button { -webkit-appearance: none; appearance: none; border: 1px solid var(--line); background: rgba(40,17,70,.9); color: #fff; font: 600 13px/1 var(--f-ui); min-height: 38px; padding: 0 14px; border-radius: 999px; cursor: pointer; }
+.demo-ctl button.play { background: linear-gradient(180deg, #ff6db5, var(--pink)); color: #22062e; border-color: transparent; }
+.demo-meta { margin-left: auto; font-size: 12px; color: var(--dim); }
+.demo-warn { margin: 8px 0 0; font-size: 12.5px; color: var(--r); }
+
 footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; line-height: 1.6; }
 @media (max-width: 600px) {
   .hero { min-height: 400px; }
@@ -274,6 +313,25 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   </footer>
 </div>
 
+<div class="demo-ov" id="demoOv" role="dialog" aria-modal="true" aria-labelledby="demoTitle" hidden>
+  <div class="demo-box">
+    <div class="demo-head">
+      <div><h3 id="demoTitle"></h3><span class="demo-who" id="demoWho"></span></div>
+      <button type="button" class="demo-x" id="demoClose" aria-label="Close">✕</button>
+    </div>
+    <div id="demoPad"></div>
+    <div class="demo-legend inline" id="demoLegend" aria-live="polite"></div>
+    <ol class="demo-steps inline" id="demoSteps"></ol>
+    <p class="demo-warn" id="demoWarn" hidden></p>
+    <div class="demo-ctl">
+      <button type="button" id="demoPrev" aria-label="Previous step">◀</button>
+      <button type="button" class="play" id="demoPlay">Pause</button>
+      <button type="button" id="demoNext" aria-label="Next step">▶</button>
+      <span class="demo-meta" id="demoMeta"></span>
+    </div>
+  </div>
+</div>
+
 <script src="../nav.js" onerror="this.remove()"></script>
 <script>
 (function () {
@@ -321,9 +379,13 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     crouch: { 'default': 'circle', classic: 'l3',     left: 'circle' },
     run:    { 'default': 'l3',     classic: 'cross',  left: 'l3' }
   };
-  function chip(tok) {
+  function resolve(tok) {
     if (VIRT[tok]) tok = VIRT[tok][state.scheme];
     if (state.scheme === 'left' && MIRROR[tok]) tok = MIRROR[tok];
+    return tok;
+  }
+  function chip(tok) {
+    tok = resolve(tok);
     var b = BTN[tok];
     if (!b) return esc('{' + tok + '}');
     var i = state.platform === 'ps' ? 0 : 1;
@@ -347,7 +409,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   // ═══════ CONTENT ═══════
   // rows: { k: keys, a: action, c: conf, cl: Classic keys (only where guides list a Classic change) }
   // notes: [text, conf]   conf: 'v' verified | 'r' reported | 'u' unverified
-  function R(k, a, c, cl) { return { k: k, a: a, c: c, cl: cl }; }
+  function R(k, a, c, cl, d) { return { k: k, a: a, c: c, cl: cl, d: d }; }
 
   var SECTIONS = [
     { id: 'controls', title: 'Core controls', nav: 'Controls', cards: [
@@ -411,23 +473,23 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['**Holding** {melee} with a {lstick} direction changes the move. For Lucia it brings out her heavy spinning and hook kicks.']
       ]},
       { title: 'Grapple moves', conf: 'v', notes: [
-        ['**Choke or throw:** mashing {melee} in a grab usually locks in a choke. For a throw, let go of {melee}, then press it again with a stick direction.'],
-        ['**Throws (both):** in the clinch, push {lstick} toward a wall, door, railing or water and press {r2} again.'],
-        ['**Jason · take the back:** hold {melee} in the clinch to spin behind them.'],
-        ['**Jason · German suplex:** from behind, let go of {melee}, pull {lstick} back and press {melee} once. Instant knockout.'],
-        ['**Jason · Lift Slam:** push {lstick} toward a wall and press {r2}. He locks a guillotine; mash {melee} to lift and slam. Instant knockout.'],
-        ['**Jason · Scoop Slam / Rock Bottom:** in the clinch, hold {l2}, push {lstick} down-right and press {melee} twice. An injured opponent gets the Scoop Slam; a healthy one gets a Rock Bottom-style slam.'],
-        ['**Lucia · flying triangle choke:** pull {lstick} straight back and press {melee}, then mash it. A near-certain knockout one-on-one, but it leaves you open to a group.'],
-        ['**Lucia · front choke:** hold {melee} in the clinch.'],
-        ['**Single-leg takedown / hip toss:** push {lstick} down-left and hold {melee}. Weight, health and distance decide which you get.'],
-        ['**Arm break:** push {lstick} diagonally down and press {melee} to trip them, then straight down and {melee} to break the arm (standing or on the ground, by context). Keep tapping {melee} instead to hit them while they\'re down.', 'r']
+        ['**Choke or throw:** mashing {melee} in a grab usually locks in a choke. For a throw, let go of {melee}, then press it again with a stick direction.', null, ['choke', 'throw']],
+        ['**Throws (both):** in the clinch, push {lstick} toward a wall, door, railing or water and press {r2} again.', null, 'throw'],
+        ['**Jason · take the back:** hold {melee} in the clinch to spin behind them.', null, 'back'],
+        ['**Jason · German suplex:** from behind, let go of {melee}, pull {lstick} back and press {melee} once. Instant knockout.', null, 'suplex'],
+        ['**Jason · Lift Slam:** push {lstick} toward a wall and press {r2}. He locks a guillotine; mash {melee} to lift and slam. Instant knockout.', null, 'lift'],
+        ['**Jason · Scoop Slam / Rock Bottom:** in the clinch, hold {l2}, push {lstick} down-right and press {melee} twice. An injured opponent gets the Scoop Slam; a healthy one gets a Rock Bottom-style slam.', null, 'scoop'],
+        ['**Lucia · flying triangle choke:** pull {lstick} straight back and press {melee}, then mash it. A near-certain knockout one-on-one, but it leaves you open to a group.', null, 'triangle'],
+        ['**Lucia · front choke:** hold {melee} in the clinch.', null, 'frontchoke'],
+        ['**Single-leg takedown / hip toss:** push {lstick} down-left and hold {melee}. Weight, health and distance decide which you get.', null, 'singleleg'],
+        ['**Arm break:** push {lstick} diagonally down and press {melee} to trip them, then straight down and {melee} to break the arm (standing or on the ground, by context). Keep tapping {melee} instead to hit them while they\'re down.', 'r', 'armbreak']
       ]}
     ]},
 
     { id: 'stealth', title: 'Stealth', nav: 'Stealth', intro: 'Quiet takedowns and cleanup. Keep the Criminal Profile clean by knocking people out instead of killing them.', cards: [
       { title: 'Takedowns', conf: 'v', rows: [
         R('{circle}', 'Crouch to sneak', null, '{l3}'),
-        R('{r2} [hold] → {square} [mash]', 'From behind: grab and choke them out (both characters)', null, '{r2} [hold] → {circle} [mash]'),
+        R('{r2} [hold] → {square} [mash]', 'From behind: grab and choke them out (both characters)', null, '{r2} [hold] → {circle} [mash]', 'sleeper'),
         R('{square} [up close]', 'Pistol whip: a quiet knockout with a gun in hand')
       ], notes: [
         ['Sneak up behind an unaware target before you grab.'],
@@ -658,6 +720,170 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     left: '<b>Left-handed:</b> sticks, bumpers, triggers and stick clicks swap sides, on foot and in vehicles (move with the right stick, look with the left; accelerate with the left trigger). Face buttons, the D-pad, map and pause stay put.'
   };
 
+  // ═══════ MOVE DEMOS ═══════
+  // Each step lists the inputs active during it: [token, mode]. Modes: hold | tap | twice | mash, or a stick direction.
+  // Tokens go through resolve(), so demos follow the Controller and Control scheme toggles.
+  var DEMOS = {
+    choke: { name: 'Choke from a grab', who: 'Both', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
+      { i: [['melee', 'mash']], t: 'Mash {melee} to lock in and fill the choke.' }
+    ]},
+    'throw': { name: 'Throw (wall, rail, door, water)', who: 'Both', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
+      { i: [['lstick', 'up']], t: 'Push {lstick} toward the wall, railing, door or water.' },
+      { i: [['lstick', 'up'], ['r2', 'tap']], t: 'Press {r2} again to throw them into it.' }
+    ]},
+    back: { name: 'Take the back', who: 'Jason', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
+      { i: [['melee', 'hold']], t: 'Hold {melee} to spin around behind them.' }
+    ]},
+    suplex: { name: 'German suplex', who: 'Jason', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}, or start from behind.' },
+      { i: [['melee', 'hold']], t: 'Hold {melee} to take the back (skip if already behind).' },
+      { i: [], t: 'Let go of {melee}.' },
+      { i: [['lstick', 'down'], ['melee', 'tap']], t: 'Pull {lstick} back and press {melee} once. Don\'t mash.' }
+    ]},
+    lift: { name: 'Lift Slam', who: 'Jason', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2} near a wall.' },
+      { i: [['lstick', 'up'], ['r2', 'tap']], t: 'Push {lstick} toward the wall and press {r2}: he locks a guillotine.' },
+      { i: [['melee', 'mash']], t: 'Mash {melee} to lift and slam.' }
+    ]},
+    scoop: { name: 'Scoop Slam / Rock Bottom', who: 'Jason', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
+      { i: [['l2', 'hold'], ['lstick', 'downright']], t: 'Hold {l2} and push {lstick} down-right.' },
+      { i: [['l2', 'hold'], ['lstick', 'downright'], ['melee', 'twice']], t: 'Press {melee} twice. Injured: Scoop Slam. Healthy: Rock Bottom.' }
+    ]},
+    triangle: { name: 'Flying triangle choke', who: 'Lucia', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
+      { i: [['lstick', 'down'], ['melee', 'tap']], t: 'Pull {lstick} straight back and press {melee}.' },
+      { i: [['melee', 'mash']], t: 'Mash {melee} until they go out.' }
+    ]},
+    frontchoke: { name: 'Front choke', who: 'Lucia', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
+      { i: [['melee', 'hold']], t: 'Hold {melee}.' }
+    ]},
+    singleleg: { name: 'Single-leg takedown / hip toss', who: 'Both', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
+      { i: [['lstick', 'downleft'], ['melee', 'hold']], t: 'Push {lstick} down-left and hold {melee}.' }
+    ]},
+    armbreak: { name: 'Arm break', who: 'Not confirmed', warn: 'Reported input; it\'s still on the in-game check sheet, and which diagonal trips them isn\'t confirmed.', steps: [
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
+      { i: [['lstick', 'downright'], ['melee', 'tap']], t: 'Push {lstick} diagonally down and press {melee} to trip them.' },
+      { i: [['lstick', 'down'], ['melee', 'tap']], t: 'Straight down and {melee} to break the arm (or keep tapping {melee} to hit them).' }
+    ]},
+    sleeper: { name: 'Choke from behind', who: 'Both', steps: [
+      { i: [['crouch', 'tap']], t: 'Crouch with {crouch} and sneak up behind them.' },
+      { i: [['r2', 'hold']], t: 'Hold {r2} to grab them from behind.' },
+      { i: [['r2', 'hold'], ['melee', 'mash']], t: 'Keep holding {r2} and mash {melee} until they\'re out.' }
+    ]}
+  };
+  var DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], upleft: [-.71, -.71], upright: [.71, -.71], downleft: [-.71, .71], downright: [.71, .71] };
+  var ARROW = { up: '↑', down: '↓', left: '←', right: '→', upleft: '↖', upright: '↗', downleft: '↙', downright: '↘' };
+  var MODE = { hold: 'hold', tap: 'press', twice: 'press twice', mash: 'mash' };
+
+  function demoBtns(d) {
+    if (!d) return '';
+    var ids = typeof d === 'string' ? [d] : d;
+    return '<span class="demo-btns">' + ids.map(function (id) {
+      var label = ids.length > 1 ? '▶ ' + DEMOS[id].name.split(' ')[0] : '▶ Show me';
+      return '<button type="button" class="demo-btn" data-demo="' + id + '" aria-label="Show me: ' + esc(DEMOS[id].name) + '">' + esc(label) + '</button>';
+    }).join('') + '</span>';
+  }
+
+  // Controller drawing. PlayStation: D-pad top-left, sticks low. Xbox: left stick top-left, D-pad low.
+  function padSvg(inputs) {
+    var ps = state.platform === 'ps';
+    var P = ps ? { dpad: [95, 112], lstick: [158, 168], rstick: [262, 168], face: [325, 112] }
+               : { lstick: [95, 112], dpad: [158, 168], rstick: [262, 168], face: [325, 112] };
+    var act = {};
+    inputs.forEach(function (x) { act[resolve(x[0])] = x[1]; });
+    function cls(tok) {
+      var m = act[tok];
+      if (!m || DIRS[m]) return 'k';
+      return 'k on' + (m === 'tap' ? ' tap' : m === 'twice' ? ' twice' : m === 'mash' ? ' mash' : '');
+    }
+    function lab(tok) { var b = BTN[tok]; return esc(ps ? b.ps : b.xb); }
+    var o = '<svg class="demo-pad" viewBox="0 0 420 250" role="img" aria-label="Controller showing the inputs for this step">';
+    o += '<path class="body" d="M84 62 Q210 44 336 62 Q398 72 404 150 Q410 226 362 234 Q330 238 302 202 L118 202 Q90 238 58 234 Q10 226 16 150 Q22 72 84 62 Z"/>';
+    [['l2', 58, 8, 76, 22], ['r2', 286, 8, 76, 22], ['l1', 58, 36, 82, 16], ['r1', 280, 36, 82, 16]].forEach(function (t) {
+      o += '<rect class="' + cls(t[0]) + '" x="' + t[1] + '" y="' + t[2] + '" width="' + t[3] + '" height="' + t[4] + '" rx="7"/>';
+      o += '<text class="kt" x="' + (t[1] + t[3] / 2) + '" y="' + (t[2] + t[4] / 2 + 1) + '">' + lab(t[0]) + '</text>';
+    });
+    var d = P.dpad;
+    [['up', 0, -17], ['down', 0, 17], ['left', -17, 0], ['right', 17, 0]].forEach(function (t) {
+      o += '<rect class="' + cls(t[0]) + '" x="' + (d[0] + t[1] - 8) + '" y="' + (d[1] + t[2] - 8) + '" width="16" height="16" rx="3"/>';
+    });
+    o += '<rect class="k" x="' + (d[0] - 8) + '" y="' + (d[1] - 8) + '" width="16" height="16"/>';
+    ['lstick', 'rstick'].forEach(function (st) {
+      var c = P[st], click = st === 'lstick' ? 'l3' : 'r3', m = act[st], dx = 0, dy = 0;
+      if (m && DIRS[m]) { dx = DIRS[m][0] * 13; dy = DIRS[m][1] * 13; }
+      o += '<circle class="base" cx="' + c[0] + '" cy="' + c[1] + '" r="27"/>';
+      if (dx || dy) o += '<line class="trail" x1="' + c[0] + '" y1="' + c[1] + '" x2="' + (c[0] + dx) + '" y2="' + (c[1] + dy) + '"/>';
+      var on = (m && DIRS[m]) ? 'k on' : cls(click);
+      o += '<circle class="' + on + '" cx="' + (c[0] + dx) + '" cy="' + (c[1] + dy) + '" r="15"/>';
+      o += '<text class="kt' + ((m && DIRS[m]) ? ' on-t' : '') + '" x="' + (c[0] + dx) + '" y="' + (c[1] + dy + 1) + '">' + ((m && DIRS[m]) ? ARROW[m] : lab(click)) + '</text>';
+    });
+    var f = P.face;
+    [['triangle', 0, -24], ['circle', 24, 0], ['cross', 0, 24], ['square', -24, 0]].forEach(function (t) {
+      var b = BTN[t[0]], col = { triangle: ps ? '#7fe8cb' : '#ffd75c', circle: ps ? '#ff8f8f' : '#ff8080', cross: ps ? '#9cc0ff' : '#8de67c', square: ps ? '#f6b0ea' : '#78bcff' }[t[0]];
+      var c2 = cls(t[0]);
+      o += '<circle class="' + c2 + '" cx="' + (f[0] + t[1]) + '" cy="' + (f[1] + t[2]) + '" r="13"/>';
+      o += '<text class="kt' + (c2 !== 'k' ? ' on-t' : '') + '" x="' + (f[0] + t[1]) + '" y="' + (f[1] + t[2] + 1) + '"' + (c2 === 'k' ? ' style="fill:' + col + '"' : '') + '>' + esc(ps ? b.ps : b.xb) + '</text>';
+    });
+    o += '<rect class="' + cls('touchpad') + '" x="178" y="78" width="64" height="34" rx="8"/>';
+    return o + '</svg>';
+  }
+
+  var demo = { id: null, step: 0, playing: false, timer: null, opener: null };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function demoLegend(inputs) {
+    if (!inputs.length) return '<span>Nothing pressed</span>';
+    return inputs.map(function (x) {
+      var m = x[1];
+      return '<span>' + chip(x[0]) + (DIRS[m] ? ' ' + ARROW[m] : ' ' + MODE[m]) + '</span>';
+    }).join('');
+  }
+  function demoDraw() {
+    var D = DEMOS[demo.id], st = D.steps[demo.step];
+    document.getElementById('demoPad').innerHTML = padSvg(st.i);
+    document.getElementById('demoLegend').innerHTML = demoLegend(st.i);
+    document.querySelectorAll('#demoSteps li').forEach(function (li, n) { li.classList.toggle('cur', n === demo.step); });
+    document.getElementById('demoPlay').textContent = demo.playing ? 'Pause' : 'Play';
+  }
+  function demoTick() {
+    clearTimeout(demo.timer);
+    if (!demo.playing) return;
+    var last = demo.step === DEMOS[demo.id].steps.length - 1;
+    demo.timer = setTimeout(function () {
+      demo.step = last ? 0 : demo.step + 1;
+      demoDraw(); demoTick();
+    }, last ? 2200 : 1500);
+  }
+  function demoOpen(id, opener) {
+    var D = DEMOS[id]; if (!D) return;
+    demo.id = id; demo.step = 0; demo.playing = !reduce; demo.opener = opener;
+    document.getElementById('demoTitle').textContent = D.name;
+    document.getElementById('demoWho').textContent = D.who;
+    document.getElementById('demoSteps').innerHTML = D.steps.map(function (s) { return '<li><span>' + rich(s.t) + '</span></li>'; }).join('');
+    var w = document.getElementById('demoWarn'); w.hidden = !D.warn; w.textContent = D.warn || '';
+    document.getElementById('demoMeta').textContent = (state.platform === 'ps' ? 'PlayStation' : 'Xbox') + ' · ' + { 'default': 'Default', classic: 'Classic', left: 'Left-handed' }[state.scheme];
+    var ov = document.getElementById('demoOv'); ov.hidden = false; ov.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    demoDraw(); demoTick();
+    document.getElementById('demoClose').focus();
+  }
+  function demoClose() {
+    clearTimeout(demo.timer); demo.playing = false;
+    var ov = document.getElementById('demoOv'); ov.classList.remove('open'); ov.hidden = true;
+    document.body.style.overflow = '';
+    if (demo.opener) demo.opener.focus();
+    demo.id = null;
+  }
+  function demoGo(n) {
+    var len = DEMOS[demo.id].steps.length;
+    demo.step = (demo.step + n + len) % len; demo.playing = false; clearTimeout(demo.timer); demoDraw();
+  }
+
   // ═══════ RENDER ═══════
   function keysHtml(k) {
     if (k.charAt(0) === '#') return '<span class="chip lbl">' + esc(k.slice(1)) + '</span>';
@@ -666,12 +892,12 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   function renderRows(rows) {
     return '<div class="rows">' + rows.map(function (r) {
       var useClassic = state.scheme === 'classic' && r.cl;
-      return '<div class="row' + (useClassic ? ' changed' : '') + '"><div class="keys">' + keysHtml(useClassic ? r.cl : r.k) + '</div><div class="act inline">' + rich(r.a) + badge(r.c) + '</div></div>';
+      return '<div class="row' + (useClassic ? ' changed' : '') + '"><div class="keys">' + keysHtml(useClassic ? r.cl : r.k) + '</div><div class="act inline">' + rich(r.a) + badge(r.c) + demoBtns(r.d) + '</div></div>';
     }).join('') + '</div>';
   }
   function renderNotes(notes) {
     if (!notes || !notes.length) return '';
-    return '<ul class="notes inline">' + notes.map(function (n) { return '<li>' + rich(n[0]) + badge(n[1]) + '</li>'; }).join('') + '</ul>';
+    return '<ul class="notes inline">' + notes.map(function (n) { return '<li>' + rich(n[0]) + badge(n[1]) + demoBtns(n[2]) + '</li>'; }).join('') + '</ul>';
   }
   function renderSteps(steps) {
     return '<ol class="steps inline">' + steps.map(function (s) { return '<li><span>' + rich(s) + '</span></li>'; }).join('') + '</ol>';
@@ -728,6 +954,27 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   });
   document.querySelectorAll('[data-scheme]').forEach(function (b) {
     b.addEventListener('click', function () { state.scheme = b.getAttribute('data-scheme'); save(); render(); });
+  });
+
+  document.getElementById('guide').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-demo]') : null;
+    if (b) demoOpen(b.getAttribute('data-demo'), b);
+  });
+  document.getElementById('demoClose').addEventListener('click', demoClose);
+  document.getElementById('demoOv').addEventListener('click', function (e) { if (e.target.id === 'demoOv') demoClose(); });
+  document.getElementById('demoPrev').addEventListener('click', function () { demoGo(-1); });
+  document.getElementById('demoNext').addEventListener('click', function () { demoGo(1); });
+  document.getElementById('demoPlay').addEventListener('click', function () { demo.playing = !demo.playing; demoDraw(); demoTick(); });
+  document.addEventListener('keydown', function (e) {
+    if (!demo.id) return;
+    if (e.key === 'Escape') demoClose();
+    else if (e.key === 'ArrowRight') demoGo(1);
+    else if (e.key === 'ArrowLeft') demoGo(-1);
+    else if (e.key === 'Tab') {
+      var f = document.querySelectorAll('#demoOv button'), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 
   // Keep the sticky bar under the shared gorgon.live nav bar when it loads.

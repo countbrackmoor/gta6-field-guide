@@ -6,6 +6,7 @@ Fan reference for playing GTA 6 the Red Dead way: controls, gunplay, hand-to-han
 
 - **Controller toggle:** PlayStation (default) or Xbox. Every button in the guide switches, including buttons inside sentences.
 - **Control scheme toggle:** Default, Classic or Left-handed, the game's three presets (Settings › Control Scheme). Left-handed mirrors sticks, bumpers, triggers and stick clicks. Classic swaps the rows the in-game Control Scheme screen lists as changed; those rows are highlighted. Prose uses scheme-aware tokens (`{melee}`, `{guard}`, `{crouch}`, `{run}`) that resolve per scheme.
+- **Move demos:** "▶ Show me" buttons open an animated controller that plays a move's inputs step by step. Demo data lives in `DEMOS` (steps of `[token, mode]`); tokens resolve through the same scheme logic as the text.
 - **Confidence badges:** each item is marked verified, reported (one source) or unverified. Temporary until every item is checked.
 - **Look:** synthwave beach. Sunset sky, striped sun and palm silhouettes; slow breathing glow, off under reduced motion.
 

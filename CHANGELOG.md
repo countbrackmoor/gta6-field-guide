@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.0] — 2026-12-06
+
+### Added
+- **Move demos:** a "▶ Show me" button on each grapple move and on the stealth choke opens an animated controller that plays the inputs step by step (hold, press, press twice, mash, stick direction), with the step list highlighted alongside.
+- Demos follow both toggles: PlayStation or Xbox layout and button labels, and Default, Classic or Left-handed bindings.
+- Play / pause, previous / next step, arrow keys and Escape; focus stays in the dialog and returns to the button on close. Under reduced motion it opens paused for manual stepping.
+- The arm-break demo carries the same "reported" warning as the guide.
+
 ## [1.2.0] — 2026-12-06
 
 ### Added
