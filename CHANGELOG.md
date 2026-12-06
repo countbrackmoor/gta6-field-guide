@@ -3,6 +3,17 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4.0] — 2026-12-06
+
+### Added
+- **Show toggle** (Everything / Verified only) beside Control scheme. Verified only hides unverified rows and notes, shows "N unverified items hidden" on affected cards, and drops the now-redundant tags. Default is Everything.
+- **Comic panels** in six move demos: German suplex, Lift Slam, Scoop Slam / Rock Bottom, flying triangle choke, single-leg takedown and choke from behind. Solid figures, one panel per input step plus a result panel, with motion arcs, impact bursts and KO marks. The current panel lights up with the controller; click a panel to jump to it.
+
+### Changed
+- The page shows two tags only: Verified and Unverified. "Reported" (one source) displays as Unverified; the data still keeps reported and untested apart.
+- `localStorage` schema 2 adds `conf: 'all' | 'verified'`; schema 1 saves migrate to `'all'`.
+- Demos end on a result step where the move has panels (the legend reads "Result").
+
 ## [1.3.0] — 2026-12-06
 
 ### Added

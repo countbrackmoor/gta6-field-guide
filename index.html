@@ -118,6 +118,7 @@ a { color: var(--cyan); }
 .badge { display: inline-flex; align-items: center; font: 700 9.5px/1 var(--f-body); letter-spacing: .09em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; vertical-align: 1px; margin-left: 6px; }
 .badge.v { color: var(--v); } .badge.r { color: var(--r); } .badge.u { color: var(--u); }
 .legend .badge { margin: 0; font-size: 11px; padding: 6px 10px; }
+.hid-note { margin: 8px 0 0; font-size: 12.5px; color: var(--dim); }
 
 ul.notes { list-style: none; margin: 6px 0 0; padding: 0; }
 ul.notes li { position: relative; padding: 6px 0 6px 16px; font-size: 14px; line-height: 1.45; }
@@ -182,6 +183,18 @@ ol.demo-steps li.cur::before { background: var(--pink); color: #22062e; border-c
 .demo-ctl button.play { background: linear-gradient(180deg, #ff6db5, var(--pink)); color: #22062e; border-color: transparent; }
 .demo-meta { margin-left: auto; font-size: 12px; color: var(--dim); }
 .demo-warn { margin: 8px 0 0; font-size: 12.5px; color: var(--r); }
+[hidden] { display: none !important; }
+.demo-box.wide { max-width: 780px; }
+.demo-box.wide .demo-pad { max-width: 400px; margin-left: auto; margin-right: auto; }
+.demo-strip { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 620px) { .demo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dp { -webkit-appearance: none; appearance: none; position: relative; display: flex; flex-direction: column; padding: 0; text-align: left; cursor: pointer; background: #2a1250; border: 3px solid #0d0619; border-radius: 6px; overflow: hidden; color: inherit; font: inherit; opacity: .5; transition: opacity .25s ease; outline: 2px solid transparent; outline-offset: -6px; }
+.dp.cur { opacity: 1; outline-color: var(--pink); }
+.dp:focus-visible { outline: 2px solid var(--cyan); }
+.dp svg { display: block; width: 100%; height: auto; }
+.dp .dn { position: absolute; top: 8px; left: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--pink); color: #22062e; font: 700 12px/24px var(--f-ui); text-align: center; }
+.dp .dc { flex: 1; display: block; padding: 8px 9px 9px; background: #fff1d6; color: #2a1036; font: 600 12.5px/1.35 var(--f-ui); border-top: 3px solid #0d0619; }
+.dp .dc .chip { background: #2a1036; border-color: #2a1036; }
 
 footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; line-height: 1.6; }
 @media (max-width: 600px) {
@@ -274,7 +287,6 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <div class="legend">
       <span class="lbl">Confidence</span>
       <span class="badge v">Verified</span>
-      <span class="badge r">Reported · one source</span>
       <span class="badge u">Unverified · test it</span>
     </div>
   </div>
@@ -298,6 +310,13 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
           <button type="button" data-scheme="left" aria-pressed="false">Left-handed</button>
         </div>
       </div>
+      <div class="ctl">
+        <span class="ctl-lbl" id="lbl-conf">Show</span>
+        <div class="seg" role="group" aria-labelledby="lbl-conf">
+          <button type="button" data-conf="all" aria-pressed="true">Everything</button>
+          <button type="button" data-conf="verified" aria-pressed="false">Verified only</button>
+        </div>
+      </div>
     </div>
     <div class="scheme-note" id="schemeNote" aria-live="polite"></div>
     <nav class="toc" id="toc" aria-label="Sections"></nav>
@@ -308,13 +327,13 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   <main id="guide"></main>
   <footer>
     Unofficial fan reference. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Change your scheme in game under Settings › Control Scheme; Default, Classic and Left-handed are the three presets, and buttons can't be rebound on console.
-    Confidence badges reflect what post-launch guides, the in-game settings screens and in-game tips confirm. Anything marked reported or unverified is worth testing yourself.
+    Verified items are confirmed by post-launch guides, the in-game settings screens, in-game tips or hands-on testing. Unverified items come from a single source or haven't been tested yet; switch Show to Verified only to hide them.
     <br>Sources: allthings.how, gtabase, PC Gamer, GameSpot, gta6bible, Beebom, Insider Gaming, gamerfuzion, vulkk, AlcastHQ, Neon Lights Media, meowdb, IGN, Hazard (YouTube), keengamer, gamerblurb, Destructoid, TweakTown and others.
   </footer>
 </div>
 
 <div class="demo-ov" id="demoOv" role="dialog" aria-modal="true" aria-labelledby="demoTitle" hidden>
-  <div class="demo-box">
+  <div class="demo-box" id="demoBox">
     <div class="demo-head">
       <div><h3 id="demoTitle"></h3><span class="demo-who" id="demoWho"></span></div>
       <button type="button" class="demo-x" id="demoClose" aria-label="Close">✕</button>
@@ -322,6 +341,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <div id="demoPad"></div>
     <div class="demo-legend inline" id="demoLegend" aria-live="polite"></div>
     <ol class="demo-steps inline" id="demoSteps"></ol>
+    <div class="demo-strip" id="demoStrip" hidden></div>
     <p class="demo-warn" id="demoWarn" hidden></p>
     <div class="demo-ctl">
       <button type="button" id="demoPrev" aria-label="Previous step">◀</button>
@@ -339,15 +359,16 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
   // ═══════ STORAGE (schema-versioned) ═══════
   var KEY = 'gta6-field-guide';
-  var SCHEMA = 1;
+  var SCHEMA = 2;
   function load() {
-    var d = { schema: SCHEMA, platform: 'ps', scheme: 'default' };
+    var d = { schema: SCHEMA, platform: 'ps', scheme: 'default', conf: 'all' };
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!raw || typeof raw !== 'object') return d;
-      // Migrations: bump SCHEMA and translate older shapes here.
+      // Migrations: schema 1 had no conf, so it falls back to 'all'. Bump SCHEMA and translate older shapes here.
       if (raw.platform === 'ps' || raw.platform === 'xb') d.platform = raw.platform;
       if (raw.scheme === 'default' || raw.scheme === 'classic' || raw.scheme === 'left') d.scheme = raw.scheme;
+      if (raw.conf === 'all' || raw.conf === 'verified') d.conf = raw.conf;
       return d;
     } catch (e) { return d; }
   }
@@ -400,9 +421,12 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       .replace(/\{([a-z0-9]+)\}/g, function (_, t) { return chip(t); })
       .replace(/\[([^\]]+)\]/g, '<span class="mod">$1</span>');
   }
+  // Data keeps 'r' (reported, one source) and 'u' (untested) apart; the page shows both as Unverified.
+  function isUnv(c) { return c === 'r' || c === 'u'; }
+  function vis(c) { return state.conf === 'all' || !isUnv(c); }
   function badge(c) {
-    return c === 'r' ? '<span class="badge r">Reported</span>'
-         : c === 'u' ? '<span class="badge u">Unverified</span>'
+    if (state.conf === 'verified') return '';
+    return isUnv(c) ? '<span class="badge u">Unverified</span>'
          : c === 'v' ? '<span class="badge v">Verified</span>' : '';
   }
 
@@ -721,8 +745,87 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   };
 
   // ═══════ MOVE DEMOS ═══════
+  // Comic-panel poses for the signature moves (side view, ground at y 178, framed by viewBox 36 34 228 156).
+  // j = you (Jason or Lucia), o = opponent. Joints: h head, n neck, p pelvis, e/w near elbow+wrist,
+  // E/W far elbow+wrist, k/f near knee+foot, K/F far knee+foot. Drawings are an interpretation, not Rockstar's animation.
+  function J(a) { var k = 'h n p e w E W k f K F'.split(' '), o = {}; k.forEach(function (n, i) { o[n] = a[i]; }); return o; }
+  function shift(P, dx) { var r = {}; ['j', 'o'].forEach(function (w) { r[w] = {}; for (var k in P[w]) r[w][k] = [P[w][k][0] + dx, P[w][k][1]]; }); return r; }
+  var FIG = {};
+  FIG.clinch = { j: J([[118,70],[120,84],[118,128],[138,96],[156,92],[136,104],[154,104],[124,152],[130,178],[112,152],[106,178]]),
+                 o: J([[182,70],[180,84],[182,128],[164,98],[152,94],[166,106],[152,108],[176,152],[170,178],[190,152],[196,178]]) };
+  FIG.back = { j: J([[154,72],[156,86],[150,128],[170,104],[182,116],[168,110],[178,122],[158,152],[164,178],[146,152],[138,178]]),
+               o: J([[186,70],[182,84],[176,128],[190,104],[196,122],[186,106],[192,124],[184,152],[190,178],[172,152],[166,178]]) };
+  FIG.sxLift = { j: J([[138,80],[146,92],[158,124],[160,98],[168,86],[158,102],[166,90],[168,150],[170,178],[146,152],[150,178]]),
+                 o: J([[124,58],[136,66],[170,84],[134,80],[128,94],[140,78],[146,92],[188,70],[204,58],[186,80],[200,72]]) };
+  FIG.sxSlam = { j: J([[100,168],[110,158],[146,138],[124,140],[140,130],[122,146],[138,136],[168,150],[178,178],[176,154],[190,178]]),
+                 o: J([[80,172],[90,160],[134,118],[82,150],[74,166],[94,148],[98,166],[150,96],[170,76],[160,104],[176,88]]) };
+  FIG.lwClinch = shift(FIG.clinch, 24);
+  FIG.lwGuil = { j: J([[162,72],[160,86],[156,126],[178,100],[174,118],[174,104],[170,122],[164,152],[166,178],[150,152],[146,178]]),
+                 o: J([[176,120],[186,112],[214,124],[186,132],[190,150],[190,130],[196,148],[222,152],[226,178],[210,152],[214,178]]) };
+  FIG.lwLift = { j: J([[160,74],[162,88],[160,124],[176,92],[178,76],[172,96],[176,80],[168,150],[170,178],[152,150],[150,178]]),
+                 o: J([[180,128],[180,114],[182,76],[186,124],[192,140],[176,124],[170,140],[178,56],[170,44],[190,58],[200,46]]) };
+  FIG.lwSlam = { j: J([[176,116],[166,122],[140,140],[178,138],[190,156],[172,140],[182,158],[130,156],[116,178],[140,160],[132,178]]),
+                 o: J([[214,170],[202,168],[166,170],[206,156],[214,148],[198,160],[192,152],[148,160],[132,172],[150,166],[134,174]]) };
+  FIG.scSetup = { j: J([[156,100],[148,106],[120,130],[166,128],[178,150],[160,104],[176,96],[126,154],[128,178],[114,154],[108,178]]),
+                  o: J([[176,72],[178,86],[184,128],[164,96],[156,104],[168,100],[160,110],[176,152],[170,178],[190,152],[196,178]]) };
+  FIG.scLift = { j: J([[136,76],[136,90],[134,126],[150,104],[160,100],[148,108],[158,104],[140,152],[142,178],[126,152],[124,178]]),
+                 o: J([[178,104],[166,100],[128,94],[176,114],[184,124],[170,112],[176,122],[112,86],[96,80],[110,96],[94,92]]) };
+  FIG.scSlam = { j: J([[158,84],[152,96],[138,128],[162,116],[168,134],[158,118],[162,136],[144,154],[146,178],[128,152],[124,178]]),
+                 o: J([[186,172],[174,172],[136,172],[180,160],[190,154],[170,162],[164,152],[118,166],[102,174],[120,170],[104,176]]) };
+  FIG.trJump = { j: J([[128,88],[140,82],[166,64],[152,92],[172,96],[146,96],[168,100],[190,54],[202,74],[176,90],[198,92]]),
+                 o: J([[182,72],[180,86],[182,128],[168,96],[160,84],[170,104],[162,112],[176,152],[170,178],[190,152],[196,178]]) };
+  FIG.trGround = { j: J([[100,170],[110,168],[146,166],[132,152],[156,148],[126,156],[150,154],[160,146],[176,150],[166,152],[182,160]]),
+                   o: J([[166,150],[178,140],[204,142],[168,158],[156,164],[184,156],[176,170],[200,170],[226,176],[212,170],[236,176]]) };
+  FIG.trOut = { j: J([[102,120],[104,134],[108,170],[96,152],[90,170],[112,150],[118,166],[126,150],[142,174],[130,156],[146,176]]),
+                o: J([[150,172],[162,170],[198,170],[150,162],[138,170],[160,160],[150,174],[218,170],[238,174],[220,174],[240,176]]) };
+  FIG.slShoot = { j: J([[152,116],[146,124],[118,140],[162,140],[172,150],[160,136],[176,146],[130,170],[122,178],[112,166],[104,178]]),
+                  o: J([[196,72],[192,86],[184,124],[204,98],[214,88],[200,104],[210,112],[170,138],[160,150],[190,152],[194,178]]) };
+  FIG.slDown = { j: J([[118,78],[118,92],[112,128],[128,110],[138,130],[126,114],[136,134],[118,152],[118,178],[106,152],[100,178]]),
+                 o: J([[214,172],[204,170],[168,168],[206,156],[216,150],[198,160],[192,152],[152,146],[138,132],[150,160],[134,168]]) };
+  FIG.zCrouch = { j: J([[154,104],[148,116],[132,146],[160,130],[168,140],[156,132],[164,144],[152,158],[146,178],[140,160],[126,178]]),
+                  o: FIG.back.o };
+  FIG.zChoke = { j: J([[170,68],[168,82],[158,126],[182,84],[190,78],[180,90],[188,86],[164,152],[170,178],[152,152],[146,178]]),
+                 o: J([[190,70],[186,84],[180,128],[196,100],[192,84],[200,104],[194,88],[188,152],[194,178],[176,152],[170,178]]) };
+  FIG.zSag = { j: FIG.zChoke.j,
+               o: J([[194,80],[188,92],[182,138],[198,110],[194,96],[202,114],[196,100],[192,158],[196,178],[176,160],[170,178]]) };
+  FIG.zOut = { j: J([[134,90],[130,104],[118,138],[144,124],[154,142],[140,126],[150,144],[132,170],[124,178],[120,162],[108,178]]),
+               o: J([[214,172],[202,170],[164,172],[206,162],[220,166],[196,162],[190,170],[146,168],[130,174],[148,172],[132,176]]) };
+
+  function figPerson(P, col, far) {
+    function seg(a, b, c, k, w) { return '<polyline points="' + a + ' ' + b + (c ? ' ' + c : '') + '" fill="none" stroke="' + k + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    return seg(P.p, P.K, P.F, far, 10) + seg(P.n, P.E, P.W, far, 10) + seg(P.n, P.p, null, col, 16) +
+      seg(P.p, P.k, P.f, col, 10) + '<circle cx="' + P.h[0] + '" cy="' + P.h[1] + '" r="11" fill="' + col + '"/>' + seg(P.n, P.e, P.w, col, 10);
+  }
+  function figCue(c) {
+    if (!c) return '';
+    var y = '#FFD36E', o = '';
+    if (c.wall) o += '<rect x="228" y="20" width="60" height="158" fill="#3a1d63" stroke="#5b3394" stroke-width="2"/>';
+    if (c.arc) { var a = c.arc; o += '<path d="M' + a[0] + ' ' + a[1] + ' Q' + a[2] + ' ' + a[3] + ' ' + a[4] + ' ' + a[5] + '" fill="none" stroke="' + y + '" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="' + a[4] + '" cy="' + a[5] + '" r="3.5" fill="' + y + '"/>'; }
+    if (c.burst) {
+      o += '<g stroke="' + y + '" stroke-width="3" stroke-linecap="round">';
+      [200, 230, 260, 290, 320, 345].forEach(function (d) {
+        var r = d * Math.PI / 180, x = c.burst[0], z = c.burst[1];
+        o += '<line x1="' + (x + Math.cos(r) * 14).toFixed(1) + '" y1="' + (z + Math.sin(r) * 14).toFixed(1) + '" x2="' + (x + Math.cos(r) * 26).toFixed(1) + '" y2="' + (z + Math.sin(r) * 26).toFixed(1) + '"/>';
+      });
+      o += '</g>';
+    }
+    if (c.word) o += '<text x="' + c.word[0] + '" y="' + c.word[1] + '" font-family="Orbitron,sans-serif" font-weight="900" font-size="20" fill="' + y + '" stroke="#0d0619" stroke-width="1.2" text-anchor="middle">' + c.word[2] + '</text>';
+    return o;
+  }
+  function figScene(key, cue) {
+    var P = FIG[key];
+    return '<svg viewBox="36 34 228 156" role="img" aria-hidden="true"><rect x="-600" y="-200" width="1500" height="600" fill="#2a1250"/>' +
+      (cue && cue.wall ? figCue({ wall: true }) : '') +
+      '<rect x="-600" y="178" width="1500" height="200" fill="#1a0a33"/><line x1="-600" y1="178" x2="900" y2="178" stroke="#5b3394" stroke-width="2"/>' +
+      '<ellipse cx="150" cy="181" rx="70" ry="4" fill="#000" opacity=".35"/>' +
+      figCue(cue ? { arc: cue.arc, burst: cue.burst, word: cue.word } : null) +
+      figPerson(P.o, '#3FE3FF', '#2a8fa6') + figPerson(P.j, '#FF4FA3', '#b8357a') + '</svg>';
+  }
+
   // Each step lists the inputs active during it: [token, mode]. Modes: hold | tap | twice | mash, or a stick direction.
   // Tokens go through resolve(), so demos follow the Controller and Control scheme toggles.
+  // f: comic-panel pose; c: panel cues; res: a result panel with no input.
+  var KO = { word: [228, 64, 'KO!'] };
   var DEMOS = {
     choke: { name: 'Choke from a grab', who: 'Both', steps: [
       { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
@@ -738,43 +841,48 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       { i: [['melee', 'hold']], t: 'Hold {melee} to spin around behind them.' }
     ]},
     suplex: { name: 'German suplex', who: 'Jason', steps: [
-      { i: [['r2', 'tap']], t: 'Grab them with {r2}, or start from behind.' },
-      { i: [['melee', 'hold']], t: 'Hold {melee} to take the back (skip if already behind).' },
-      { i: [], t: 'Let go of {melee}.' },
-      { i: [['lstick', 'down'], ['melee', 'tap']], t: 'Pull {lstick} back and press {melee} once. Don\'t mash.' }
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}, or start from behind.', f: 'clinch' },
+      { i: [['melee', 'hold']], t: 'Hold {melee} to take the back (skip if already behind).', f: 'back' },
+      { i: [['lstick', 'down'], ['melee', 'tap']], t: 'Let go of {melee}, then pull {lstick} back and press {melee} once. Don\'t mash.', f: 'sxLift', c: { arc: [196, 70, 160, 20, 112, 60] } },
+      { i: [], res: true, t: 'Suplex: instant knockout.', f: 'sxSlam', c: { burst: [80, 172], word: KO.word } }
     ]},
     lift: { name: 'Lift Slam', who: 'Jason', steps: [
-      { i: [['r2', 'tap']], t: 'Grab them with {r2} near a wall.' },
-      { i: [['lstick', 'up'], ['r2', 'tap']], t: 'Push {lstick} toward the wall and press {r2}: he locks a guillotine.' },
-      { i: [['melee', 'mash']], t: 'Mash {melee} to lift and slam.' }
+      { i: [['r2', 'tap']], t: 'Grab them with {r2} near a wall.', f: 'lwClinch', c: { wall: true } },
+      { i: [['lstick', 'up'], ['r2', 'tap']], t: 'Push {lstick} toward the wall and press {r2}: he locks a guillotine.', f: 'lwGuil', c: { wall: true } },
+      { i: [['melee', 'mash']], t: 'Mash {melee} to lift them.', f: 'lwLift', c: { wall: true, arc: [210, 150, 226, 96, 196, 50] } },
+      { i: [], res: true, t: 'Slam: instant knockout.', f: 'lwSlam', c: { wall: true, burst: [208, 168], word: [192, 64, 'KO!'] } }
     ]},
     scoop: { name: 'Scoop Slam / Rock Bottom', who: 'Jason', steps: [
-      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
-      { i: [['l2', 'hold'], ['lstick', 'downright']], t: 'Hold {l2} and push {lstick} down-right.' },
-      { i: [['l2', 'hold'], ['lstick', 'downright'], ['melee', 'twice']], t: 'Press {melee} twice. Injured: Scoop Slam. Healthy: Rock Bottom.' }
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.', f: 'clinch' },
+      { i: [['l2', 'hold'], ['lstick', 'downright']], t: 'Hold {l2} and push {lstick} down-right.', f: 'scSetup' },
+      { i: [['l2', 'hold'], ['lstick', 'downright'], ['melee', 'twice']], t: 'Press {melee} twice to lift.', f: 'scLift', c: { arc: [196, 120, 176, 66, 120, 76] } },
+      { i: [], res: true, t: 'Injured opponent: Scoop Slam. Healthy: Rock Bottom-style slam.', f: 'scSlam', c: { burst: [150, 174] } }
     ]},
     triangle: { name: 'Flying triangle choke', who: 'Lucia', steps: [
-      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
-      { i: [['lstick', 'down'], ['melee', 'tap']], t: 'Pull {lstick} straight back and press {melee}.' },
-      { i: [['melee', 'mash']], t: 'Mash {melee} until they go out.' }
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.', f: 'clinch' },
+      { i: [['lstick', 'down'], ['melee', 'tap']], t: 'Pull {lstick} straight back and press {melee}: she jumps the legs around.', f: 'trJump', c: { arc: [140, 120, 140, 50, 186, 46] } },
+      { i: [['melee', 'mash']], t: 'Mash {melee} to tighten the choke.', f: 'trGround' },
+      { i: [], res: true, t: 'Out cold. Near-certain one-on-one; risky against a group.', f: 'trOut', c: KO }
     ]},
     frontchoke: { name: 'Front choke', who: 'Lucia', steps: [
       { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
       { i: [['melee', 'hold']], t: 'Hold {melee}.' }
     ]},
     singleleg: { name: 'Single-leg takedown / hip toss', who: 'Both', steps: [
-      { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
-      { i: [['lstick', 'downleft'], ['melee', 'hold']], t: 'Push {lstick} down-left and hold {melee}.' }
+      { i: [['r2', 'tap']], t: 'Grab them with {r2}.', f: 'clinch' },
+      { i: [['lstick', 'downleft'], ['melee', 'hold']], t: 'Push {lstick} down-left and hold {melee}: shoot for the leg.', f: 'slShoot' },
+      { i: [], res: true, t: 'Takedown, or a hip toss depending on their weight, health and distance.', f: 'slDown', c: { burst: [196, 174] } }
     ]},
-    armbreak: { name: 'Arm break', who: 'Not confirmed', warn: 'Reported input; it\'s still on the in-game check sheet, and which diagonal trips them isn\'t confirmed.', steps: [
+    armbreak: { name: 'Arm break', who: 'Not confirmed', warn: 'Unverified input: it\'s still on the in-game check sheet, and which diagonal trips them isn\'t confirmed.', steps: [
       { i: [['r2', 'tap']], t: 'Grab them with {r2}.' },
       { i: [['lstick', 'downright'], ['melee', 'tap']], t: 'Push {lstick} diagonally down and press {melee} to trip them.' },
       { i: [['lstick', 'down'], ['melee', 'tap']], t: 'Straight down and {melee} to break the arm (or keep tapping {melee} to hit them).' }
     ]},
     sleeper: { name: 'Choke from behind', who: 'Both', steps: [
-      { i: [['crouch', 'tap']], t: 'Crouch with {crouch} and sneak up behind them.' },
-      { i: [['r2', 'hold']], t: 'Hold {r2} to grab them from behind.' },
-      { i: [['r2', 'hold'], ['melee', 'mash']], t: 'Keep holding {r2} and mash {melee} until they\'re out.' }
+      { i: [['crouch', 'tap']], t: 'Crouch with {crouch} and sneak up behind them.', f: 'zCrouch' },
+      { i: [['r2', 'hold']], t: 'Hold {r2} to grab them from behind.', f: 'zChoke' },
+      { i: [['r2', 'hold'], ['melee', 'mash']], t: 'Keep holding {r2} and mash {melee}.', f: 'zSag' },
+      { i: [], res: true, t: 'Out cold, quietly.', f: 'zOut', c: { word: [228, 140, 'zzz'] } }
     ]}
   };
   var DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], upleft: [-.71, -.71], upright: [.71, -.71], downleft: [-.71, .71], downright: [.71, .71] };
@@ -836,8 +944,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
   var demo = { id: null, step: 0, playing: false, timer: null, opener: null };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function demoLegend(inputs) {
-    if (!inputs.length) return '<span>Nothing pressed</span>';
+  function demoLegend(inputs, res) {
+    if (!inputs.length) return '<span>' + (res ? 'Result' : 'Nothing pressed') + '</span>';
     return inputs.map(function (x) {
       var m = x[1];
       return '<span>' + chip(x[0]) + (DIRS[m] ? ' ' + ARROW[m] : ' ' + MODE[m]) + '</span>';
@@ -846,8 +954,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   function demoDraw() {
     var D = DEMOS[demo.id], st = D.steps[demo.step];
     document.getElementById('demoPad').innerHTML = padSvg(st.i);
-    document.getElementById('demoLegend').innerHTML = demoLegend(st.i);
-    document.querySelectorAll('#demoSteps li').forEach(function (li, n) { li.classList.toggle('cur', n === demo.step); });
+    document.getElementById('demoLegend').innerHTML = demoLegend(st.i, st.res);
+    document.querySelectorAll('#demoSteps li, #demoStrip .dp').forEach(function (li) { li.classList.toggle('cur', +li.getAttribute('data-n') === demo.step); });
     document.getElementById('demoPlay').textContent = demo.playing ? 'Pause' : 'Play';
   }
   function demoTick() {
@@ -864,7 +972,15 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     demo.id = id; demo.step = 0; demo.playing = !reduce; demo.opener = opener;
     document.getElementById('demoTitle').textContent = D.name;
     document.getElementById('demoWho').textContent = D.who;
-    document.getElementById('demoSteps').innerHTML = D.steps.map(function (s) { return '<li><span>' + rich(s.t) + '</span></li>'; }).join('');
+    var figs = D.steps.some(function (s) { return s.f; });
+    document.getElementById('demoBox').classList.toggle('wide', figs);
+    document.getElementById('demoSteps').hidden = figs;
+    document.getElementById('demoStrip').hidden = !figs;
+    document.getElementById('demoSteps').innerHTML = figs ? '' : D.steps.map(function (s, n) { return '<li data-n="' + n + '"><span>' + rich(s.t) + '</span></li>'; }).join('');
+    document.getElementById('demoStrip').innerHTML = !figs ? '' : D.steps.map(function (s, n) {
+      return '<button type="button" class="dp" data-n="' + n + '" aria-label="Step ' + (n + 1) + '"><span class="dn">' + (n + 1) + '</span>' + figScene(s.f, s.c) + '<span class="dc inline">' + rich(s.t) + '</span></button>';
+    }).join('');
+    document.getElementById('demoStrip').style.setProperty('--n', D.steps.length);
     var w = document.getElementById('demoWarn'); w.hidden = !D.warn; w.textContent = D.warn || '';
     document.getElementById('demoMeta').textContent = (state.platform === 'ps' ? 'PlayStation' : 'Xbox') + ' · ' + { 'default': 'Default', classic: 'Classic', left: 'Left-handed' }[state.scheme];
     var ov = document.getElementById('demoOv'); ov.hidden = false; ov.classList.add('open');
@@ -907,12 +1023,19 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       return '<div><span class="sw" style="background:' + l[0] + (l[1] === 'Irredeemable' ? ';border:1px solid #8A93A3' : '') + '"></span><span class="nm">' + l[1] + '</span><span class="ds">' + l[2] + '</span></div>';
     }).join('') + '</div>';
   }
+  function hidNote(n) {
+    return n ? '<p class="hid-note">' + n + ' unverified item' + (n > 1 ? 's' : '') + ' hidden</p>' : '';
+  }
   function renderCard(c) {
+    var rows = (c.rows || []).filter(function (r) { return vis(r.c); });
+    var notes = (c.notes || []).filter(function (n) { return vis(n[1]); });
+    var hidden = (c.rows || []).length - rows.length + (c.notes || []).length - notes.length;
+    if (!rows.length && !notes.length && !c.steps && !c.ladder) return '';
     var h = '<article class="card' + (c.wide ? ' wide' : '') + '"><h3><span>' + esc(c.title) + '</span>' + badge(c.conf) + '</h3>';
     if (c.ladder) h += renderLadder();
-    if (c.rows) h += renderRows(c.rows);
+    if (rows.length) h += renderRows(rows);
     if (c.steps) h += renderSteps(c.steps);
-    return h + renderNotes(c.notes) + '</article>';
+    return h + renderNotes(notes) + hidNote(hidden) + '</article>';
   }
   function renderStats() {
     return '<div class="stats">' + STATS.map(function (s) {
@@ -921,7 +1044,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   }
   function renderTargets() {
     return '<div class="grid" style="margin-bottom:18px">' + TARGETS.map(function (t) {
-      return '<article class="card target"><div class="tier">' + esc(t.tier) + '</div><h3><span>' + esc(t.name) + '</span></h3><span class="take">' + esc(t.take) + '</span>' + badge(t.takeConf) + renderNotes(t.notes) + '</article>';
+      var notes = t.notes.filter(function (n) { return vis(n[1]); });
+      return '<article class="card target"><div class="tier">' + esc(t.tier) + '</div><h3><span>' + esc(t.name) + '</span></h3><span class="take">' + esc(t.take) + '</span>' + badge(t.takeConf) + renderNotes(notes) + hidNote(t.notes.length - notes.length) + '</article>';
     }).join('') + '</div>';
   }
 
@@ -943,6 +1067,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     document.getElementById('schemeNote').innerHTML = SCHEME_NOTES[state.scheme].replace(/\{([a-z0-9]+)\}/g, function (_, t) { return chip(t); });
     document.querySelectorAll('[data-plat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-plat') === state.platform)); });
     document.querySelectorAll('[data-scheme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scheme') === state.scheme)); });
+    document.querySelectorAll('[data-conf]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-conf') === state.conf)); });
     if (io) { io.disconnect(); document.querySelectorAll('.section').forEach(function (s) { io.observe(s); }); }
   }
 
@@ -955,6 +1080,9 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   document.querySelectorAll('[data-scheme]').forEach(function (b) {
     b.addEventListener('click', function () { state.scheme = b.getAttribute('data-scheme'); save(); render(); });
   });
+  document.querySelectorAll('[data-conf]').forEach(function (b) {
+    b.addEventListener('click', function () { state.conf = b.getAttribute('data-conf'); save(); render(); });
+  });
 
   document.getElementById('guide').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-demo]') : null;
@@ -963,6 +1091,10 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   document.getElementById('demoClose').addEventListener('click', demoClose);
   document.getElementById('demoOv').addEventListener('click', function (e) { if (e.target.id === 'demoOv') demoClose(); });
   document.getElementById('demoPrev').addEventListener('click', function () { demoGo(-1); });
+  document.getElementById('demoStrip').addEventListener('click', function (e) {
+    var p = e.target.closest ? e.target.closest('.dp') : null;
+    if (p) { demo.step = +p.getAttribute('data-n'); demo.playing = false; clearTimeout(demo.timer); demoDraw(); }
+  });
   document.getElementById('demoNext').addEventListener('click', function () { demoGo(1); });
   document.getElementById('demoPlay').addEventListener('click', function () { demo.playing = !demo.playing; demoDraw(); demoTick(); });
   document.addEventListener('keydown', function (e) {
