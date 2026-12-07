@@ -3,6 +3,27 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.2.0] — 2026-12-07
+
+### Added
+- **Installable app.** `manifest.webmanifest`, a service worker (`sw.js`) and home-screen icons (`icons/`): add it to the iPhone Home Screen from Safari's Share menu, or install it from Chrome/Edge. Opens full screen with its own icon and name ("GTA 6 Guide").
+- **Works offline** once opened online: the page is network-first with a 3.5 s timeout, falling back to the cached copy; icons, the manifest and `../nav.js` are cached; Google Fonts are stale-while-revalidate. Updates land the next time the app opens with a connection.
+- **"Use it as an app" box** above the footer: install steps for iPhone, an Install app button where the browser offers one, and a note once you're in the app.
+- **Copy my save / Load a save:** moves ticks and settings between Safari and the installed app (iOS keeps their storage separate). A pasted save goes through the normal schema migration on reload.
+
+### Changed
+- Inside the installed app, the shared "← gorgon.live" bar isn't loaded (it would sit under the status bar). `../nav.js` is now added by a small inline loader in the browser only.
+- Safe-area padding for notched iPhones (`viewport-fit=cover`, top bar, page edges, bottom).
+
+## [2.1.1] — 2026-12-07
+
+### Changed
+- **Phones (≤600 px):** Story, Controller, Control scheme and Show now fold behind one button beside Field Guide / Garage. The button shows the current picks (e.g. "Ch 3 · PS", plus Classic/Lefty or Verified when set). Tapping a section link closes it; Escape closes it too. The collapsed top bar is about 98 px tall, down from about 315 px.
+- Jump links on phones land just below the shorter bar (scroll padding 300 → 150 px).
+
+### Fixed
+- The Control scheme buttons ran about 18 px past the screen edge on 390 px phones; label and buttons now wrap.
+
 ## [2.1.0] — 2026-12-07
 
 ### Added

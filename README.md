@@ -10,6 +10,8 @@ Fan reference for playing GTA 6 the Red Dead way: controls, gunplay, hand-to-han
 - **Confidence:** the page shows Verified or Unverified; the data keeps `'r'` (reported, one source) and `'u'` (untested) apart. The Show toggle (Everything / Verified only) hides unverified items. Temporary until every item is checked.
 - **Garage tab (`#garage`):** all 281 standout vehicles in the game's 25 sets, plus 20 garages, with Found / Kept / Owned ticks, filters and edition toggles (Ultimate Edition, GTA+, Pre-order bonus). Data lives in `STANDOUTS` (rows of `[set, name, type, area, where, GTABoss slug, edition, chapter, conf, note]`), `GARAGES`, `PICKS` and `RULES`. Map links go to GTABoss (`https://www.gtaboss.gg/gta-6/map/standout-vehicles-<slug>`); an empty slug means no page was found. Story-linked rows lock by chapter (see below).
 - **Story chapters:** a first-visit picker and a Story selector (Ch 1–5 · Show Everything) hide story-linked items past your chapter behind 🔒 stubs. Items take a chapter as `ch` (rows: `R(..., ch)`, notes: `[text, conf, demo, ch]`, cards and targets: `ch:`, standouts index 7, garages index 8): `0`/absent = not story-linked, `1`–`5` = from that chapter, `6` = after the story, `'x'` = unconfirmed. `6` and `'x'` only show with Show Everything.
+- **Phones:** below 600 px the Story / Controller / Control scheme / Show controls fold behind one summary button beside the view tabs.
+- **App:** installable (iPhone: Safari › Share › Add to Home Screen; Chrome/Edge: Install app) and works offline. `manifest.webmanifest`, `sw.js` (cache `gta6-guide-<version>`; bump it on each release so old caches clear) and `icons/` (`icon.svg`, `apple-touch-icon.png` 180, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`). The installed app skips the shared nav bar. iOS keeps the app's storage separate from Safari's, so **Copy my save / Load a save** moves it.
 - **Look:** synthwave beach. Sunset sky, striped sun and palm silhouettes; slow breathing glow, off under reduced motion.
 
 ## Storage
@@ -18,6 +20,6 @@ Fan reference for playing GTA 6 the Red Dead way: controls, gunplay, hand-to-han
 
 ## Stack
 
-Single `index.html`, vanilla JS, no build step. Google Fonts (Orbitron, Space Grotesk, Inter) is the only external request; GTABoss map links open in a new tab. Loads the shared `../nav.js` bar on gorgon.live and fails silently elsewhere.
+Single `index.html` plus `manifest.webmanifest`, `sw.js` and `icons/`; vanilla JS, no build step. Google Fonts (Orbitron, Space Grotesk, Inter) is the only external request; GTABoss map links open in a new tab. Loads the shared `../nav.js` bar on gorgon.live in the browser (not in the installed app) and fails silently elsewhere.
 
 Unofficial; not affiliated with Rockstar Games or Take-Two Interactive.
