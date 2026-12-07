@@ -3,6 +3,21 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.1.0] — 2026-12-07
+
+### Added
+- **Story chapter spoiler gate.** On first visit (and once for anyone with an older save) a picker asks which chapter you're on: Chapter 1–5 or Show Everything.
+- **Story selector** (Ch 1–5 · Show Everything) at the top of both tabs, above the Controller / Control scheme / Show row. On phones the chapter buttons shorten to numbers.
+- Story-linked items carry a chapter. Items past your chapter are hidden behind a stub: whole cards and robbery targets show "🔒 … Unlocks in Chapter N", cards show "🔒 N story items hidden", and locked standouts and garages show "🔒 Story vehicle / garage" with no name. Items whose chapter isn't confirmed, and post-story items, only show with Show Everything.
+- Tagged so far: Breakfast Run (Ch 2); Snap Gun, Dye Pack Jammer, Yasmani fencing, payday loans and small banks (Ch 3); vaults (Ch 4); registration tiers, Slim Jim, Key Cloner (Ch 2–4); 9 standouts and 9 garages.
+
+### Changed
+- Tap-to-reveal blur on story vehicles and garages replaced by the chapter locks.
+- Story standouts now say how to get them, since they only show once you've reached them: Raul's Tempesta (Randy's gift, Domestic Timbers, Ch 4), KD's SFB 1000 (Dre'Quan's Gift, Ch 4), Blazin' Phoenix (Cal's fishing reward), Vanessa's Growler (Del Rio Boulevard, Ch 3). These four are now Verified (two or more sources).
+- Store N' Bolt unlocks after a Chapter 3 story mission; Domestic Timbers comes with Raul's Tempesta (Verified).
+- Garage tally counts spots "you can get so far" (your editions and chapter).
+- `localStorage` schema 4 adds `chapter: 1–5 | 'all' | null`; older saves migrate with `null`, which opens the picker once. Everything else is kept.
+
 ## [2.0.0] — 2026-12-06
 
 ### Added
