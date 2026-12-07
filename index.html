@@ -26,7 +26,7 @@
   --f-body: 'Inter', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 175px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 215px; }
 body {
   margin: 0; color: var(--text); font: 15px/1.5 var(--f-body);
   background:
@@ -238,12 +238,30 @@ details.vset > summary:focus-visible { outline: 2px solid var(--cyan); outline-o
 .vmap { font: 600 12.5px/1 var(--f-ui); color: var(--cyan); text-decoration: none; border: 1px solid rgba(var(--cyanrgb), .5); border-radius: 999px; padding: 8px 11px; white-space: nowrap; }
 .vmap:hover { background: rgba(var(--cyanrgb), .12); }
 .vmap.none { color: var(--dim); border-color: var(--line2); }
-.spoil { filter: blur(5px); cursor: pointer; border-radius: 4px; background: rgba(255,255,255,.06); }
-.spoil.shown { filter: none; background: none; cursor: auto; }
-.spoil:focus-visible { outline: 2px solid var(--cyan); }
 .gprice { font: 600 13px/1.3 var(--f-ui); color: var(--sun); text-align: right; white-space: nowrap; }
 .gprice small { display: block; color: var(--dim); font-weight: 500; }
 .empty { padding: 16px; color: var(--dim); font-size: 14px; }
+
+/* ── Story chapter (spoiler gate) ── */
+.story-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.seg.ch button { padding: 0 12px; }
+.lock-note { margin: 8px 0 0; font-size: 12.5px; color: var(--gold); }
+.card.stub { animation: none; background: rgba(40,17,70,.45); border-style: dashed; }
+.card.stub h3 { color: var(--muted); font-size: 16px; }
+.vrow.lock .vname, .grow.lock .vname { color: var(--muted); }
+.vrow.lock .vwhere, .grow.lock .vwhere { color: var(--gold); }
+.gate { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(8,3,18,.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.gate-box { width: 100%; max-width: 520px; background: #1d0c3a; border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px 20px; box-shadow: 0 0 0 1px rgba(255,79,163,.2), 0 24px 70px rgba(0,0,0,.65); }
+.gate-box h2 { margin: 0 0 8px; font: 900 22px/1.2 var(--f-head); letter-spacing: .03em; color: #fff; }
+.gate-box p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+.gate-chs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.gate-box button { -webkit-appearance: none; appearance: none; border: 1px solid var(--line); background: rgba(40,17,70,.9); color: #fff; font: 600 14px/1.2 var(--f-ui); min-height: 48px; border-radius: 10px; cursor: pointer; }
+.gate-box button:hover { border-color: var(--pink); }
+.gate-box button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.gate-box button small { display: block; font-size: 10.5px; color: var(--dim); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.gate-box .gate-all { width: 100%; background: linear-gradient(180deg, #ff6db5, var(--pink)); color: #22062e; border-color: transparent; }
+.gate-box .gate-hint { margin: 12px 0 0; font-size: 12.5px; color: var(--dim); }
+@media (max-width: 420px) { .gate-chs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; line-height: 1.6; }
 @media (max-width: 600px) {
@@ -252,6 +270,9 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   .row .keys { flex-basis: 112px; }
   .ctl { width: 100%; justify-content: space-between; }
   .seg button { padding: 0 11px; font-size: 12.5px; }
+  .chx { display: none; }
+  .seg.ch button { padding: 0 10px; }
+  html { scroll-padding-top: 300px; }
 }
 </style>
 </head>
@@ -347,6 +368,17 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       <a href="#guide-top" data-view="guide">Field Guide</a>
       <a href="#garage" data-view="garage">Garage</a>
     </nav>
+    <div class="story-row ctl">
+      <span class="ctl-lbl" id="lbl-ch">Story</span>
+      <div class="seg ch" role="group" aria-labelledby="lbl-ch">
+        <button type="button" data-ch="1" aria-pressed="false" aria-label="Chapter 1"><span class="chx">Ch </span>1</button>
+        <button type="button" data-ch="2" aria-pressed="false" aria-label="Chapter 2"><span class="chx">Ch </span>2</button>
+        <button type="button" data-ch="3" aria-pressed="false" aria-label="Chapter 3"><span class="chx">Ch </span>3</button>
+        <button type="button" data-ch="4" aria-pressed="false" aria-label="Chapter 4"><span class="chx">Ch </span>4</button>
+        <button type="button" data-ch="5" aria-pressed="false" aria-label="Chapter 5"><span class="chx">Ch </span>5</button>
+        <button type="button" data-ch="all" aria-pressed="false">Show Everything</button>
+      </div>
+    </div>
     <div class="ctls">
       <div class="ctl guide-only">
         <span class="ctl-lbl" id="lbl-plat">Controller</span>
@@ -407,6 +439,22 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   </div>
 </div>
 
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="gate-box">
+    <h2 id="gateTitle">Where are you in the story?</h2>
+    <p>Pick the chapter you're on. Story details from later chapters stay locked, and you can change this anytime with <b>Story</b> at the top.</p>
+    <div class="gate-chs">
+      <button type="button" data-gate="1"><small>Chapter</small>1</button>
+      <button type="button" data-gate="2"><small>Chapter</small>2</button>
+      <button type="button" data-gate="3"><small>Chapter</small>3</button>
+      <button type="button" data-gate="4"><small>Chapter</small>4</button>
+      <button type="button" data-gate="5"><small>Chapter</small>5</button>
+    </div>
+    <button type="button" class="gate-all" data-gate="all">Show Everything</button>
+    <p class="gate-hint">Haven't started? Pick Chapter 1.</p>
+  </div>
+</div>
+
 <script src="../nav.js" onerror="this.remove()"></script>
 <script>
 (function () {
@@ -414,10 +462,10 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
   // ═══════ STORAGE (schema-versioned) ═══════
   var KEY = 'gta6-field-guide';
-  var SCHEMA = 3;
+  var SCHEMA = 4;
   function load() {
     var d = { schema: SCHEMA, platform: 'ps', scheme: 'default', conf: 'all',
-      own: { ue: false, gtap: false, pre: false }, found: {}, kept: {}, garages: {}, hideFound: false, hideCant: false };
+      own: { ue: false, gtap: false, pre: false }, found: {}, kept: {}, garages: {}, hideFound: false, hideCant: false, chapter: null };
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!raw || typeof raw !== 'object') return d;
@@ -432,6 +480,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         if (raw[k] && typeof raw[k] === 'object') for (var id in raw[k]) if (raw[k][id] === 1) d[k][id] = 1;
       });
       d.hideFound = raw.hideFound === true; d.hideCant = raw.hideCant === true;
+      // Schema 4 adds the story chapter (1–5 or 'all'). Older saves have none, so the chapter picker opens once.
+      if (raw.chapter === 'all' || [1, 2, 3, 4, 5].indexOf(raw.chapter) >= 0) d.chapter = raw.chapter;
       return d;
     } catch (e) { return d; }
   }
@@ -493,10 +543,33 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
          : c === 'v' ? '<span class="badge v">Verified</span>' : '';
   }
 
+  // Story chapters. ch on an item: 0/absent = not story-linked; 1–5 = shown from that chapter;
+  // 6 = after the story; 'x' = chapter not confirmed. 6 and 'x' only show with Show Everything.
+  var CHAPTERS = 5;
+  function chOk(ch) {
+    if (!ch || state.chapter === 'all') return true;
+    if (ch === 'x' || ch > CHAPTERS || state.chapter == null) return false;
+    return ch <= state.chapter;
+  }
+  function unlockText(chs) {
+    var nums = chs.filter(function (c) { return typeof c === 'number' && c <= CHAPTERS; });
+    if (!nums.length) return 'shown with Show Everything';
+    var lo = Math.min.apply(null, nums), same = nums.length === chs.length && nums.every(function (c) { return c === lo; });
+    return same ? 'unlocks in Chapter ' + lo : 'unlocks from Chapter ' + lo;
+  }
+  function lockNote(chs) {
+    if (!chs.length) return '';
+    return '<p class="lock-note">🔒 ' + chs.length + ' story item' + (chs.length > 1 ? 's' : '') + ' hidden · ' + unlockText(chs) + '</p>';
+  }
+  function stubCard(title, ch, wide) {
+    var t = unlockText([ch]);
+    return '<article class="card stub' + (wide ? ' wide' : '') + '"><h3><span>🔒 ' + esc(title) + '</span></h3><p class="lock-note">' + t.charAt(0).toUpperCase() + t.slice(1) + '</p></article>';
+  }
+
   // ═══════ CONTENT ═══════
   // rows: { k: keys, a: action, c: conf, cl: Classic keys (only where guides list a Classic change) }
-  // notes: [text, conf]   conf: 'v' verified | 'r' reported | 'u' unverified
-  function R(k, a, c, cl, d) { return { k: k, a: a, c: c, cl: cl, d: d }; }
+  // notes: [text, conf, demo, ch]   conf: 'v' verified | 'r' reported | 'u' unverified; ch: story chapter (see chOk)
+  function R(k, a, c, cl, d, ch) { return { k: k, a: a, c: c, cl: cl, d: d, ch: ch }; }
 
   var SECTIONS = [
     { id: 'controls', title: 'Core controls', nav: 'Controls', cards: [
@@ -667,7 +740,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         R('{r1}', 'In the partner menu: switch character'),
         R('{right} [hold]', 'Pass a duffel bag to your partner', 'r')
       ], notes: [
-        ['Free switching unlocks after **Breakfast Run** (Chapter 2).'],
+        ['Free switching unlocks after **Breakfast Run** (Chapter 2).', null, null, 2],
         ['The relationship has 4 levels. Time together (dates, gym, pool, kayaking, robbing as a pair) raises it; ignoring texts lowers it.'],
         ['Handing bags over sometimes glitches and the bag vanishes; switching characters to keep looting is safer (one creator).', 'r']
       ]}
@@ -728,9 +801,9 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
     { id: 'robbery', title: 'Robberies', nav: 'Robberies', intro: 'Quiet pays. Control the staff, kill the alarm, wipe the cameras, take the loot, then leave looking like someone else.', custom: 'targets', cards: [
       { title: 'Unlock these first', conf: 'v', notes: [
-        ['**Snap Gun:** from Yasmani in Chapter 3. Finish one of his jewelry jobs and bring him the piece. It picks locked doors without tripping their alarm: work {lstick} until the lock turns purple, then pump {r2}.'],
-        ['**Dye Pack Jammer:** from Raul\'s crew in *Credit Check* (Chapter 3). Fences won\'t buy marked bills without it. That mission also opens payday loans and small banks.'],
-        ['**Vaults** open up after an optional mission at the very end of Chapter 4.'],
+        ['**Snap Gun:** from Yasmani in Chapter 3. Finish one of his jewelry jobs and bring him the piece. It picks locked doors without tripping their alarm: work {lstick} until the lock turns purple, then pump {r2}.', null, null, 3],
+        ['**Dye Pack Jammer:** from Raul\'s crew in *Credit Check* (Chapter 3). Fences won\'t buy marked bills without it. That mission also opens payday loans and small banks.', null, null, 3],
+        ['**Vaults** open up after an optional mission at the very end of Chapter 4.', null, null, 4],
         ['**Kit:** a suppressor on every gun you\'ll use, masks (gun-store neckwear) and spare outfits in the trunk.']
       ]},
       { title: 'The quiet robbery', conf: 'v', steps: [
@@ -755,8 +828,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['**Throwaway outfits:** rob a clothing store and its racks switch to 3 temporary outfits. You wear one over your clothes and drop it anytime, even riding.', 'r'],
         ['**Bikes** have no trunk wardrobe, but your weapon loadout still works from the back of the bike.', 'r'],
         ['**Helicopter backup:** park one near the job as a second way out. You can\'t own or store aircraft.', 'v'],
-        ['**Fence it yourself.** Yasmani pays the most for marked bills.'],
-        ['Yasmani also pays the most for jewelry, and more jobs for him raise his rates. Sending your partner with the **Fence Goods** order saves the drive but pays slightly less.'],
+        ['**Fence it yourself.** Yasmani pays the most for marked bills.', null, null, 3],
+        ['Yasmani also pays the most for jewelry, and more jobs for him raise his rates. Sending your partner with the **Fence Goods** order saves the drive but pays slightly less.', null, null, 3],
         ['A dark green map icon means a place you\'ve already hit; light green means fresh.', 'r'],
         ['Getaway car: a sporty sedan, pickup or SUV with 4+ trunk slots for stores, a van for banks.', 'r']
       ]},
@@ -807,7 +880,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     ]},
     { tier: 'Smash ’n’ Grab', name: 'Jewelry / diamond store', take: '$10,000–$25,000, depending on the store', notes: [
       ['Guards across several rooms, an alarm panel, a CCTV room, a code safe and display cases.'],
-      ['Case it unmasked first, then come in the **back door with the Snap Gun**.'],
+      ['Case it unmasked first, then come in the **back door with the Snap Gun**.', null, null, 3],
       ['Order: knock out staff › alarm › footage › safe › **display cases last** (smashing one while the alarm is live trips it).'],
       ['Bring your partner: 4 bags between you is what a high-end store takes.'],
       ['Holster before you walk out; passersby report drawn guns.'],
@@ -818,7 +891,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       ['Go at night, when there are fewer customers. Shoot guards in the knees or elbows first: guards who surrendered get back up when backup arrives.', 'r'],
       ['No safe code? Blow the safe last, never mid-robbery.', 'r']
     ]},
-    { tier: 'Bank', name: 'Payday loans & small banks', take: 'A high-security Fleeca: $10,000–$30,000 (drawer + safe)', notes: [
+    { tier: 'Bank', ch: 3, name: 'Payday loans & small banks', take: 'A high-security Fleeca: $10,000–$30,000 (drawer + safe)', notes: [
       ['Cameras **upload to the cloud**: footage can\'t be wiped, so shoot the cameras out before anyone sees you.'],
       ['Snap Gun on the back door; you need the Dye Pack Jammer for the bills.'],
       ['Don\'t blow a bank safe; it sets off the alarm.'],
@@ -827,7 +900,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       ['About 90 seconds before high-security cloud cameras alert police.', 'r'],
       ['Bank and payday loan alarms can\'t be switched off, and police come instantly (one creator; conflicts with the general "kill the alarm" step).', 'r']
     ]},
-    { tier: 'Vault', name: 'Large-bank vaults', take: 'Up to about $205,000 per large bank', notes: [
+    { tier: 'Vault', ch: 4, name: 'Large-bank vaults', take: 'Up to about $205,000 per large bank', notes: [
       ['**Can\'t be picked, drilled, coded or blown.** Follow an armored security truck and go in while its guard has the vault open. Stay back; a driver who sees you gets suspicious.'],
       ['After two payday loan jobs for Yasmani, he sells a tip on the next delivery for $10,000.'],
       ['**Instant 4 stars**, with roadblocks, spike strips and helicopters. Rob the safe first, leave the vault for last, grab the bills you can see and go: about 30 seconds before police arrive.'],
@@ -1132,15 +1205,17 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     return n ? '<p class="hid-note">' + n + ' unverified item' + (n > 1 ? 's' : '') + ' hidden</p>' : '';
   }
   function renderCard(c) {
-    var rows = (c.rows || []).filter(function (r) { return vis(r.c); });
-    var notes = (c.notes || []).filter(function (n) { return vis(n[1]); });
-    var hidden = (c.rows || []).length - rows.length + (c.notes || []).length - notes.length;
-    if (!rows.length && !notes.length && !c.steps && !c.ladder) return '';
+    if (!chOk(c.ch)) return stubCard(c.title, c.ch, c.wide);
+    var locked = [];
+    var rows = (c.rows || []).filter(function (r) { if (!vis(r.c)) return false; if (!chOk(r.ch)) { locked.push(r.ch); return false; } return true; });
+    var notes = (c.notes || []).filter(function (n) { if (!vis(n[1])) return false; if (!chOk(n[3])) { locked.push(n[3]); return false; } return true; });
+    var hidden = (c.rows || []).filter(function (r) { return !vis(r.c); }).length + (c.notes || []).filter(function (n) { return !vis(n[1]); }).length;
+    if (!rows.length && !notes.length && !c.steps && !c.ladder) return locked.length ? stubCard(c.title, locked[0], c.wide) : '';
     var h = '<article class="card' + (c.wide ? ' wide' : '') + '"><h3><span>' + esc(c.title) + '</span>' + badge(c.conf) + '</h3>';
     if (c.ladder) h += renderLadder();
     if (rows.length) h += renderRows(rows);
     if (c.steps) h += renderSteps(c.steps);
-    return h + renderNotes(notes) + hidNote(hidden) + '</article>';
+    return h + renderNotes(notes) + hidNote(hidden) + lockNote(locked) + '</article>';
   }
   function renderStats() {
     return '<div class="stats">' + STATS.map(function (s) {
@@ -1149,15 +1224,18 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   }
   function renderTargets() {
     return '<div class="grid" style="margin-bottom:18px">' + TARGETS.map(function (t) {
-      var notes = t.notes.filter(function (n) { return vis(n[1]); });
-      return '<article class="card target"><div class="tier">' + esc(t.tier) + '</div><h3><span>' + esc(t.name) + '</span></h3><span class="take">' + esc(t.take) + '</span>' + badge(t.takeConf) + renderNotes(notes) + hidNote(t.notes.length - notes.length) + '</article>';
+      if (!chOk(t.ch)) return stubCard(t.tier + ': ' + t.name, t.ch);
+      var locked = [];
+      var notes = t.notes.filter(function (n) { if (!vis(n[1])) return false; if (!chOk(n[3])) { locked.push(n[3]); return false; } return true; });
+      var unv = t.notes.filter(function (n) { return !vis(n[1]); }).length;
+      return '<article class="card target"><div class="tier">' + esc(t.tier) + '</div><h3><span>' + esc(t.name) + '</span></h3><span class="take">' + esc(t.take) + '</span>' + badge(t.takeConf) + renderNotes(notes) + hidNote(unv) + lockNote(locked) + '</article>';
     }).join('') + '</div>';
   }
 
 
   // ═══════ GARAGE ═══════
   var STANDOUT_SETS=["Ultra-Luxe", "Street Racer", "Stock Car", "Race Bikes", "Demolition Derby", "Mudder", "Donks", "Lowriders", "Hot Rods", "Ripped & Shredded", "Retro", "All-Terrain", "DriveShaft Famous", "Chopper", "Topper", "Blinged Up", "Girlypop", "Patriot", "Swamp Style", "Leonida Man", "Fine Art", "Law & Order", "Clout Chaser", "Pedal Power", "Throwback"];
-  // [set, name, type c/b/o/a, area, where, GTABoss slug, edition ue|gtap|pre, story-linked, conf, note]
+  // [set, name, type c/b/o/a, area, where, GTABoss slug, edition ue|gtap|pre, story chapter (see chOk), conf, note]
   var STANDOUTS=[
     [0, "Avalanche Supervolito", "a", "Gloriana Key", "Roof of an apartment block in Tequesta", "", "", 0, "r", ""],
     [0, "Benefactor Fatstaks Dubsta", "c", "Vice Beach", "Luxury home on Starfish Island", "benefactor-fatstaks-dubsta", "", 0, "r", ""],
@@ -1170,7 +1248,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     [0, "Grotti Dolce Vita RSX", "c", "Vice City", "Luxury villa on Rialto Islands", "grotti-dolce-vita-rsx-098", "", 0, "r", ""],
     [0, "Grotti Preziosa Cheetah", "c", "Gloriana Key", "Garage under Giorgio's penthouse", "grotti-preziosa-cheetah", "ue", 0, "r", ""],
     [0, "Pegassi Dante's Vitello", "c", "Vice City", "Dante Fresh's mansion on Starfish Island", "pegassi-dante-s-vitello", "", 0, "v", "Advanced tracker; needs a Key Cloner. About $43,750 to register. Guards."],
-    [0, "Pegassi Raul's Tempesta", "c", "Story", "Story-mission car", "pegassi-raul-s-tempesta", "", 1, "r", ""],
+    [0, "Pegassi Raul's Tempesta", "c", "Vice City", "Gift from Randy when his car questline ends; waiting in the Domestic Timbers garage in Balsero", "pegassi-raul-s-tempesta", "", 4, "v", "Free and already registered. Comes with the Domestic Timbers garage."],
     [0, "Pfister Gentrifier Comet", "c", "Gloriana Key", "Outside a motel in Salton", "pfister-gentrifier-comet", "", 0, "r", ""],
     [0, "Piccia Dragon Gate Furia", "c", "Vice Beach", "Y Hotel", "piccia-dragon-gate-furia", "", 0, "r", ""],
     [0, "Progen Honeycomb Emerus", "c", "Vice City", "Dolos Exotic Car Rental", "progen-honeycomb-emerus", "", 0, "v", "Advanced tracker; needs a Key Cloner. May need a reload to spawn."],
@@ -1182,11 +1260,11 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     [1, "Annis Drifter Elegy", "c", "Port Gellhorn", "Garage at Gellhorn International Raceway", "annis-drifter-elegy", "", 0, "v", "From Chapter 2. Slim Jim only. Top-tier handling."],
     [1, "Annis Pixel Elegy", "c", "Capri", "Container at a construction site (needs Cut-Off Tool)", "annis-pixel-elegy", "", 0, "r", ""],
     [1, "Annis Venturas BLVD Elegy", "c", "Vice City", "GTA+ reward", "annis-venturas-blvd-elegy", "gtap", 0, "r", ""],
-    [1, "Annis Yago's Elegy", "c", "Vice City", "Street race reward (Jason only)", "", "", 1, "r", ""],
+    [1, "Annis Yago's Elegy", "c", "Vice City", "Street race reward (Jason only)", "", "", "x", "r", ""],
     [1, "Benefactor Lagoon Schafter", "c", "Vice Beach", "Shipping container in Ocean Beach", "benefactor-lagoon-schafter", "", 0, "r", ""],
     [1, "Benefactor Nightlight Schafter", "c", "Vice City", "Old building in Little Cuba", "benefactor-nightlight-schafter", "", 0, "r", ""],
     [1, "Declasse Twinstripe Vigero", "c", "Key Lento", "Outside a private club", "declasse-twinstripe-vigero", "", 0, "r", ""],
-    [1, "Emperor Moses' Sultan", "c", "Port Gellhorn", "Gift from Moses", "emperor-moses-sultan", "", 1, "r", ""],
+    [1, "Emperor Moses' Sultan", "c", "Port Gellhorn", "Gift from Moses", "emperor-moses-sultan", "", "x", "r", ""],
     [1, "Granforma Tsunami Zorrusso", "c", "Hamlet", "Luxury residence in Peacock Estates", "granforma-tsunami-zorrusso", "", 0, "r", ""],
     [1, "Invetero Vice Vinyl Coquette", "c", "Vice Beach", "Garage", "invetero-vice-vinyl-coquette", "", 0, "r", ""],
     [1, "Ocelot Bloodless Jugular", "c", "Waning Sands", "Wealthy residence in Belville", "ocelot-bloodless-jugular", "", 0, "v", "Needs a key clone. Great handling, survives crashes, has storage. Locals get hostile."],
@@ -1203,13 +1281,13 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     [2, "Vapid Murica Dominator", "c", "Ambrosia", "Ambrosia Raceway Park", "vapid-murica-dominator-173", "", 0, "r", ""],
     [2, "Übermacht Burning Cypher", "c", "Port Gellhorn", "Container in Port Gellhorn", "", "", 0, "r", ""],
     [3, "Dinka Crushed Velvet Double-T", "b", "Vice City", "Near the Sound4Sound studio in Stockyard", "dinka-crushed-velvet-double-t", "", 0, "r", ""],
-    [3, "Maibatsu Highwayman Sanchez", "b", "Story", "Story-mission bike", "", "", 1, "r", ""],
+    [3, "Maibatsu Highwayman Sanchez", "b", "Story", "Story bike from Billy's high-speed robbery", "", "", "x", "r", ""],
     [3, "Maibatsu Memorial Sanchez", "b", "Waning Sands", "In Waning Sands", "maibatsu-memorial-sanchez", "", 0, "r", ""],
     [3, "Maibatsu Pacific Manchez", "b", "Capri", "Gas station in South Kelly County", "maibatsu-pacific-manchez", "", 0, "r", ""],
     [3, "Maibatsu Pharaoh Sanchez", "b", "Port Gellhorn", "By a residence at Wild Hog Point", "maibatsu-pharaoh-sanchez", "", 0, "r", ""],
     [3, "Maibatsu Royal Sanchez", "b", "North Mariana County", "Container in North Mariana County", "maibatsu-royal-sanchez", "", 0, "r", ""],
     [3, "Maibatsu Tropical Manchez", "b", "Hamlet", "Warehouse in Southside", "maibatsu-tropical-manchez", "ue", 0, "r", ""],
-    [3, "Nagasaki KD's SFB 1000", "b", "Story", "Story-mission bike", "", "", 1, "r", ""],
+    [3, "Nagasaki KD's SFB 1000", "b", "Vice City", "Dre'Quan's Gift side mission, a few days after Photo/Shoot: alley behind the La Perle Pay 'n' Spray", "", "", 4, "v", "About $3,150 to register. Missable: grab it before Chapter 4 ends."],
     [3, "Nagasaki Smokescreen Carbon RS", "b", "Port Gellhorn", "Shipping container at a Port Gellhorn construction site", "", "", 0, "r", ""],
     [3, "Principe Burnished Alvino", "b", "Vice Beach", "Garage on Starfish Island", "principe-burnished-alvino", "", 0, "v", "Fastest bike. No security. Two guards on the grounds."],
     [3, "Principe Emilio's Lectro", "b", "Vice City", "Emilio's Auto Center in Rockridge", "principe-emilio-s-lectro", "", 0, "r", ""],
@@ -1251,7 +1329,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     [9, "Classique Emancipator Stallion", "c", "Ambrosia", "Garage near Ambrosia", "classique-emancipator-stallion", "", 0, "r", ""],
     [9, "Declasse Martha's Vamos", "c", "Ambrosia", "Abandoned shed in Bonanza", "declasse-martha-s-vamos", "", 0, "r", ""],
     [9, "Dundreary Cherry Bomb Chino", "c", "Vice City", "Little Cuba boatyard by the Guardia Brothers", "dundreary-cherry-bomb-chino", "", 0, "r", ""],
-    [9, "Imponte Blazin' Phoenix", "c", "Key Lento", "Story-mission car (police impound)", "imponte-blazin-phoenix", "", 1, "r", ""],
+    [9, "Imponte Blazin' Phoenix", "c", "Key Lento", "Reward for Cal's fishing challenges: talk to Joey at Coastal Auto Care; it's in the yard", "imponte-blazin-phoenix", "", 1, "v", ""],
     [9, "Imponte Bloodbath Phoenix", "c", "Gloriana Key", "Illegal chop shop in Salton", "imponte-bloodbath-phoenix", "", 0, "r", ""],
     [9, "Imponte Soaring Phoenix", "c", "Watson Bay", "Garage in Watson Bay", "imponte-soaring-phoenix", "", 0, "r", ""],
     [9, "Sirius Axanthic Transgressor", "c", "Capri", "Reward from Wyman's scrapyard", "sirius-axanthic-transgressor", "ue", 0, "r", ""],
@@ -1262,7 +1340,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     [10, "Declasse Applesauce Bobcat", "c", "Port Gellhorn", "Red Apple Orchard, Manifest Canyon", "declasse-applesauce-bobcat", "", 0, "r", ""],
     [10, "Declasse Endurance Mamba GT", "c", "Capri", "Reward from Wyman's scrapyard", "declasse-endurance-mamba-gt", "ue", 0, "r", ""],
     [10, "Dundreary Beast Chino", "c", "Lake Tallaloko", "Luxury resort by Lake Tallaloko", "", "", 0, "r", ""],
-    [10, "Dundreary Sal's Chino", "c", "Port Gellhorn", "Gift from a story character", "dundreary-sal-s-chino", "", 1, "r", ""],
+    [10, "Dundreary Sal's Chino", "c", "Port Gellhorn", "Gift from Sal after helping him against the Kolts", "dundreary-sal-s-chino", "", "x", "r", ""],
     [10, "Invetero Oubliette Coquette", "c", "Vice City", "Shipping container in La Perle", "invetero-oubliette-coquette", "", 0, "r", ""],
     [10, "Invetero Raul's Coquette Classic", "c", "Vice Beach", "Marina in Ocean Beach", "invetero-coquette-classic-raul-s", "", 0, "r", ""],
     [10, "Invetero Spiderweb Coquette", "c", "Key Lento", "Aftermath of a Key Lento house party", "invetero-spiderweb-coquette", "", 0, "r", ""],
@@ -1345,7 +1423,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     [16, "Pegassi Lipgloss Vitello", "c", "Vice City", "Dolos Exotic Car Rental", "pegassi-lipgloss-vitello", "", 0, "r", ""],
     [16, "Pfister Bubblegum Growler", "c", "Vice City", "Garage of a Rialto Islands residence", "pfister-bubblegum-growler", "", 0, "r", ""],
     [16, "Pfister Pink Licorice Astron", "c", "Vice City", "Garage of a Belville house", "pfister-pink-licorice-astron", "", 0, "r", ""],
-    [16, "Pfister Vanessa's Growler", "c", "Vice City", "Lockup by Auntie's Place, La Perle (code 92665)", "pfister-vanessa-s-growler", "", 0, "r", ""],
+    [16, "Pfister Vanessa's Growler", "c", "Vice City", "Del Rio Boulevard garage by Auntie's Place, La Perle (code 92665)", "pfister-vanessa-s-growler", "", 3, "v", "Missable: grab it before Chapter 3 ends."],
     [16, "Übermacht Glitterbomb APOC", "c", "Waning Sands", "Suburban residence in Belville", "ubermacht-glitterbomb-apoc", "", 0, "r", ""],
     [17, "BF Beer Buggy Bandito", "c", "Port Gellhorn", "Outside a Wild Hog Point home", "bf-beer-buggy-bandito", "", 0, "r", ""],
     [17, "Bravado Allegiance Dorado", "c", "Ambrosia", "Car wash", "bravado-allegiance-dorado", "", 0, "r", ""],
@@ -1439,28 +1517,28 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     [24, "Bravado Love Fist Youga", "c", "Vice City", "Hangar at VCIA", "bravado-love-fist-youga", "", 0, "r", ""],
     [24, "Buckingham Love Fist Shamal", "a", "Vice City", "Hangar at VCIA", "buckingham-love-fist-shamal", "", 0, "r", ""],
     [24, "Declasse Bugstars Burrito", "c", "Capri", "Outside a residence in Capri", "declasse-bugstars-burrito", "", 0, "r", ""],
-    [24, "Western Malibu Zombie Bobber", "b", "Vice Beach", "Reward after a side-quest event at the power plant", "western-malibu-zombie-bobber", "", 1, "r", ""]
+    [24, "Western Malibu Zombie Bobber", "b", "Vice Beach", "Reward after a strange power-plant event", "western-malibu-zombie-bobber", "", "x", "r", ""]
   ];
-  // [id, name, where, how you get it, spots, list price, Family Savings price, edition, story-linked, conf, note]
+  // [id, name, where, how you get it, spots, list price, Family Savings price, edition, story chapter (see chOk), conf, note]
   var GARAGES = [
     ['scuttlebutt', 'Scuttlebutt Drive', 'Location not confirmed yet', 'Free · Chapter 1 story mission', 1, 0, 0, '', 1, 'r', 'One source lists it as purchasable instead.'],
-    ['gellhorn-station', 'Port Gellhorn Station', 'Port Gellhorn', 'Free · Chapter 2 story mission', 1, 0, 0, '', 1, 'v', ''],
+    ['gellhorn-station', 'Port Gellhorn Station', 'Port Gellhorn', 'Free · Chapter 2 story mission', 1, 0, 0, '', 2, 'v', ''],
     ['southside', 'Southside Storage', 'Salton · door code 1010', 'Free · find all five 1010 murals (Chapter 3, missable)', 1, 0, 0, '', 0, 'v', 'Comes with the 1010 Cheetah.'],
-    ['del-rio', 'Del Rio Boulevard', 'La Perle, next to Auntie\'s Place · code 92665', 'Free · unlock the laptop in your Chapter 3 apartment (missable)', 1, 0, 0, '', 0, 'v', 'Vanessa\'s Growler is inside.'],
-    ['thompson', 'Thompson Court', 'Ocean Beach, south Vice Beach', 'Free · Chapter 4 story mission', 2, 0, 0, '', 1, 'v', ''],
-    ['domestic-timbers', 'Domestic Timbers', 'Balsero', 'Free · finish Randy\'s questline (Chapter 4)', 1, 0, 0, '', 1, 'r', 'Comes with a Tempesta.'],
-    ['ne15th', 'NE 15th Street', 'South of the Vice Decor District', 'Free · Chapter 5 story mission', 2, 0, 0, '', 1, 'v', ''],
-    ['pegassi-res', 'Pegassi Residences', 'Tequesta Retreat', 'Free · Chapter 5 story mission', 3, 0, 0, '', 1, 'v', 'The biggest garage: 3 spots.'],
+    ['del-rio', 'Del Rio Boulevard', 'La Perle, next to Auntie\'s Place · code 92665', 'Free · unlock Vanessa\'s laptop in your Chapter 3 apartment (missable)', 1, 0, 0, '', 3, 'v', 'Vanessa\'s Growler is inside.'],
+    ['thompson', 'Thompson Court', 'Ocean Beach, south Vice Beach', 'Free · Chapter 4 story mission', 2, 0, 0, '', 4, 'v', ''],
+    ['domestic-timbers', 'Domestic Timbers', 'Balsero', 'Free · finish Randy\'s questline (Chapter 4)', 1, 0, 0, '', 4, 'v', 'Comes with Raul\'s Tempesta.'],
+    ['ne15th', 'NE 15th Street', 'South of the Vice Decor District', 'Free · Chapter 5 story mission', 2, 0, 0, '', 5, 'v', ''],
+    ['pegassi-res', 'Pegassi Residences', 'Tequesta Retreat', 'Free · Chapter 5 story mission', 3, 0, 0, '', 5, 'v', 'The biggest garage: 3 spots.'],
     ['mitchell', 'Mitchell Auto Center', 'Central Kelly County', 'Real Estate app', 1, 5000, 4000, '', 0, 'v', 'Cheapest spot.'],
     ['persistence', 'Persistence Road', 'Western Belville', 'Real Estate app', 1, 9500, 7600, '', 0, 'v', ''],
     ['7th-ave', '7th Avenue', 'East of the Vice City airport', 'Real Estate app', 1, 15000, 12000, '', 0, 'v', ''],
-    ['store-n-bolt', 'Store N\' Bolt', 'Northern Ambrosia', 'Real Estate app, after a side mission', 1, 21000, 16800, '', 1, 'r', ''],
+    ['store-n-bolt', 'Store N\' Bolt', 'Northern Ambrosia', 'Real Estate app, after a Chapter 3 story mission', 1, 21000, 16800, '', 3, 'r', ''],
     ['wyatt', 'Wyatt Motors', 'Central Ambrosia', 'Real Estate app', 1, 27000, 21600, '', 0, 'v', ''],
     ['vela-rota', 'Vela Rota Drive', 'Central Capri', 'Real Estate app', 1, 30000, 24000, '', 0, 'v', ''],
     ['bonita', 'Bonita Court', 'Bay Harbor, Washington Island', 'Real Estate app', 1, 42500, 34000, '', 0, 'v', ''],
     ['atlantic', 'Atlantic Court', 'Ocean Beach, across from the Y Hotel', 'Real Estate app', 1, 50000, 40000, '', 0, 'v', ''],
     ['paradise', 'Paradise', 'Northeast Watson Bay', 'Ultimate Edition · Chapter 2', 1, 0, 0, 'ue', 0, 'r', ''],
-    ['mcclane', 'McClane', 'Eastern Hamlet, near Big Shots', 'Ultimate Edition · after the story', 1, 0, 0, 'ue', 1, 'r', 'Comes with an edition car and pistol.'],
+    ['mcclane', 'McClane', 'Eastern Hamlet, near Big Shots', 'Ultimate Edition · after the story', 1, 0, 0, 'ue', 6, 'r', 'Comes with an edition car and pistol.'],
     ['shore', 'Shore Court', 'Shore Drive, Ocean Beach', 'Pre-order bonus pack · Chapter 3', 1, 0, 0, 'pre', 0, 'r', ''],
     ['caledonia', 'Caledonia Boulevard', 'Crosstown, Vice City', 'GTA+ · Chapter 3', 1, 0, 0, 'gtap', 0, 'r', 'Comes with the Venturas BLVD Elegy.']
   ];
@@ -1484,10 +1562,13 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     ['Annis Drifter Elegy', 'Handling king, from Chapter 2']
   ];
   var RULES = [
-    ['**Registering:** Moses registers cars with no tracker from Chapter 2 (your first one is free). From Chapter 3 any Pay \'n\' Spray registers cars with a standard tracker. Advanced-tracker cars come later; sources put it around Randy\'s questline in Chapter 4.', 'v'],
+    ['**Registering:** cars with no tracker can be registered from Chapter 2, at Moses\'s garage in Port Gellhorn (your first one is free).', 'v', null, 2],
+    ['From Chapter 3 any Pay \'n\' Spray registers cars with a **standard tracker**.', 'v', null, 3],
+    ['**Advanced-tracker** cars can be registered later, around Randy\'s questline in Chapter 4.', 'r', null, 4],
     ['Every registered car needs a free garage spot. Garages you buy hold one car each.', 'v'],
     ['**Scan first:** WAiNK shows a car\'s lock, tracker, value and registration cost.', 'v'],
-    ['**Slim Jim** comes from the Moses mission; the **Key Cloner** from Randy in Chapter 3, for cars that need a key clone.', 'v'],
+    ['**Slim Jim** comes from the Moses mission in Chapter 2.', 'v', null, 2],
+    ['The **Key Cloner** comes from Randy in Chapter 3, for cars that need a key clone.', 'v', null, 3],
     ['An **advanced tracker** reports the car\'s position to police unless you\'re moving fast.', 'r'],
     ['Wasted or Busted in a personal car sends it to the impound. Scooter Bros gets it back for a fee, or you can steal it back.', 'v'],
     ['You can\'t register or store aircraft.', 'v'],
@@ -1504,14 +1585,18 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   function canGet(ed) { return !ed || state.own[ed]; }
   function money(n) { return '$' + n.toLocaleString('en-US'); }
   function edTag(ed) { return ed ? '<span class="tag ed">' + EDS[ed] + '</span>' : ''; }
-  function spoil(txt, sp) { return sp ? '<span class="spoil" tabindex="0" role="button" title="Story detail: tap to reveal" aria-label="Story detail hidden. Activate to reveal.">' + esc(txt) + '</span>' : esc(txt); }
+  function filtering() { return !!(gf.q || gf.type || gf.area); }
+  function lockRow(kind, ch, cls) {
+    var t = unlockText([ch]);
+    return '<div class="' + cls + ' lock"><div class="cks"></div><div><div class="vname">🔒 Story ' + kind + '</div><div class="vwhere">' + t.charAt(0).toUpperCase() + t.slice(1) + '</div></div><span></span></div>';
+  }
   function soVisible(v) {
     if (state.conf === 'verified' && v[8] !== 'v' && !state.found[v.id]) return false;
     if (state.hideFound && state.found[v.id]) return false;
     if (state.hideCant && !canGet(v[6])) return false;
     if (gf.type && v[2] !== gf.type) return false;
     if (gf.area && v[3] !== gf.area) return false;
-    if (gf.q) { var t = (v[1] + ' ' + v[3] + ' ' + (v[7] ? '' : v[4]) + ' ' + STANDOUT_SETS[v[0]]).toLowerCase(); if (t.indexOf(gf.q) < 0) return false; }
+    if (gf.q) { var t = (v[1] + ' ' + v[3] + ' ' + v[4] + ' ' + STANDOUT_SETS[v[0]]).toLowerCase(); if (t.indexOf(gf.q) < 0) return false; }
     return true;
   }
   function soRow(v) {
@@ -1520,7 +1605,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     h += '<div class="cks"><label class="ck"><input type="checkbox" data-found="' + v.id + '"' + (got ? ' checked' : '') + '> Found</label>';
     h += v[2] === 'a' ? '' : '<label class="ck"><input type="checkbox" data-kept="' + v.id + '"' + (state.kept[v.id] ? ' checked' : '') + '> Kept</label>';
     h += '</div><div><div class="vname">' + esc(v[1]) + '<span class="tag">' + TYPES[v[2]] + '</span>' + edTag(v[6]) + (v[8] === 'v' && state.conf !== 'verified' ? '<span class="badge v">Verified</span>' : '') + '</div>';
-    h += '<div class="vwhere"><b>' + esc(v[3]) + '</b> · ' + spoil(v[4], v[7]) + '</div>';
+    h += '<div class="vwhere"><b>' + esc(v[3]) + '</b> · ' + esc(v[4]) + '</div>';
     if (v[9]) h += '<div class="vnote">' + esc(v[9]) + '</div>';
     h += '</div>' + (v[5] ? '<a class="vmap" href="' + GB + v[5] + '" target="_blank" rel="noopener" aria-label="' + esc(v[1]) + ' on the GTABoss map">Map ↗</a>' : '<span class="vmap none" title="No GTABoss page yet">No map</span>');
     return h + '</div>';
@@ -1531,12 +1616,12 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     var shown = 0, html = '';
     STANDOUT_SETS.forEach(function (name, si) {
       var inSet = STANDOUTS.filter(function (v) { return v[0] === si; });
-      var rows = inSet.filter(soVisible);
+      var rows = inSet.filter(function (v) { return soVisible(v) && (chOk(v[7]) || !filtering()); });
       if (!rows.length) return;
       shown += rows.length;
       var f = inSet.filter(function (v) { return state.found[v.id]; }).length;
       var open = gf.open[si] || !!gf.q || !!gf.type || !!gf.area;
-      html += '<details class="vset" data-set="' + si + '"' + (open ? ' open' : '') + '><summary><span>' + esc(name) + '</span><span class="cnt' + (f === inSet.length ? ' done' : '') + '">' + f + ' / ' + inSet.length + ' found</span></summary>' + rows.map(soRow).join('') + '</details>';
+      html += '<details class="vset" data-set="' + si + '"' + (open ? ' open' : '') + '><summary><span>' + esc(name) + '</span><span class="cnt' + (f === inSet.length ? ' done' : '') + '">' + f + ' / ' + inSet.length + ' found</span></summary>' + rows.map(function (v) { return chOk(v[7]) ? soRow(v) : lockRow('vehicle', v[7], 'vrow'); }).join('') + '</details>';
     });
     document.getElementById('soTally').textContent = found + ' of ' + all + ' found · ' + kept + ' kept' + (shown < all ? ' · showing ' + shown : '');
     document.getElementById('soList').innerHTML = html || '<p class="empty">Nothing matches. Clear the search or filters.</p>';
@@ -1546,13 +1631,14 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     var owned = GARAGES.filter(function (g) { return state.garages[g[0]]; });
     var spots = owned.reduce(function (a, g) { return a + g[4]; }, 0);
     var re = GARAGES.filter(function (g) { return g[5] && state.garages[g[0]]; }).length;
-    var avail = GARAGES.filter(function (g) { return canGet(g[7]); }).reduce(function (a, g) { return a + g[4]; }, 0);
-    document.getElementById('garTally').textContent = owned.length + ' garage' + (owned.length === 1 ? '' : 's') + ' owned · ' + spots + ' of ' + avail + ' spots you can get · Real Estate garages ' + re + ' / 8';
+    var avail = GARAGES.filter(function (g) { return canGet(g[7]) && chOk(g[8]); }).reduce(function (a, g) { return a + g[4]; }, 0);
+    document.getElementById('garTally').textContent = owned.length + ' garage' + (owned.length === 1 ? '' : 's') + ' owned · ' + spots + ' of ' + avail + ' spots you can get so far · Real Estate garages ' + re + ' / 8';
     document.getElementById('garList').innerHTML = rows.map(function (g) {
+      if (!chOk(g[8])) return lockRow('garage', g[8], 'grow');
       var got = state.garages[g[0]], cant = !canGet(g[7]);
       return '<div class="grow' + (got ? ' got' : '') + (cant ? ' cant' : '') + '"><div class="cks"><label class="ck"><input type="checkbox" data-garage="' + g[0] + '"' + (got ? ' checked' : '') + '> Owned</label></div>' +
         '<div><div class="vname">' + esc(g[1]) + '<span class="tag">' + g[4] + ' spot' + (g[4] > 1 ? 's' : '') + '</span>' + edTag(g[7]) + (g[9] === 'r' && state.conf !== 'verified' ? '<span class="badge u">Unverified</span>' : '') + '</div>' +
-        '<div class="vwhere"><b>' + esc(g[2]) + '</b></div><div class="vnote">' + spoil(g[3], g[8]) + (g[10] ? ' · ' + esc(g[10]) : '') + '</div></div>' +
+        '<div class="vwhere"><b>' + esc(g[2]) + '</b></div><div class="vnote">' + esc(g[3]) + (g[10] ? ' · ' + esc(g[10]) : '') + '</div></div>' +
         '<div class="gprice">' + (g[5] ? money(g[6]) + '<small>list ' + money(g[5]) + '</small>' : 'Free') + '</div></div>';
     }).join('');
   }
@@ -1567,7 +1653,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     var h = '';
     h += '<section class="section" id="g-picks"><div class="sec-head"><h2><span class="num">G1</span>Heist picks</h2></div><p class="intro">Vehicles that earn their spot for robberies. Full locations are in the list below; ticks there count here too.</p><div class="grid">' + renderCard({ title: 'Worth grabbing early', conf: 'v', wide: true, notes: pickNotes }) + '</div></section>';
     h += '<section class="section" id="g-standouts"><div class="sec-head"><h2><span class="num">G2</span>Standout vehicles</h2></div>';
-    h += '<p class="intro">All 281 one-of-a-kind vehicles, in the game\'s own 25 sets. Tick <b>Found</b> when you\'ve driven one and <b>Kept</b> once it\'s registered. Locations come from one guide site, so treat them as Unverified unless marked Verified; your own Found ticks count as checked. Story-linked details are blurred: tap to reveal.</p>';
+    h += '<p class="intro">All 281 one-of-a-kind vehicles, in the game\'s own 25 sets. Tick <b>Found</b> when you\'ve driven one and <b>Kept</b> once it\'s registered. Locations come from one guide site, so treat them as Unverified unless marked Verified; your own Found ticks count as checked. Story vehicles past your chapter are locked.</p>';
     h += '<div class="own" role="group" aria-labelledby="lbl-own"><span class="ctl-lbl" id="lbl-own">I own</span>' + ['ue', 'gtap', 'pre'].map(function (k) { return '<button type="button" class="pill" data-own="' + k + '" aria-pressed="' + state.own[k] + '">' + EDS[k] + '</button>'; }).join('') + '</div>';
     h += '<div class="filters"><input type="search" id="soQ" placeholder="Search name, area or place" aria-label="Search standout vehicles" value="' + esc(gf.q) + '">';
     h += '<select id="soType" aria-label="Vehicle type"><option value="">All types</option>' + Object.keys(TYPES).map(function (k) { return '<option value="' + k + '"' + (gf.type === k ? ' selected' : '') + '>' + TYPES[k] + 's</option>'; }).join('') + '</select>';
@@ -1618,6 +1704,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     document.querySelectorAll('[data-plat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-plat') === state.platform)); });
     document.querySelectorAll('[data-scheme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scheme') === state.scheme)); });
     document.querySelectorAll('[data-conf]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-conf') === state.conf)); });
+    document.querySelectorAll('[data-ch]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ch') === String(state.chapter))); });
     renderGarage();
     observe();
   }
@@ -1657,6 +1744,29 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     }
   });
 
+  function setChapter(v) { state.chapter = v === 'all' ? 'all' : +v; save(); render(); }
+  document.querySelectorAll('[data-ch]').forEach(function (b) {
+    b.addEventListener('click', function () { setChapter(b.getAttribute('data-ch')); });
+  });
+  var gate = document.getElementById('gate');
+  function gateOpen() {
+    gate.hidden = false; document.body.style.overflow = 'hidden';
+    gate.querySelector('[data-gate="1"]').focus();
+  }
+  gate.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-gate]') : null;
+    if (!b) return;
+    setChapter(b.getAttribute('data-gate'));
+    gate.hidden = true; document.body.style.overflow = '';
+    var cur = document.querySelector('[data-ch="' + state.chapter + '"]'); if (cur) cur.focus();
+  });
+  gate.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = gate.querySelectorAll('button'), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
   var gEl = document.getElementById('garage');
   gEl.addEventListener('change', function (e) {
     var t = e.target, id;
@@ -1680,11 +1790,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   gEl.addEventListener('toggle', function (e) { var d = e.target; if (d.classList && d.classList.contains('vset') && !gf.q && !gf.type && !gf.area) gf.open[d.getAttribute('data-set')] = d.open; }, true);
   gEl.addEventListener('click', function (e) {
     var p = e.target.closest ? e.target.closest('[data-own]') : null;
-    if (p) { var k = p.getAttribute('data-own'); state.own[k] = !state.own[k]; save(); p.setAttribute('aria-pressed', String(state.own[k])); renderSoList(); renderGarList(); return; }
-    var sp = e.target.closest ? e.target.closest('.spoil') : null;
-    if (sp) sp.classList.add('shown');
+    if (p) { var k = p.getAttribute('data-own'); state.own[k] = !state.own[k]; save(); p.setAttribute('aria-pressed', String(state.own[k])); renderSoList(); renderGarList(); }
   });
-  gEl.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('spoil')) { e.preventDefault(); e.target.classList.add('shown'); } });
   window.addEventListener('hashchange', function () { setView(viewFromHash()); });
   document.querySelectorAll('[data-view]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -1703,6 +1810,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
   render();
   setView(viewFromHash());
+  if (state.chapter == null) gateOpen();
   if (location.hash.length > 1) { var tgt = document.getElementById(location.hash.slice(1)); if (tgt) tgt.scrollIntoView(); }
 })();
 </script>
