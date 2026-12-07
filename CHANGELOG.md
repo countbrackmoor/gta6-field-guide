@@ -3,6 +3,31 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.0] — 2026-12-06
+
+### Added
+- **Garage tab.** A Field Guide | Garage switch at the top of the page; the Garage view is linkable as `#garage` and has its own section nav.
+  - **Heist picks:** 11 standouts recommended for robberies (GameSpot, Arekkz Gaming), plus the Karin Contender.
+  - **Standout vehicles:** all 281, grouped in the game's 25 sets with per-set and overall counters. Found / Kept ticks, search, type and area filters, Hide found, Hide ones I can't get.
+  - **Map links** to GTABoss for 261 vehicles, each checked to resolve. 20 have no GTABoss page yet and show "No map".
+  - **Garages:** all 20, with spots, Family Savings and list prices, edition tags, Owned ticks, owned-spot total and Real Estate count toward Little Boxes.
+  - **Owning cars:** registration tiers, trackers, Slim Jim / Key Cloner, impound, aircraft, Family Savings discount, mod shops, bash bars, winch, garage doors.
+  - **I own:** Ultimate Edition, GTA+ and Pre-order bonus toggles. Content you can't get is dimmed or hidden.
+  - Story-linked vehicle and garage details are blurred until tapped.
+- **Unverified additions to the guide** (one creator each, tagged Unverified until tested):
+  - Stealth: a new "Staying unseen" card (crouch noise, noise lures, tagging, whistle, missed shots, alert spread, melee knockout hits, partner sync shot, Molotovs, garage doors).
+  - Focus: walls vs. doors, sound waves for searchers and witnesses, shot cost and refunds, shooting ranges and side quests, more boosts, colors.
+  - Wanted: map-arrow states, unsuppressed shots while searched, masks flag appearance on their own, post-gang-fight cleanup, police response thresholds.
+  - Robberies: accidental-alarm recovery, knock-out-everyone, harassing loiterers, night jobs, guards getting back up, blow safes last, bank/payday alarms can't be disabled (conflicts with the general step), new ATMs card.
+  - Getaway: fast cars' small trunks, Kamacho capacity, throwaway outfits, bikes and loadouts; also Gear (Ammu-Nation refill packs), Body (Fitness app), Driving (bash bars), Settings (point-blank aim assist).
+- In-game tips added as Verified: stash bag pickup via the Vape & Smoke Shop, ATM cassettes.
+
+### Changed
+- The Unverified tag in the header legend now reads just "Unverified".
+- The getaway van note names the Bravado DriveShaft Youga (10 slots), now Verified by two sources. "Can't own or store aircraft" is Verified.
+- Controller and Control scheme toggles hide on the Garage tab; Show (Everything / Verified only) applies to both views. In the Garage it filters to Verified rows plus anything you've ticked.
+- `localStorage` schema 3 adds `own`, `found`, `kept`, `garages`, `hideFound` and `hideCant`. Schema 1–2 saves migrate with these empty.
+
 ## [1.4.0] — 2026-12-06
 
 ### Added
