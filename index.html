@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160a2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTA 6 Guide">
 <title>GTA 6 Field Guide · gorgon.live</title>
 <meta name="description" content="Fan field guide for GTA 6: RDR2-style controls, Focus, inventory, Criminal Profile, wanted heat and robberies, with PlayStation / Xbox and control-scheme toggles.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd36e'/%3E%3Cstop offset='1' stop-color='%23ff4fa3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='%23241046'/%3E%3Ccircle cx='16' cy='17' r='9' fill='url(%23g)'/%3E%3Crect x='4' y='19' width='24' height='1.6' fill='%23241046'/%3E%3Crect x='4' y='22.4' width='24' height='2' fill='%23241046'/%3E%3C/svg%3E">
@@ -70,7 +77,8 @@ a { color: var(--cyan); }
   border-bottom: 1px solid var(--line);
 }
 .topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--pink), var(--sun), var(--cyan), transparent); animation: line-glow 5s ease-in-out infinite; }
-.tb-inner { max-width: 1180px; margin: 0 auto; padding: 10px 20px 8px; display: flex; flex-direction: column; gap: 8px; }
+.topbar { padding-top: env(safe-area-inset-top); }
+.tb-inner { max-width: 1180px; margin: 0 auto; padding: 10px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 8px; }
 .ctls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
 .ctl { display: flex; align-items: center; gap: 10px; }
 .ctl-lbl { font: 700 11px/1.2 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
@@ -87,7 +95,7 @@ a { color: var(--cyan); }
 .toc a:hover, .toc a.on { color: #fff; border-color: var(--line); background: var(--panel); }
 
 /* ── Sections ── */
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 72px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
 .section { padding-top: 44px; }
 .sec-head h2 { position: relative; display: inline-block; margin: 0 0 16px; font: 700 21px/1.2 var(--f-head); letter-spacing: .04em; text-transform: uppercase; color: #fff; }
 .sec-head h2 .num { color: var(--pink); margin-right: 12px; font-size: .78em; }
@@ -197,6 +205,19 @@ ol.demo-steps li.cur::before { background: var(--pink); color: #22062e; border-c
 .dp .dc .chip { background: #2a1036; border-color: #2a1036; }
 
 
+/* ── Top bar head + phone settings toggle ── */
+.tb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tb-panel { display: flex; flex-direction: column; gap: 8px; }
+.tb-more { display: none; -webkit-appearance: none; appearance: none; align-items: center; gap: 6px; border: 1px solid var(--line); background: rgba(40,17,70,.9); color: var(--muted); font: 600 12.5px/1 var(--f-ui); min-height: 38px; padding: 0 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.tb-more:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.tb-more b { color: #fff; font-weight: 700; }
+.tb-car { display: inline-block; transition: transform .2s ease; }
+.tb-head .views { flex: 0 0 auto; }
+.tb-more { min-width: 0; flex: 0 1 auto; overflow: hidden; }
+#tbSum { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 360px) { .views a { padding: 11px 9px; letter-spacing: .04em; } .tb-more { padding: 0 9px; } }
+.topbar.open .tb-car { transform: rotate(180deg); }
+
 /* ── View switch ── */
 .views { display: flex; gap: 6px; }
 .views a { flex: 0 0 auto; text-decoration: none; font: 700 13px/1 var(--f-head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 11px 16px; border-radius: 10px; border: 1px solid var(--line); background: rgba(40,17,70,.6); }
@@ -263,16 +284,31 @@ details.vset > summary:focus-visible { outline: 2px solid var(--cyan); outline-o
 .gate-box .gate-hint { margin: 12px 0 0; font-size: 12.5px; color: var(--dim); }
 @media (max-width: 420px) { .gate-chs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; line-height: 1.6; }
+/* ── App install box ── */
+.appbox { margin-top: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 16px 18px; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px 14px; align-items: start; }
+.appbox img { width: 56px; height: 56px; border-radius: 13px; grid-row: span 2; }
+.appbox h3 { margin: 0; font: 700 16px/1.3 var(--f-ui); color: #fff; }
+.appbox .ap-body { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.appbox .ap-body ol { margin: 6px 0 0; padding-left: 20px; }
+.appbox .ap-body b { color: #fff; }
+.appbox .ap-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.appbox textarea { grid-column: 1 / -1; width: 100%; min-height: 80px; font: 12px/1.4 ui-monospace, Menlo, monospace; color: var(--text); background: var(--chip-bg); border: 1px solid var(--chip-line); border-radius: 8px; padding: 8px; }
+.appbox .ap-msg { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: var(--gold); }
+.appbox .ap-msg:empty { display: none; }
+footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; line-height: 1.6; }
 @media (max-width: 600px) {
   .hero { min-height: 400px; }
   .hero-copy { padding-top: 96px; }
   .row .keys { flex-basis: 112px; }
-  .ctl { width: 100%; justify-content: space-between; }
+  .ctl { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
   .seg button { padding: 0 11px; font-size: 12.5px; }
   .chx { display: none; }
   .seg.ch button { padding: 0 10px; }
-  html { scroll-padding-top: 300px; }
+  .tb-more { display: inline-flex; }
+  .views a { padding: 11px 12px; font-size: 12px; }
+  .topbar:not(.open) .tb-panel { display: none; }
+  .topbar.open .tb-panel { max-height: calc(100vh - 200px); overflow-y: auto; }
+  html { scroll-padding-top: 150px; }
 }
 </style>
 </head>
@@ -364,10 +400,14 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
 <div class="topbar" id="topbar">
   <div class="tb-inner">
-    <nav class="views" aria-label="View">
-      <a href="#guide-top" data-view="guide">Field Guide</a>
-      <a href="#garage" data-view="garage">Garage</a>
-    </nav>
+    <div class="tb-head">
+      <nav class="views" aria-label="View">
+        <a href="#guide-top" data-view="guide">Field Guide</a>
+        <a href="#garage" data-view="garage">Garage</a>
+      </nav>
+      <button type="button" class="tb-more" id="tbMore" aria-expanded="false" aria-controls="tbPanel"><span id="tbSum"></span><span class="tb-car" aria-hidden="true">▾</span></button>
+    </div>
+    <div class="tb-panel" id="tbPanel">
     <div class="story-row ctl">
       <span class="ctl-lbl" id="lbl-ch">Story</span>
       <div class="seg ch" role="group" aria-labelledby="lbl-ch">
@@ -404,6 +444,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       </div>
     </div>
     <div class="scheme-note guide-only" id="schemeNote" aria-live="polite"></div>
+    </div>
     <nav class="toc" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -411,6 +452,18 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 <div class="wrap">
   <main id="guide"></main>
   <main id="garage" hidden></main>
+  <section class="appbox" id="appBox" aria-labelledby="appTitle">
+    <img src="icons/icon.svg" alt="" width="56" height="56">
+    <h3 id="appTitle">Use it as an app</h3>
+    <div class="ap-body" id="appBody"></div>
+    <div class="ap-acts">
+      <button type="button" class="pill" id="appInstall" hidden>Install app</button>
+      <button type="button" class="pill" id="appCopy">Copy my save</button>
+      <button type="button" class="pill" id="appLoad">Load a save</button>
+    </div>
+    <textarea id="appSave" hidden aria-label="Save data" spellcheck="false"></textarea>
+    <p class="ap-msg" id="appMsg" aria-live="polite"></p>
+  </section>
   <footer>
     Unofficial fan reference. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Change your scheme in game under Settings › Control Scheme; Default, Classic and Left-handed are the three presets, and buttons can't be rebound on console.
     Verified items are confirmed by post-launch guides, the in-game settings screens, in-game tips or hands-on testing. Unverified items come from a single source or haven't been tested yet; switch Show to Verified only to hide them.
@@ -455,7 +508,15 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   </div>
 </div>
 
-<script src="../nav.js" onerror="this.remove()"></script>
+<script>
+// Shared gorgon.live bar, browser only: inside the installed app it would sit under the status bar.
+(function () {
+  var sa = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (sa) { document.documentElement.classList.add('standalone'); return; }
+  var t = document.createElement('script'); t.src = '../nav.js'; t.onerror = function () { t.remove(); };
+  document.currentScript.parentNode.insertBefore(t, document.currentScript.nextSibling);
+})();
+</script>
 <script>
 (function () {
   'use strict';
@@ -1681,6 +1742,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     document.querySelectorAll('[data-view]').forEach(function (a) { if (a.getAttribute('data-view') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('toc').innerHTML = (v === 'garage' ? GARAGE_TOC : GUIDE_TOC).map(function (t) { return '<a href="#' + t[0] + '" data-toc="' + t[0] + '">' + esc(t[1]) + '</a>'; }).join('');
     document.title = (v === 'garage' ? 'Garage · ' : '') + 'GTA 6 Field Guide · gorgon.live';
+    if (typeof tbSummary === 'function' && tbMore) tbSummary();
     observe();
   }
   function observe() { if (io) { io.disconnect(); document.querySelectorAll('main:not([hidden]) .section').forEach(function (s) { io.observe(s); }); } }
@@ -1705,6 +1767,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     document.querySelectorAll('[data-scheme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scheme') === state.scheme)); });
     document.querySelectorAll('[data-conf]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-conf') === state.conf)); });
     document.querySelectorAll('[data-ch]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ch') === String(state.chapter))); });
+    tbSummary();
     renderGarage();
     observe();
   }
@@ -1743,6 +1806,24 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+
+  // Phones: Story, Controller, Scheme and Show fold behind one button that shows the current picks.
+  var topbar = document.getElementById('topbar'), tbMore = document.getElementById('tbMore');
+  function tbSummary() {
+    var ch = state.chapter === 'all' ? 'All' : state.chapter ? 'Ch ' + state.chapter : 'Story?';
+    var bits = [ch];
+    if (view !== 'garage') { bits.push(state.platform === 'ps' ? 'PS' : 'Xbox'); if (state.scheme !== 'default') bits.push(state.scheme === 'classic' ? 'Classic' : 'Lefty'); }
+    if (state.conf === 'verified') bits.push('Verified');
+    document.getElementById('tbSum').innerHTML = '<b>' + esc(bits[0]) + '</b>' + (bits.length > 1 ? ' · ' + esc(bits.slice(1).join(' · ')) : '');
+    tbMore.setAttribute('aria-label', 'Settings: ' + bits.join(', '));
+  }
+  function tbToggle(open) {
+    topbar.classList.toggle('open', open);
+    tbMore.setAttribute('aria-expanded', String(open));
+  }
+  tbMore.addEventListener('click', function () { tbToggle(!topbar.classList.contains('open')); });
+  document.getElementById('toc').addEventListener('click', function () { tbToggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && topbar.classList.contains('open') && !demo.id) { tbToggle(false); tbMore.focus(); } });
 
   function setChapter(v) { state.chapter = v === 'all' ? 'all' : +v; save(); render(); }
   document.querySelectorAll('[data-ch]').forEach(function (b) {
@@ -1807,6 +1888,54 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   window.addEventListener('load', function () {
     if (document.getElementById('gorgon-nav')) document.getElementById('topbar').style.top = '36px';
   });
+
+  // ═══════ APP (install, offline, moving a save) ═══════
+  var deferredInstall = null;
+  function isStandalone() { return document.documentElement.classList.contains('standalone'); }
+  function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function renderApp() {
+    var b = document.getElementById('appBody'), h;
+    if (isStandalone()) {
+      h = 'You\'re in the app. It works offline once you\'ve opened it online, and picks up updates the next time you open it with a connection.';
+    } else if (isIOS()) {
+      h = 'Add it to your Home Screen for a full-screen app that works offline:<ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b> (the square with the arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>';
+    } else if (deferredInstall) {
+      h = 'Install it for a full-screen app that works offline.';
+    } else {
+      h = 'Install it from your browser\'s menu (<b>Install app</b> or <b>Add to Home screen</b>) for a full-screen app that works offline.';
+    }
+    h += ' On iPhone the app keeps its own ticks and settings, separate from Safari. To move them, use <b>Copy my save</b> in one and <b>Load a save</b> in the other.';
+    b.innerHTML = h;
+    document.getElementById('appInstall').hidden = !deferredInstall || isStandalone();
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; renderApp(); });
+  window.addEventListener('appinstalled', function () { deferredInstall = null; renderApp(); });
+  document.getElementById('appInstall').addEventListener('click', function () {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function () { deferredInstall = null; renderApp(); }, function () { deferredInstall = null; renderApp(); });
+  });
+  var saveBox = document.getElementById('appSave'), appMsg = document.getElementById('appMsg');
+  document.getElementById('appCopy').addEventListener('click', function () {
+    var txt = JSON.stringify(state);
+    saveBox.hidden = false; saveBox.value = txt; saveBox.focus(); saveBox.select();
+    var done = function () { appMsg.textContent = 'Save copied. Paste it into Load a save on the other side.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { appMsg.textContent = 'Save selected below. Copy it, then paste it into Load a save on the other side.'; });
+    else appMsg.textContent = 'Save selected below. Copy it, then paste it into Load a save on the other side.';
+  });
+  document.getElementById('appLoad').addEventListener('click', function () {
+    if (saveBox.hidden || !saveBox.value.trim()) { saveBox.hidden = false; saveBox.value = ''; saveBox.focus(); appMsg.textContent = 'Paste a copied save in the box, then tap Load a save again.'; return; }
+    var raw;
+    try { raw = JSON.parse(saveBox.value); } catch (e) { appMsg.textContent = 'That doesn\'t look like a save. Copy it again and paste the whole thing.'; return; }
+    if (!raw || typeof raw !== 'object' || typeof raw.schema !== 'number') { appMsg.textContent = 'That doesn\'t look like a save from this guide.'; return; }
+    if (!confirm('Replace this copy\'s ticks and settings with the pasted save?')) return;
+    try { localStorage.setItem(KEY, JSON.stringify(raw)); } catch (e) { appMsg.textContent = 'Couldn\'t save here (storage is blocked).'; return; }
+    location.reload();
+  });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+  renderApp();
 
   render();
   setView(viewFromHash());
