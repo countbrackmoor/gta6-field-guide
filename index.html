@@ -26,7 +26,7 @@
   --f-body: 'Inter', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 150px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 175px; }
 body {
   margin: 0; color: var(--text); font: 15px/1.5 var(--f-body);
   background:
@@ -196,6 +196,55 @@ ol.demo-steps li.cur::before { background: var(--pink); color: #22062e; border-c
 .dp .dc { flex: 1; display: block; padding: 8px 9px 9px; background: #fff1d6; color: #2a1036; font: 600 12.5px/1.35 var(--f-ui); border-top: 3px solid #0d0619; }
 .dp .dc .chip { background: #2a1036; border-color: #2a1036; }
 
+
+/* ── View switch ── */
+.views { display: flex; gap: 6px; }
+.views a { flex: 0 0 auto; text-decoration: none; font: 700 13px/1 var(--f-head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 11px 16px; border-radius: 10px; border: 1px solid var(--line); background: rgba(40,17,70,.6); }
+.views a[aria-current="page"] { color: #22062e; background: linear-gradient(180deg, var(--gold), var(--sun)); border-color: transparent; }
+.views a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+body.v-garage .guide-only { display: none !important; }
+
+/* ── Garage ── */
+.own { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 14px; }
+.own .ctl-lbl { margin-right: 4px; }
+.pill { -webkit-appearance: none; appearance: none; border: 1px solid var(--line); background: rgba(40,17,70,.9); color: var(--muted); font: 600 13px/1 var(--f-ui); min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer; }
+.pill[aria-pressed="true"] { color: #22062e; background: linear-gradient(180deg, #8ff0ff, var(--cyan)); border-color: transparent; }
+.pill:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; }
+.filters input[type=search], .filters select { font: 500 14px/1 var(--f-body); color: var(--text); background: var(--chip-bg); border: 1px solid var(--chip-line); border-radius: 8px; min-height: 38px; padding: 0 10px; }
+.filters input[type=search] { flex: 1 1 220px; min-width: 0; }
+.filters label { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--muted); cursor: pointer; }
+.tally { font: 600 13px/1.4 var(--f-ui); color: var(--sun); margin: 0 0 12px; }
+details.vset { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin-bottom: 10px; }
+details.vset > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; font: 700 16px/1.2 var(--f-ui); color: #fff; }
+details.vset > summary::-webkit-details-marker { display: none; }
+details.vset > summary > span:first-child::before { content: '▸'; color: var(--pink); margin-right: 8px; }
+details.vset[open] > summary > span:first-child::before { content: '▾'; }
+details.vset > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; border-radius: 12px; }
+.vset .cnt { font: 600 12.5px/1 var(--f-ui); color: var(--dim); white-space: nowrap; }
+.vset .cnt.done { color: var(--v); }
+.vrow, .grow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 12px; align-items: start; padding: 10px 16px; border-top: 1px solid var(--line2); }
+.vrow.got .vname, .grow.got .vname { color: var(--v); }
+.vrow.cant, .grow.cant { opacity: .45; }
+.cks { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+.ck { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--dim); cursor: pointer; white-space: nowrap; }
+.ck input { width: 18px; height: 18px; margin: 0; accent-color: var(--pink); cursor: pointer; }
+.vname { font: 600 15px/1.3 var(--f-ui); color: #fff; }
+.vwhere { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.vwhere b { color: var(--text); font-weight: 600; }
+.vnote { font-size: 13px; color: var(--dim); margin-top: 3px; }
+.tag { display: inline-flex; font: 700 9.5px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; padding: 3px 6px; border-radius: 5px; background: var(--chip-bg); border: 1px solid var(--chip-line); color: var(--muted); margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.tag.ed { border-color: var(--gold); color: var(--gold); }
+.vmap { font: 600 12.5px/1 var(--f-ui); color: var(--cyan); text-decoration: none; border: 1px solid rgba(var(--cyanrgb), .5); border-radius: 999px; padding: 8px 11px; white-space: nowrap; }
+.vmap:hover { background: rgba(var(--cyanrgb), .12); }
+.vmap.none { color: var(--dim); border-color: var(--line2); }
+.spoil { filter: blur(5px); cursor: pointer; border-radius: 4px; background: rgba(255,255,255,.06); }
+.spoil.shown { filter: none; background: none; cursor: auto; }
+.spoil:focus-visible { outline: 2px solid var(--cyan); }
+.gprice { font: 600 13px/1.3 var(--f-ui); color: var(--sun); text-align: right; white-space: nowrap; }
+.gprice small { display: block; color: var(--dim); font-weight: 500; }
+.empty { padding: 16px; color: var(--dim); font-size: 14px; }
+
 footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; line-height: 1.6; }
 @media (max-width: 600px) {
   .hero { min-height: 400px; }
@@ -287,22 +336,26 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <div class="legend">
       <span class="lbl">Confidence</span>
       <span class="badge v">Verified</span>
-      <span class="badge u">Unverified · test it</span>
+      <span class="badge u">Unverified</span>
     </div>
   </div>
 </header>
 
 <div class="topbar" id="topbar">
   <div class="tb-inner">
+    <nav class="views" aria-label="View">
+      <a href="#guide-top" data-view="guide">Field Guide</a>
+      <a href="#garage" data-view="garage">Garage</a>
+    </nav>
     <div class="ctls">
-      <div class="ctl">
+      <div class="ctl guide-only">
         <span class="ctl-lbl" id="lbl-plat">Controller</span>
         <div class="seg" role="group" aria-labelledby="lbl-plat">
           <button type="button" data-plat="ps" aria-pressed="true">PlayStation</button>
           <button type="button" data-plat="xb" aria-pressed="false">Xbox</button>
         </div>
       </div>
-      <div class="ctl">
+      <div class="ctl guide-only">
         <span class="ctl-lbl" id="lbl-scheme">Control scheme</span>
         <div class="seg" role="group" aria-labelledby="lbl-scheme">
           <button type="button" data-scheme="default" aria-pressed="true">Default</button>
@@ -318,16 +371,18 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         </div>
       </div>
     </div>
-    <div class="scheme-note" id="schemeNote" aria-live="polite"></div>
+    <div class="scheme-note guide-only" id="schemeNote" aria-live="polite"></div>
     <nav class="toc" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
 
 <div class="wrap">
   <main id="guide"></main>
+  <main id="garage" hidden></main>
   <footer>
     Unofficial fan reference. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Change your scheme in game under Settings › Control Scheme; Default, Classic and Left-handed are the three presets, and buttons can't be rebound on console.
     Verified items are confirmed by post-launch guides, the in-game settings screens, in-game tips or hands-on testing. Unverified items come from a single source or haven't been tested yet; switch Show to Verified only to hide them.
+    Garage data: standout vehicle and garage lists from AlcastHQ; map links go to GTABoss; picks from GameSpot and Arekkz Gaming; stealth tips from Sleepy Drago.
     <br>Sources: allthings.how, gtabase, PC Gamer, GameSpot, gta6bible, Beebom, Insider Gaming, gamerfuzion, vulkk, AlcastHQ, Neon Lights Media, meowdb, IGN, Hazard (YouTube), keengamer, gamerblurb, Destructoid, TweakTown and others.
   </footer>
 </div>
@@ -359,9 +414,10 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
   // ═══════ STORAGE (schema-versioned) ═══════
   var KEY = 'gta6-field-guide';
-  var SCHEMA = 2;
+  var SCHEMA = 3;
   function load() {
-    var d = { schema: SCHEMA, platform: 'ps', scheme: 'default', conf: 'all' };
+    var d = { schema: SCHEMA, platform: 'ps', scheme: 'default', conf: 'all',
+      own: { ue: false, gtap: false, pre: false }, found: {}, kept: {}, garages: {}, hideFound: false, hideCant: false };
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!raw || typeof raw !== 'object') return d;
@@ -369,6 +425,13 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       if (raw.platform === 'ps' || raw.platform === 'xb') d.platform = raw.platform;
       if (raw.scheme === 'default' || raw.scheme === 'classic' || raw.scheme === 'left') d.scheme = raw.scheme;
       if (raw.conf === 'all' || raw.conf === 'verified') d.conf = raw.conf;
+      // Schema 3 adds the Garage tab: editions owned, found/kept standouts, owned garages, list filters.
+      // Schema 1–2 saves have none of these, so they start empty.
+      if (raw.own && typeof raw.own === 'object') ['ue', 'gtap', 'pre'].forEach(function (k) { d.own[k] = raw.own[k] === true; });
+      ['found', 'kept', 'garages'].forEach(function (k) {
+        if (raw[k] && typeof raw[k] === 'object') for (var id in raw[k]) if (raw[k][id] === 1) d[k][id] = 1;
+      });
+      d.hideFound = raw.hideFound === true; d.hideCant = raw.hideCant === true;
       return d;
     } catch (e) { return d; }
   }
@@ -524,6 +587,18 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         R('{triangle}', 'Loot the body (if you haven\'t yet)')
       ], notes: [
         ['Carry bodies out of other people\'s paths so nobody stumbles onto them.']
+      ]},
+      { title: 'Staying unseen', conf: 'r', wide: true, notes: [
+        ['**Crouch:** walking footsteps go unheard; jogging and sprinting don\'t. Crouching also makes you harder to spot in daylight.', 'r'],
+        ['**Noise draws them:** enemies investigate the last sound they heard. A sticky bomb on a car across the camp pulls most of them away, but an alerted camp spots you faster afterward.', 'r'],
+        ['**Tag** enemies while aiming and they show as white dots on the map. Works on police, bodyguards and store guards.', 'r'],
+        ['**Whistle** while aiming at someone and only that enemy walks over; the others just look.', 'r'],
+        ['A target you **miss** with a suppressed shot knows exactly where you are. Ricochets only get noticed when they land in front of someone.', 'r'],
+        ['Drop an alerted enemy before they shout or shoot. In a small camp everyone hears it; in a big camp, only those nearby.', 'r'],
+        ['**Melee knockouts on armed enemies:** 2 hits if they hold a pistol or SMG, 1 with a long gun, 1 if they\'re crouched or seated.', 'r'],
+        ['**Partner sync shot:** tag two enemies and your partner shoots the second when you fire. If your partner sees you choking someone with another enemy close by, they take that one down.', 'r'],
+        ['Molotovs alert enemies later than grenades or sticky bombs.', 'r'],
+        ['Breaking in through a garage door doesn\'t set off an alarm.', 'r']
       ]}
     ]},
 
@@ -533,10 +608,15 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['**Red markers** are lethal (head, heart). **Yellow markers** are non-lethal (limbs, disarm).'],
         ['**Out of combat:** no drain. Highlights cameras, alarm panels, safe codes, valuables, police and points of interest. This is your robbery scouting tool.'],
         ['**Level it up:** meditation spots and focus activities such as basketball, pool, golf and fishing.'],
+        ['The two **shooting ranges** (Gold medals) and some side quests also raise Focus.', 'r'],
         ['Focus has **4 levels**, and each one is permanent. **10 meditation spots** give 18 meditations, since most count once for Jason and once for Lucia.'],
         ['**Refill faster:** coffee or tea, cigarettes, adrenaline.'],
+        ['Showering or washing at a sink, sleeping, and items marked with an eye also boost Focus. A higher Focus stat recharges faster and lasts longer.', 'r'],
+        ['Each shot in Focus costs a chunk of the meter. At Violent or lower, headshots refund some; at Professional, incapacitating shots do.', 'r'],
+        ['Focus shows enemies through walls, but not through doors.', 'r'],
+        ['Alerted or searching enemies, and **witnesses** to your crimes, give off sound waves in Focus. Find witnesses before they report you.', 'r'],
         ['**While driving:** Focus slows time too, and shows nearby events as a pulsing ripple where they\'re happening.'],
-        ['White/red door outlines for unlocked/alarmed doors.', 'u']
+        ['**Colors:** red marks hostiles and alarmed or locked doors, white a door you can walk through, green cash.', 'r']
       ]}
     ]},
 
@@ -546,6 +626,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['One long gun slung on your back, one in hand.'],
         ['**The trunk** is your mobile armory. Walk up and interact to swap, and grab heavy gear before the fight, not during it.'],
         ['**Ammu-Nation Weapon Locker** moves guns into or out of your personal car\'s trunk.'],
+        ['Ammu-Nation sells ammo and explosive refill packs you can use from the trunk on the go.', 'r'],
         ['**Trunk wardrobe:** outfits stored there let you change mid-chase and drop the clothing description.'],
         ['The trunk holds up to **5 outfits and 3 hats**.'],
         ['**Open carry:** NPCs notice a drawn weapon. Holster when you walk around; pistols stay concealed.']
@@ -567,7 +648,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['**Train for free** at Jason\'s house from Chapter 1; no gym membership needed.'],
         ['**Sleep:** skipping it for a couple of days slows health and stamina refill, and the characters visibly look worn out.'],
         ['**Diet:** overeating adds weight, and it shows. Food and drink give short buffs on top of your trained base: protein bars and soda for stamina, coffee and tea for Focus.'],
-        ['**Check stats:** {touchpad} › Jason & Lucia › pick a character › scroll down.']
+        ['**Check stats:** {touchpad} › Jason & Lucia › pick a character › scroll down.'],
+        ['The phone\'s **Fitness** app shows your stats too.', 'r']
       ]}
     ]},
 
@@ -604,7 +686,9 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         R('{r3}', 'Look behind')
       ], notes: [
         ['**Vehicle menu:** hold {left} (listed on the Control Scheme screen).', 'r'],
-        ['Pushing a flipped car or beached boat upright.', 'u']
+        ['Pushing a flipped car or beached boat upright.', 'u'],
+        ['**Double bash bars** (front and rear bumper, at a mod shop) make a car much tougher for ramming.', 'r'],
+        ['Owning, registering and storing cars, plus every standout vehicle and garage: see the **Garage** tab at the top.']
       ]},
       { title: 'Auto-drive: the cinematic ride', conf: 'v', steps: [
         'Set a waypoint on the map.',
@@ -626,7 +710,12 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       ], notes: [
         ['A crime has to be **witnessed or set off an alarm** before it is reported.'],
         ['**Hollow or flashing stars** mean they are searching, not locked on. Break line of sight and leave the red zone.'],
-        ['Witnesses may livestream your crime, and {r3} lets you watch it.', 'r']
+        ['Witnesses may livestream your crime, and {r3} lets you watch it.', 'r'],
+        ['**Map arrow:** a black ring around it means you\'re hidden, white means you\'re being chased. It also shows how much noise you\'re making. Break line of sight mid-fight to slip back into stealth.', 'r'],
+        ['Firing an **unsuppressed** gun while police are searching shows them exactly where you are. Don\'t shoot while you\'re being chased.', 'r'],
+        ['A **mask alone** gets your appearance flagged, even with no witnesses; hats and sunglasses don\'t. Mask on for the job, off right after.', 'r'],
+        ['After a gang fight with no civilian witnesses: take off the mask, drop long guns and holster, and arriving police won\'t link you to it.', 'r'],
+        ['One or two gunshots, or a few seconds of alarm, don\'t call police. Gang camps call in units about 1.5–2 minutes into sustained shooting; jewelry stores get a much faster response.', 'r']
       ]},
       { title: 'Criminal Profile (the Honor system)', conf: 'v', ladder: true, notes: [
         ['Jason and Lucia each keep a **separate** profile. It is driven mostly by how much you kill.'],
@@ -660,11 +749,20 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['**After you\'re out:** swap outfits from the trunk, change glasses or hat, take off the mask, and put long guns in the trunk. That drops you to hollow stars.'],
         ['**Splitting up, where sources conflict:** written guides say split Jason and Lucia when you\'re made, and whoever escapes keeps the bags; one creator says stay together once you\'re both in the car. Default: split if you\'re spotted on foot, stay together if you\'re already driving away clean.'],
         ['**Protect the loot:** don\'t leave bags in the getaway car. It can be impounded if you\'re busted, and you lose any bags you\'re carrying if you die.'],
-        ['Stash bags in a second car you own; a van holds 10.', 'r'],
+        ['Stash bags in a second car you own. The **Bravado DriveShaft Youga** van holds 10.', 'v'],
+        ['Fast cars often have little or no trunk space. Jason\'s Kamacho holds 6 bags against 2–4 for most vehicles.', 'r'],
+        ['**Stash bag pickup:** call the Vape & Smoke Shop from Contacts (in-game tip).', 'v'],
+        ['**Throwaway outfits:** rob a clothing store and its racks switch to 3 temporary outfits. You wear one over your clothes and drop it anytime, even riding.', 'r'],
+        ['**Bikes** have no trunk wardrobe, but your weapon loadout still works from the back of the bike.', 'r'],
+        ['**Helicopter backup:** park one near the job as a second way out. You can\'t own or store aircraft.', 'v'],
         ['**Fence it yourself.** Yasmani pays the most for marked bills.'],
         ['Yasmani also pays the most for jewelry, and more jobs for him raise his rates. Sending your partner with the **Fence Goods** order saves the drive but pays slightly less.'],
         ['A dark green map icon means a place you\'ve already hit; light green means fresh.', 'r'],
         ['Getaway car: a sporty sedan, pickup or SUV with 4+ trunk slots for stores, a van for banks.', 'r']
+      ]},
+      { title: 'ATMs', conf: 'r', notes: [
+        ['Break the cash cassettes out by dragging the ATM or with explosives (in-game tip).', 'v'],
+        ['A pickup with a **winch** (fitted at a mod shop) rips ATMs out of the wall. The Canis Gunrunner Kamacho comes with one.', 'r']
       ]}
     ]},
 
@@ -688,6 +786,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         ['**Minimap:** shrink or hide it and navigate by {down} plus the cinematic camera.'],
         ['**Camera:** turn down camera shake and motion blur (motion blur strength is a listed setting).'],
         ['**Aim:** lower the aim assist strength or use free aim, and lean on Focus for precision.'],
+        ['With aim assist on, firing point-blank auto-hits the enemy in front of you. Handy if you\'re caught off guard sneaking.', 'r'],
         ['**Also worth a look:** Aim Response Curve, Weapon Sway and the Dynamic minimap.']
       ]}
     ]}
@@ -712,7 +811,12 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       ['Order: knock out staff › alarm › footage › safe › **display cases last** (smashing one while the alarm is live trips it).'],
       ['Bring your partner: 4 bags between you is what a high-end store takes.'],
       ['Holster before you walk out; passersby report drawn guns.'],
-      ['About 10 seconds to reach the panel after forcing a door; staff glowing green in Focus know the safe code.', 'r']
+      ['About 10 seconds to reach the panel after forcing a door; staff glowing green in Focus know the safe code.', 'r'],
+      ['If the alarm trips by accident (the Threaten prompt can smash a case), kill the panel within a few seconds and police won\'t come.', 'r'],
+      ['Knock out every guard and customer and police learn the store was hit, but get no description or car. It costs violent profile points. The Decor District has three jewelry stores close together.', 'r'],
+      ['Insult or harass loiterers once and they usually leave: fewer witnesses. Spamming it angers the guards.', 'r'],
+      ['Go at night, when there are fewer customers. Shoot guards in the knees or elbows first: guards who surrendered get back up when backup arrives.', 'r'],
+      ['No safe code? Blow the safe last, never mid-robbery.', 'r']
     ]},
     { tier: 'Bank', name: 'Payday loans & small banks', take: 'A high-security Fleeca: $10,000–$30,000 (drawer + safe)', notes: [
       ['Cameras **upload to the cloud**: footage can\'t be wiped, so shoot the cameras out before anyone sees you.'],
@@ -720,7 +824,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
       ['Don\'t blow a bank safe; it sets off the alarm.'],
       ['Zero-star job: the safe or the cash drawers, not both (IGN). Take the safe.', 'r'],
       ['Back-room guards won\'t surrender and show blue in Focus; take them from behind ({r2} [hold] → {melee}).', 'r'],
-      ['About 90 seconds before high-security cloud cameras alert police.', 'r']
+      ['About 90 seconds before high-security cloud cameras alert police.', 'r'],
+      ['Bank and payday loan alarms can\'t be switched off, and police come instantly (one creator; conflicts with the general "kill the alarm" step).', 'r']
     ]},
     { tier: 'Vault', name: 'Large-bank vaults', take: 'Up to about $205,000 per large bank', notes: [
       ['**Can\'t be picked, drilled, coded or blown.** Follow an armored security truck and go in while its guard has the vault open. Stay back; a driver who sees you gets suspicious.'],
@@ -1049,6 +1154,451 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     }).join('') + '</div>';
   }
 
+
+  // ═══════ GARAGE ═══════
+  var STANDOUT_SETS=["Ultra-Luxe", "Street Racer", "Stock Car", "Race Bikes", "Demolition Derby", "Mudder", "Donks", "Lowriders", "Hot Rods", "Ripped & Shredded", "Retro", "All-Terrain", "DriveShaft Famous", "Chopper", "Topper", "Blinged Up", "Girlypop", "Patriot", "Swamp Style", "Leonida Man", "Fine Art", "Law & Order", "Clout Chaser", "Pedal Power", "Throwback"];
+  // [set, name, type c/b/o/a, area, where, GTABoss slug, edition ue|gtap|pre, story-linked, conf, note]
+  var STANDOUTS=[
+    [0, "Avalanche Supervolito", "a", "Gloriana Key", "Roof of an apartment block in Tequesta", "", "", 0, "r", ""],
+    [0, "Benefactor Fatstaks Dubsta", "c", "Vice Beach", "Luxury home on Starfish Island", "benefactor-fatstaks-dubsta", "", 0, "r", ""],
+    [0, "Buckingham Atlantic Volatus", "a", "Vice City", "VCIA hangar", "buckingham-atlantic-volatus", "", 0, "r", ""],
+    [0, "Buckingham Cellerica Shamal", "a", "Waning Sands", "Owned by Cecilia of Cellerica", "buckingham-cellerica-shamal", "", 0, "r", ""],
+    [0, "Buckingham Diamond Jubilee", "c", "Waning Sands", "Near a megamansion in Leaf Links", "buckingham-diamond-jubilee", "", 0, "r", ""],
+    [0, "Buckingham Dragonfly Volatus", "a", "Vice City", "Top of New Quay Plaza, Downtown", "buckingham-dragonfly-volatus", "", 0, "v", "Take the lift to the roof. Can't be kept; park it near a job as a backup getaway."],
+    [0, "Calder Mosaic Dibnah", "o", "Gloriana Key", "Dock on Dalton Island", "calder-mosaic-dibnah", "", 0, "r", ""],
+    [0, "Grotti 1010 Cheetah", "c", "Gloriana Key", "Reward for finding all 5 murals", "cheetah-1010-murals-reward", "", 0, "r", ""],
+    [0, "Grotti Dolce Vita RSX", "c", "Vice City", "Luxury villa on Rialto Islands", "grotti-dolce-vita-rsx-098", "", 0, "r", ""],
+    [0, "Grotti Preziosa Cheetah", "c", "Gloriana Key", "Garage under Giorgio's penthouse", "grotti-preziosa-cheetah", "ue", 0, "r", ""],
+    [0, "Pegassi Dante's Vitello", "c", "Vice City", "Dante Fresh's mansion on Starfish Island", "pegassi-dante-s-vitello", "", 0, "v", "Advanced tracker; needs a Key Cloner. About $43,750 to register. Guards."],
+    [0, "Pegassi Raul's Tempesta", "c", "Story", "Story-mission car", "pegassi-raul-s-tempesta", "", 1, "r", ""],
+    [0, "Pfister Gentrifier Comet", "c", "Gloriana Key", "Outside a motel in Salton", "pfister-gentrifier-comet", "", 0, "r", ""],
+    [0, "Piccia Dragon Gate Furia", "c", "Vice Beach", "Y Hotel", "piccia-dragon-gate-furia", "", 0, "r", ""],
+    [0, "Progen Honeycomb Emerus", "c", "Vice City", "Dolos Exotic Car Rental", "progen-honeycomb-emerus", "", 0, "v", "Advanced tracker; needs a Key Cloner. May need a reload to spawn."],
+    [0, "Progen Purple Drank Emerus", "c", "Vice City", "Waxman Island, near car thieves", "progen-purple-drank-emerus", "", 0, "r", ""],
+    [0, "Progen Royal Ruby Emerus", "c", "Vice City", "Drug lord's home on Rialto Islands", "progen-royal-ruby-emerus", "", 0, "r", ""],
+    [0, "Shitzu Typhoon Squalo", "o", "Vice Beach", "Edition reward", "shitzu-typhoon-squalo", "ue", 0, "r", ""],
+    [0, "Truffade Andrew Node's Thrax", "c", "Vice Beach", "Luxury residence on Starfish Island", "truffade-andrew-node-s-thrax", "", 0, "v", "Fastest car in the game per GameSpot. About $70K to register. Garage opens via the NoFlusher tags."],
+    [1, "Annis Chameleon Elegy", "c", "Vice Beach", "Behind condos in Ocean Beach", "annis-chameleon-elegy", "", 0, "r", ""],
+    [1, "Annis Drifter Elegy", "c", "Port Gellhorn", "Garage at Gellhorn International Raceway", "annis-drifter-elegy", "", 0, "v", "From Chapter 2. Slim Jim only. Top-tier handling."],
+    [1, "Annis Pixel Elegy", "c", "Capri", "Container at a construction site (needs Cut-Off Tool)", "annis-pixel-elegy", "", 0, "r", ""],
+    [1, "Annis Venturas BLVD Elegy", "c", "Vice City", "GTA+ reward", "annis-venturas-blvd-elegy", "gtap", 0, "r", ""],
+    [1, "Annis Yago's Elegy", "c", "Vice City", "Street race reward (Jason only)", "", "", 1, "r", ""],
+    [1, "Benefactor Lagoon Schafter", "c", "Vice Beach", "Shipping container in Ocean Beach", "benefactor-lagoon-schafter", "", 0, "r", ""],
+    [1, "Benefactor Nightlight Schafter", "c", "Vice City", "Old building in Little Cuba", "benefactor-nightlight-schafter", "", 0, "r", ""],
+    [1, "Declasse Twinstripe Vigero", "c", "Key Lento", "Outside a private club", "declasse-twinstripe-vigero", "", 0, "r", ""],
+    [1, "Emperor Moses' Sultan", "c", "Port Gellhorn", "Gift from Moses", "emperor-moses-sultan", "", 1, "r", ""],
+    [1, "Granforma Tsunami Zorrusso", "c", "Hamlet", "Luxury residence in Peacock Estates", "granforma-tsunami-zorrusso", "", 0, "r", ""],
+    [1, "Invetero Vice Vinyl Coquette", "c", "Vice Beach", "Garage", "invetero-vice-vinyl-coquette", "", 0, "r", ""],
+    [1, "Ocelot Bloodless Jugular", "c", "Waning Sands", "Wealthy residence in Belville", "ocelot-bloodless-jugular", "", 0, "v", "Needs a key clone. Great handling, survives crashes, has storage. Locals get hostile."],
+    [1, "Pegassi Mojito Tempesta", "c", "Gloriana Key", "Outside a hotel in Tequesta Retreat", "pegassi-mojito-tempesta", "", 0, "r", ""],
+    [1, "Pfister Hornet Growler", "c", "Vice Beach", "Parking garage in Ocean Beach", "pfister-hornet-growler", "", 0, "r", ""],
+    [1, "Progen Black Widow Emerus", "c", "Vice City", "Container at Port Vice City", "progen-black-widow-emerus", "", 0, "r", ""],
+    [1, "Vapid Kinetic Dominator", "c", "Vice City", "Parking garage in Rockridge", "vapid-kinetic-dominator", "", 0, "r", ""],
+    [1, "Übermacht Bareback Cypher", "c", "Vice City", "Garage in Crosstown", "ubermacht-bareback-cypher", "", 0, "r", ""],
+    [2, "Declasse Battler Picador", "c", "Capri", "Barn in South Kelly County", "declasse-battler-picador-149", "", 0, "r", ""],
+    [2, "Grotti Status RSX", "c", "Port Gellhorn", "On a recovery truck", "grotti-status-rsx", "", 0, "r", ""],
+    [2, "Maibatsu Blue Drake Penumbra", "c", "Ambrosia", "Ambrosia Raceway", "maibatsu-blue-drake-penumbra", "", 0, "r", ""],
+    [2, "Progen Seaspray Emerus", "c", "Capri", "Garage in Capri", "progen-seaspray-emerus", "", 0, "r", ""],
+    [2, "Vapid Darkling Dominator", "c", "Port Gellhorn", "Gellhorn International Raceway", "vapid-darkling-dominator", "", 0, "r", ""],
+    [2, "Vapid Murica Dominator", "c", "Ambrosia", "Ambrosia Raceway Park", "vapid-murica-dominator-173", "", 0, "r", ""],
+    [2, "Übermacht Burning Cypher", "c", "Port Gellhorn", "Container in Port Gellhorn", "", "", 0, "r", ""],
+    [3, "Dinka Crushed Velvet Double-T", "b", "Vice City", "Near the Sound4Sound studio in Stockyard", "dinka-crushed-velvet-double-t", "", 0, "r", ""],
+    [3, "Maibatsu Highwayman Sanchez", "b", "Story", "Story-mission bike", "", "", 1, "r", ""],
+    [3, "Maibatsu Memorial Sanchez", "b", "Waning Sands", "In Waning Sands", "maibatsu-memorial-sanchez", "", 0, "r", ""],
+    [3, "Maibatsu Pacific Manchez", "b", "Capri", "Gas station in South Kelly County", "maibatsu-pacific-manchez", "", 0, "r", ""],
+    [3, "Maibatsu Pharaoh Sanchez", "b", "Port Gellhorn", "By a residence at Wild Hog Point", "maibatsu-pharaoh-sanchez", "", 0, "r", ""],
+    [3, "Maibatsu Royal Sanchez", "b", "North Mariana County", "Container in North Mariana County", "maibatsu-royal-sanchez", "", 0, "r", ""],
+    [3, "Maibatsu Tropical Manchez", "b", "Hamlet", "Warehouse in Southside", "maibatsu-tropical-manchez", "ue", 0, "r", ""],
+    [3, "Nagasaki KD's SFB 1000", "b", "Story", "Story-mission bike", "", "", 1, "r", ""],
+    [3, "Nagasaki Smokescreen Carbon RS", "b", "Port Gellhorn", "Shipping container at a Port Gellhorn construction site", "", "", 0, "r", ""],
+    [3, "Principe Burnished Alvino", "b", "Vice Beach", "Garage on Starfish Island", "principe-burnished-alvino", "", 0, "v", "Fastest bike. No security. Two guards on the grounds."],
+    [3, "Principe Emilio's Lectro", "b", "Vice City", "Emilio's Auto Center in Rockridge", "principe-emilio-s-lectro", "", 0, "r", ""],
+    [4, "Classique Apocalypse Stallion", "c", "Ambrosia", "Garage near Mount Kalaga", "classique-apocalypse-stallion", "", 0, "r", ""],
+    [4, "Declasse Gravekeeper Walton", "c", "Port Gellhorn", "Behind a house in Grayson", "declasse-gravekeeper-walton", "", 0, "r", ""],
+    [4, "Karin Cheshire Rebel", "c", "Port Gellhorn", "Garage near Port Gellhorn", "karin-cheshire-rebel", "", 0, "r", ""],
+    [4, "Karin Trash Rebel", "c", "Ambrosia", "By a trailer in Ambrosia", "karin-trash-rebel", "", 0, "r", ""],
+    [4, "Willard Getaway Grouse", "c", "Ambrosia", "Garage in Ambrosia", "willard-getaway-grouse", "", 0, "r", ""],
+    [4, "Willard Thirsty Grouse", "c", "Ambrosia", "Gas station in Moreau", "willard-thirsty-grouse", "", 0, "r", ""],
+    [5, "Declasse Mud Crasher Rancher", "c", "Port Gellhorn", "Port Gellhorn lockup", "declasse-mud-crasher-rancher", "", 0, "r", ""],
+    [5, "Maibatsu Sunset Sanchez", "b", "Port Gellhorn", "Outside a house on the Grayson coast", "maibatsu-sunset-sanchez", "", 0, "r", ""],
+    [5, "Mer-Can Love Buggy Outlaw", "c", "Port Gellhorn", "Garage in Port Gellhorn", "mer-can-love-buggy-outlaw", "", 0, "r", ""],
+    [5, "Nagasaki Tormentor Street Blazer", "b", "Ambrosia", "In a shed", "nagasaki-tormentor-street-blazer", "", 0, "r", ""],
+    [5, "Vapid Venomous Marshall", "c", "Hamlet", "Barn in Mount Kalaga National Park", "vapid-venomous-marshall-153", "", 0, "r", ""],
+    [5, "Vapid Wyman's '67 Dominator Buggy", "c", "Watson Bay", "Reward from Wyman", "vapid-wyman-s-67-dominator-buggy", "ue", 0, "r", ""],
+    [6, "Buckingham Bourbon Windsor", "c", "Vice City", "At the Sound4Sound studio", "buckingham-bourbon-windsor", "", 0, "r", ""],
+    [6, "Declasse Blue Silk Walton", "c", "Vice City", "Rockridge parking lot", "declasse-blue-silk-walton", "", 0, "r", ""],
+    [6, "Declasse Pink Gin Tulip", "c", "Vice City", "San4San garage in La Perle", "declasse-pink-gin-tulip", "", 0, "r", ""],
+    [6, "Pegassi Charred Toros", "c", "Vice City", "House in La Perle by San4San", "pegassi-charred-toros", "", 0, "v", "Pre-upgraded, 6 slots. Unlike other Toros: no tracker, no key clone. Gang out front."],
+    [6, "Vapid Peppermint Stanier", "c", "Vice City", "Outside a store in La Perle", "vapid-peppermint-stanier", "", 0, "r", ""],
+    [7, "Albany Cereza Manana", "c", "Vice Beach", "Crime scene in Ocean Beach", "albany-cereza-manana", "", 0, "r", ""],
+    [7, "Albany Sunrise Emperor", "c", "Vice City", "Alley with the murals", "albany-sunrise-emperor-114", "", 0, "r", ""],
+    [7, "Albany Teniente Manana", "c", "Hamlet", "Hamlet junkyard by M7", "albany-teniente-manana", "", 0, "r", ""],
+    [7, "Albany Verdant Buccaneer", "c", "Waning Sands", "M7 weed operation near Millport", "albany-verdant-buccaneer", "", 0, "r", ""],
+    [7, "Declasse Seafoam Picador", "c", "Vice Beach", "Parking garage in Ocean Beach", "declasse-seafoam-picador", "", 0, "r", ""],
+    [8, "Classique Rampant Stallion", "c", "Waning Sands", "Garage in Waning Sands", "classique-rampant-stallion", "", 0, "r", ""],
+    [8, "Declasse Broken Oak Bobcat", "c", "Ambrosia", "Outside a ranch in North Leonard County", "declasse-broken-oak-bobcat", "", 0, "r", ""],
+    [8, "Declasse Caliente Picador", "c", "Hamlet", "Old trainyard in North Mariana County", "declasse-caliente-picador", "", 0, "r", ""],
+    [8, "Imponte Turbo Ruiner", "c", "Key Lento", "Yard in Key Lento", "imponte-turbo-ruiner", "", 0, "r", ""],
+    [8, "Lapwing Blazing Mallard", "a", "Watson Bay", "Airport in Bobcat Key", "lapwing-blazing-mallard", "", 0, "r", ""],
+    [8, "Vapid Brimstone Golfer", "c", "Vice Beach", "Garage in Leaf Links", "vapid-brimstone-golfer", "", 0, "r", ""],
+    [8, "Vapid Red Hot Hustler", "c", "Capri", "Beachfront hotel in Capri", "vapid-red-hot-hustler", "", 0, "r", ""],
+    [8, "Vapid Rocket Slamvan", "c", "Watson Bay", "Marina in Watson Bay", "vapid-rocket-slamvan", "", 0, "r", ""],
+    [8, "Western Blood Fever Sovereign", "b", "Vice City", "Garage in La Perle", "western-blood-fever-sovereign", "", 0, "r", ""],
+    [8, "Western Oxygen Zombie Bobber", "b", "Vice Beach", "Parking lot in Washington Beach", "western-oxygen-zombie-bobber", "", 0, "r", ""],
+    [9, "Bravado Bullion Gauntlet", "c", "Waning Sands", "Cargo container in Millport", "", "", 0, "r", ""],
+    [9, "Bravado Devil's Rope Gauntlet", "c", "Ambrosia", "Ambrosia garage by the Final Chapter", "bravado-devil-s-rope-gauntlet", "", 0, "r", ""],
+    [9, "Bravado Revenant Gauntlet", "c", "Ambrosia", "Barn in Ambrosia (partly modded, supercharger)", "bravado-revenant-gauntlet", "", 0, "r", ""],
+    [9, "Classique Emancipator Stallion", "c", "Ambrosia", "Garage near Ambrosia", "classique-emancipator-stallion", "", 0, "r", ""],
+    [9, "Declasse Martha's Vamos", "c", "Ambrosia", "Abandoned shed in Bonanza", "declasse-martha-s-vamos", "", 0, "r", ""],
+    [9, "Dundreary Cherry Bomb Chino", "c", "Vice City", "Little Cuba boatyard by the Guardia Brothers", "dundreary-cherry-bomb-chino", "", 0, "r", ""],
+    [9, "Imponte Blazin' Phoenix", "c", "Key Lento", "Story-mission car (police impound)", "imponte-blazin-phoenix", "", 1, "r", ""],
+    [9, "Imponte Bloodbath Phoenix", "c", "Gloriana Key", "Illegal chop shop in Salton", "imponte-bloodbath-phoenix", "", 0, "r", ""],
+    [9, "Imponte Soaring Phoenix", "c", "Watson Bay", "Garage in Watson Bay", "imponte-soaring-phoenix", "", 0, "r", ""],
+    [9, "Sirius Axanthic Transgressor", "c", "Capri", "Reward from Wyman's scrapyard", "sirius-axanthic-transgressor", "ue", 0, "r", ""],
+    [9, "Vapid Anarchist Dominator", "c", "Vice City", "Balsero parking garage", "vapid-anarchist-dominator", "", 0, "r", ""],
+    [9, "Vapid Citrus Ganado", "c", "Capri", "Residence near Capri", "vapid-citrus-ganado", "", 0, "r", ""],
+    [9, "Vapid Firebug Dominator", "c", "Port Gellhorn", "Outside La Cascara Motel (Kolt hideout)", "vapid-firebug-dominator", "", 0, "r", ""],
+    [10, "Bottcher Meteor Duster", "a", "Ambrosia", "Airstrip in North Kelly County", "bottcher-meteor-duster", "", 0, "r", ""],
+    [10, "Declasse Applesauce Bobcat", "c", "Port Gellhorn", "Red Apple Orchard, Manifest Canyon", "declasse-applesauce-bobcat", "", 0, "r", ""],
+    [10, "Declasse Endurance Mamba GT", "c", "Capri", "Reward from Wyman's scrapyard", "declasse-endurance-mamba-gt", "ue", 0, "r", ""],
+    [10, "Dundreary Beast Chino", "c", "Lake Tallaloko", "Luxury resort by Lake Tallaloko", "", "", 0, "r", ""],
+    [10, "Dundreary Sal's Chino", "c", "Port Gellhorn", "Gift from a story character", "dundreary-sal-s-chino", "", 1, "r", ""],
+    [10, "Invetero Oubliette Coquette", "c", "Vice City", "Shipping container in La Perle", "invetero-oubliette-coquette", "", 0, "r", ""],
+    [10, "Invetero Raul's Coquette Classic", "c", "Vice Beach", "Marina in Ocean Beach", "invetero-coquette-classic-raul-s", "", 0, "r", ""],
+    [10, "Invetero Spiderweb Coquette", "c", "Key Lento", "Aftermath of a Key Lento house party", "invetero-spiderweb-coquette", "", 0, "r", ""],
+    [10, "Lapwing Kyle's Mallard", "a", "Ambrosia", "Kyle's farm in Frogswater", "lapwing-kyle-s-mallard-148", "", 0, "r", ""],
+    [10, "Lapwing Silver Bullet Mallard", "a", "Port Gellhorn", "Hangar at Wild Hog Point", "lapwing-silver-bullet-mallard", "", 0, "r", ""],
+    [10, "Lapwing Stolen Valor 300-H", "a", "Watson Bay", "Airport in Bobcat Key", "lapwing-stolen-valor-300-h", "", 0, "r", ""],
+    [10, "Pfister Class Act Comet", "c", "Vice City", "Mansion on Starfish Island", "pfister-class-act-comet", "", 0, "r", ""],
+    [10, "Reynolds Revival Kit Car", "c", "Capri", "Reward from Wyman's scrapyard", "reynolds-revival-kit-car", "ue", 0, "r", ""],
+    [10, "Sirius Holdout Sungrazer", "c", "Ambrosia", "Residence by a factory expansion in Ambrosia", "sirius-holdout-sungrazer", "", 0, "r", ""],
+    [10, "Sirius Springtime Sungrazer", "c", "Capri", "Outside an antique store in Capri", "sirius-springtime-sungrazer", "", 0, "r", ""],
+    [10, "Vapid Grady's Slamvan", "c", "Ambrosia", "Grady's General Store in Moreau", "vapid-grady-s-slamvan", "", 0, "r", ""],
+    [10, "Western Magma Cliffhanger", "b", "Watson Bay", "Outside a waterfront shack", "western-magma-cliffhanger", "", 0, "r", ""],
+    [10, "Western Obsidian Sovereign", "b", "Port Gellhorn", "Shipping container on Draper Island", "western-obsidian-sovereign", "", 0, "r", ""],
+    [10, "Western Peacock Sovereign", "b", "Capri", "Garage behind the Capri gas station", "western-peacock-sovereign", "", 0, "r", ""],
+    [10, "Übermacht Dogfight FCR", "b", "Vice City", "Flight school at VCIA", "", "", 0, "r", ""],
+    [11, "BF Blood Moon Bandito", "c", "Hamlet", "Boone Speedway", "bf-blood-moon-bandito", "", 0, "r", ""],
+    [11, "BF Muckspreader Bandito", "c", "Hamlet", "Container at a Hamlet junkyard", "", "", 0, "r", ""],
+    [11, "BF Sludge Wraith Injection", "c", "Ambrosia", "Thrillbilly Mud Club", "bf-sludge-wraith-injection", "", 0, "r", ""],
+    [11, "Canis Black Moth Kamacho", "c", "Watson Bay", "Remote property in Watson Bay", "canis-black-moth-kamacho", "", 0, "r", ""],
+    [11, "Canis Gunrunner Kamacho", "c", "Vice City", "Balsero warehouse with arms dealers", "canis-gunrunner-kamacho", "", 0, "v", "Comes with a winch installed. Guarded."],
+    [11, "Canis Nancy's Crawler", "c", "Ambrosia", "Garage at Nancy's residence in Moreau", "canis-nancy-s-crawler", "", 0, "r", ""],
+    [11, "Declasse Mountain Yosemite", "c", "Hamlet", "Outside a residence in Watson Bay", "declasse-mountain-yosemite", "", 0, "r", ""],
+    [11, "Dinka Flipside Enduro", "b", "Mount Kalaga", "Shipping container near Mount Kalaga", "dinka-flipside-enduro", "", 0, "r", ""],
+    [11, "Karin Bret's Rebel", "c", "Reward", "Gift from Bret (Killtelligence hunting jobs)", "", "", 0, "r", ""],
+    [11, "Maibatsu Tactical Caddy", "c", "Ambrosia", "Outside a motel in Moreau", "maibatsu-tactical-caddy", "", 0, "r", ""],
+    [11, "Nagasaki Chrome Street Blazer", "b", "Port Gellhorn", "Roadside shipping crate", "nagasaki-chrome-street-blazer", "", 0, "r", ""],
+    [11, "Principe Thicc Esskey", "b", "Hamlet", "Southside convenience store", "principe-thicc-esskey", "", 0, "r", ""],
+    [11, "Vapid Cultivator Sandking", "c", "Capri", "Large factory in North Mariana County", "vapid-cultivator-sandking", "", 0, "r", ""],
+    [11, "Vapid Smuggler Caracara", "c", "Port Gellhorn", "Docks in Port Gellhorn", "vapid-smuggler-caracara", "", 0, "v", "Off-road. Guarded compound."],
+    [11, "Vapid Survivor Riata", "c", "Capri", "Reward from Wyman's scrapyard", "vapid-survivor-riata", "ue", 0, "r", ""],
+    [11, "Western Dirt Rocket Zombie Bobber", "b", "Ambrosia", "Outside a cabin near Mount Kalaga", "western-dirt-rocket-zombie-bobber", "", 0, "r", ""],
+    [11, "Western Sandblasted Cliffhanger", "b", "Breakwater Quarry", "Shipping container at Breakwater Quarry", "", "", 0, "r", ""],
+    [12, "Albany DriveShaft Devanity", "c", "Ambrosia", "Butter Collins' farmhouse, North Leonard County", "albany-driveshaft-devanity", "", 0, "r", ""],
+    [12, "Bravado DriveShaft Banshee", "c", "Hamlet", "Junkyard in Hamlet", "bravado-driveshaft-banshee-103", "", 0, "r", ""],
+    [12, "Bravado DriveShaft Gauntlet", "c", "Port Gellhorn", "Sid Thompson's home in Grayson", "bravado-driveshaft-gauntlet", "", 0, "r", ""],
+    [12, "Bravado DriveShaft Youga", "c", "Waning Sands", "Jillian Jones' home in Millport", "bravado-driveshaft-youga", "", 0, "v", "10 stash slots. No advanced security. Slow until upgraded."],
+    [12, "Osprey DriveShaft Journey", "c", "Watson Bay", "Antigone Robertson's residence", "osprey-driveshaft-journey", "", 0, "r", ""],
+    [12, "Vapid DriveShaft Hustler", "c", "Key Lento", "Tommy O'Callahan's home", "vapid-driveshaft-hustler", "", 0, "r", ""],
+    [12, "Vapid DriveShaft Marshall", "c", "Port Gellhorn", "Benny Copperfield's place", "vapid-driveshaft-marshall", "", 0, "r", ""],
+    [12, "Western DriveShaft Sovereign", "b", "Capri", "Hunter Bradley's place", "western-driveshaft-sovereign", "", 0, "r", ""],
+    [13, "LCC Final Chapter Avarus", "b", "Ambrosia", "Outside a suburban home", "lcc-final-chapter-avarus", "", 0, "r", ""],
+    [13, "LCC Hellraiser Avarus", "b", "Waning Sands", "Outside a bar in Millport", "lcc-hellraiser-avarus", "", 0, "r", ""],
+    [13, "LCC Midnight Sun Avarus", "b", "Hamlet", "Garage in Hamlet", "lcc-midnight-sun-avarus", "", 0, "r", ""],
+    [13, "LCC Monarch Avarus", "b", "Ambrosia", "Shed behind The Thirsty Wolf (biker hideout)", "lcc-monarch-avarus", "", 0, "r", ""],
+    [13, "Western Cultist Nightblade", "b", "Vice City", "Salton warehouse", "western-cultist-nightblade", "", 0, "r", ""],
+    [13, "Western Emerald Zombie Bobber", "b", "Port Gellhorn", "Behind a residence in Grayson", "western-emerald-zombie-bobber", "", 0, "r", ""],
+    [13, "Western Searing Zombie Bobber", "b", "Waning Sands", "Farm Fix Meth Lab (biker hideout)", "western-searing-zombie-bobber", "", 0, "r", ""],
+    [14, "Brute Cherry Popper Boxville", "c", "Watson Bay", "Near The Cherry Popper", "brute-cherry-popper-boxville", "", 0, "r", ""],
+    [14, "Declasse Cousin Carlo's Akane", "c", "Key Lento", "Pizza place in Key Lento", "declasse-cousin-carlo-s-akane", "", 0, "r", ""],
+    [14, "Declasse Fruit Outlet Walton", "c", "Port Gellhorn", "Fruit stand near Sarena's Bargain Store", "declasse-fruit-outlet-walton", "", 0, "r", ""],
+    [14, "Declasse Red Apple Orchard Rancher", "c", "Port Gellhorn", "Red Apple Orchard garage (code 360782)", "declasse-red-apple-orchard-rancher", "", 0, "r", ""],
+    [14, "Vapid Shrimp and Save Shifter", "c", "Key Lento", "Outside Shrimp & Save", "vapid-shrimp-and-save-shifter", "", 0, "r", ""],
+    [14, "Vapid Smush! Ganado", "c", "Capri", "Juice bar in Gellhorn", "vapid-smush-ganado", "", 0, "r", ""],
+    [15, "Ascot Queen Bee Paragon", "c", "Waning Sands", "Outside a large estate", "ascot-queen-bee-paragon", "", 0, "r", ""],
+    [15, "Benefactor Freddie's Dubsta", "c", "Ambrosia", "In a doomsday bunker", "benefactor-freddie-s-dubsta", "", 0, "r", ""],
+    [15, "Benefactor Gilded Dubsta", "c", "Vice City", "Wealthy home on Starfish Island", "benefactor-gilded-dubsta", "", 0, "r", ""],
+    [15, "Benefactor Red Queen Dubsta", "c", "Vice City", "Garage of a large Leaf Links property", "benefactor-red-queen-dubsta", "", 0, "r", ""],
+    [15, "Buckingham Gold Scarab Windsor", "c", "Waning Sands", "Large property", "buckingham-gold-scarab-windsor", "", 0, "r", ""],
+    [15, "Calder Ambergris Torlan", "o", "Waning Sands", "Boathouse", "", "", 0, "r", ""],
+    [15, "Gallivanter Big Shot Baller-STD", "c", "Vice Beach", "Luxury apartments, Washington Beach", "gallivanter-big-shot-baller-std", "", 0, "r", ""],
+    [15, "Gallivanter Pink Sunset Baller", "c", "Waning Sands", "Suburban garage in Belville", "gallivanter-pink-sunset-baller", "", 0, "r", ""],
+    [15, "Maibatsu Glamor Caddy", "c", "Waning Sands", "Mount Hailes Country Club", "maibatsu-glamor-caddy", "", 0, "r", ""],
+    [15, "Maibatsu Nugget Boomazoom", "b", "Vice City", "Outside a Rialto Islands mansion", "maibatsu-nugget-boomazoom", "", 0, "r", ""],
+    [15, "Pegassi Gold Rope Infernus", "c", "Ambrosia", "Outside a house", "pegassi-gold-rope-infernus", "", 0, "r", ""],
+    [15, "Pegassi Gold Rush Tempesta", "c", "Vice Beach", "Outside an Ocean Beach restaurant", "pegassi-gold-rush-tempesta-240", "", 0, "r", ""],
+    [15, "Pegassi Lustrous Toros", "c", "Vice Beach", "Residence in Rialto Islands", "pegassi-lustrous-toros", "", 0, "r", ""],
+    [15, "Pfister Buttermilk Comet Retro", "c", "Capri", "Mansion on the Capri coast", "pfister-buttermilk-comet-retro", "", 0, "r", ""],
+    [15, "Übermacht Booty FCR 1000", "b", "Vice City", "Lockup at VCIA", "ubermacht-booty-fcr-1000", "", 0, "r", ""],
+    [16, "Albany Cotton Candy Devanity", "c", "Waning Sands", "Garage of a large property", "albany-cotton-candy-devanity", "", 0, "r", ""],
+    [16, "Buckingham GILF Windsor", "c", "Capri", "Outside a luxury residence", "buckingham-gilf-windsor", "", 0, "r", ""],
+    [16, "Buckingham Princess Jubilee", "c", "Vice City", "Wealthy home in Rialto Islands", "buckingham-princess-jubilee", "", 0, "r", ""],
+    [16, "Calder Ocean Pearl CB69", "o", "Gloriana Key", "Dock in Tequesta", "calder-ocean-pearl-cb69", "", 0, "r", ""],
+    [16, "Declasse Beach Candy Bobcat", "c", "Capri", "Lot in Bobcat Key", "declasse-beach-candy-bobcat", "", 0, "r", ""],
+    [16, "Dinka She's All That Blista", "c", "Port Gellhorn", "Outside a beauty supply store", "dinka-she-s-all-that-blista", "", 0, "r", ""],
+    [16, "Lapwing Pussycat Mammatus", "a", "Hamlet", "Hangar in Grassrivers", "lapwing-pussycat-mammatus", "", 0, "r", ""],
+    [16, "Maibatsu Party Girl Penumbra", "c", "Capri", "Hotel parking lot in Capri", "maibatsu-party-girl-penumbra", "", 0, "r", ""],
+    [16, "Maibatsu Pink Champagne Caddy", "c", "Waning Sands", "Suburban home", "maibatsu-pink-champagne-caddy", "", 0, "r", ""],
+    [16, "Maibatsu Seashell Boomazoom", "b", "Vice City", "Not found yet", "maibatsu-seashell-boomazoom", "", 0, "r", ""],
+    [16, "Nagasaki Azalea Street Blazer", "b", "Watson Bay", "Outside a Watson Bay house", "nagasaki-azalea-street-blazer", "", 0, "r", ""],
+    [16, "Pegassi Lipgloss Vitello", "c", "Vice City", "Dolos Exotic Car Rental", "pegassi-lipgloss-vitello", "", 0, "r", ""],
+    [16, "Pfister Bubblegum Growler", "c", "Vice City", "Garage of a Rialto Islands residence", "pfister-bubblegum-growler", "", 0, "r", ""],
+    [16, "Pfister Pink Licorice Astron", "c", "Vice City", "Garage of a Belville house", "pfister-pink-licorice-astron", "", 0, "r", ""],
+    [16, "Pfister Vanessa's Growler", "c", "Vice City", "Lockup by Auntie's Place, La Perle (code 92665)", "pfister-vanessa-s-growler", "", 0, "r", ""],
+    [16, "Übermacht Glitterbomb APOC", "c", "Waning Sands", "Suburban residence in Belville", "ubermacht-glitterbomb-apoc", "", 0, "r", ""],
+    [17, "BF Beer Buggy Bandito", "c", "Port Gellhorn", "Outside a Wild Hog Point home", "bf-beer-buggy-bandito", "", 0, "r", ""],
+    [17, "Bravado Allegiance Dorado", "c", "Ambrosia", "Car wash", "bravado-allegiance-dorado", "", 0, "r", ""],
+    [17, "JoBuilt 1776 Phantom", "c", "Ambrosia", "Allied Crystal", "jobuilt-1776-phantom", "", 0, "r", ""],
+    [17, "Maibatsu Independence Boomazoom", "b", "Ambrosia", "Outside a bar on the Lake Leonida shore", "", "", 0, "r", ""],
+    [17, "Maibatsu Sweet Land Caddy", "c", "Ambrosia", "By a flea market", "maibatsu-sweet-land-caddy", "", 0, "r", ""],
+    [17, "Rugger Henshaw Rhode", "o", "Ambrosia", "Lake Leonida", "rugger-henshaw-rhode", "", 0, "r", ""],
+    [17, "Schyster Born Free Deviant", "c", "Capri", "Gift from Wyman", "schyster-born-free-deviant", "ue", 0, "r", ""],
+    [17, "Seashark Revolutionary Azure", "o", "Key Lento", "Outside a Key Lento house", "seashark-revolutionary-azure", "", 0, "r", ""],
+    [17, "Shitzu Shining Sea Squalo", "o", "Port Gellhorn", "Dock by Kolt & Associates", "shitzu-shining-sea-squalo", "", 0, "r", ""],
+    [17, "Vapid Beer Monster Marshall", "c", "Ambrosia", "By the Thrillbilly Mud Club bar door", "vapid-beer-monster-marshall", "", 0, "r", ""],
+    [17, "Vapid Old Glory Caracara", "c", "Ambrosia", "Allied Crystal", "vapid-old-glory-caracara", "", 0, "r", ""],
+    [17, "Vapid Truth & Justice Caracara", "c", "Port Gellhorn", "Garage by Kolt & Associates", "vapid-truth-justice-caracara", "", 0, "r", ""],
+    [18, "Airgator Big Game Airboat", "o", "Ambrosia", "Waters outside Swampy Sal's", "airgator-big-game-airboat", "", 0, "r", ""],
+    [18, "Airgator Dr Sheehan's Airboat", "o", "Watson Bay", "Research outpost in Pelican Valley", "airgator-dr-sheehan-s-airboat", "", 0, "r", ""],
+    [18, "Airgator Kowaachobee Airboat", "o", "Ambrosia", "Viewing platform in Buckskin Swamp", "airgator-kowaachobee-airboat", "", 0, "r", ""],
+    [18, "Airgator Naughty Boy Airboat", "o", "Ambrosia", "With the alligator trainer, Buckskin Swamp", "airgator-naughty-boy-airboat", "", 0, "r", ""],
+    [18, "Airgator Will O' The Wisp Airboat", "o", "Ambrosia", "Dock in Buckskin Swamp", "airgator-will-o-the-wisp-airboat", "", 0, "r", ""],
+    [18, "Bravado Gator Shack Bison", "c", "Watson Bay", "The Gator Shack", "bravado-gator-shack-bison", "", 0, "r", ""],
+    [18, "Maibatsu Camo Caddy", "c", "Ambrosia", "Hut in Buckskin Swamp", "maibatsu-camo-caddy", "", 0, "r", ""],
+    [18, "Maibatsu Spec Ops Boomazoom", "b", "Ambrosia", "Hiking trail in Manifest Canyon", "maibatsu-spec-ops-boomazoom", "", 0, "r", ""],
+    [18, "Maibatsu Swampy Sal's Caddy", "c", "Ambrosia", "Swampy Sal's", "maibatsu-swampy-sal-s-caddy", "", 0, "r", ""],
+    [18, "Nagasaki Bogskimmer Sea Sparrow", "a", "Capri", "Dock in Buckskin Swamp", "nagasaki-bogskimmer-sea-sparrow", "", 0, "r", ""],
+    [19, "Buckingham Black Dragon Maverick", "a", "Waning Sands", "Reward: under-the-bridge stunts", "buckingham-black-dragon-maverick", "", 0, "r", ""],
+    [19, "Declasse Beer Nuts Yosemite", "c", "Port Gellhorn", "In a yard", "declasse-beer-nuts-yosemite", "", 0, "r", ""],
+    [19, "Declasse Flamingo Bobcat", "c", "Capri", "Ranger station in Belpoint", "declasse-flamingo-bobcat", "", 0, "r", ""],
+    [19, "Declasse Ghosts Exposed Parkland", "c", "Capri", "Residence in Capri", "declasse-ghosts-exposed-parkland", "", 0, "r", ""],
+    [19, "Declasse Truther Burrito", "c", "Waning Sands", "Beside a home in Millport", "declasse-truther-burrito", "", 0, "r", ""],
+    [19, "Dinka DIY Chavos", "c", "Vice City", "Outside an apartment building in La Perle", "dinka-diy-chavos", "", 0, "r", ""],
+    [19, "Dinka Donk Verus", "b", "Vice City", "Shipping container in Rockridge", "dinka-donk-verus", "", 0, "r", ""],
+    [19, "Karin Busted Cheater Rebel", "c", "Port Gellhorn", "A newlywed's home in Port Gellhorn", "karin-busted-cheater-rebel", "", 0, "r", ""],
+    [19, "Karin Monster Futo", "c", "Port Gellhorn", "Shipping container in Port Gellhorn", "karin-monster-futo", "", 0, "r", ""],
+    [19, "Lapwing Black Dragon Mallard", "a", "Waning Sands", "Reward: knife-flight stunts", "lapwing-black-dragon-mallard", "", 0, "r", ""],
+    [19, "Maibatsu AudaCity Sanchez", "b", "Unknown", "Tied to a Papa AudaCity stunt; spot unknown", "", "", 0, "r", ""],
+    [19, "Maibatsu Berserker Sanchez", "b", "Waning Sands", "Reward: stunt jumps", "maibatsu-berserker-sanchez", "", 0, "r", ""],
+    [19, "Maibatsu Celebration Caddy", "c", "Waning Sands", "Garage at Mount Hailes Country Club", "maibatsu-celebration-caddy", "", 0, "r", ""],
+    [19, "Maibatsu Cellerica Caddy", "c", "Waning Sands", "Cellerica campus in Belville", "", "", 0, "r", ""],
+    [19, "Maibatsu Donk Boomazoom", "b", "Waning Sands", "By the coast", "maibatsu-donk-boomazoom", "", 0, "r", ""],
+    [19, "Maibatsu Donk Caddy", "c", "Waning Sands", "Dwindle Wood Retirement Community", "maibatsu-donk-caddy", "", 0, "r", ""],
+    [19, "Maibatsu Lowrider Boomazoom", "b", "Waning Sands", "Parked at Dwindle Wood", "maibatsu-lowrider-boomazoom", "", 0, "r", ""],
+    [19, "Maibatsu Lowrider Caddy", "c", "Waning Sands", "Outside a home in Dwindle Wood", "maibatsu-lowrider-caddy", "", 0, "r", ""],
+    [19, "Maibatsu MyWays Manchez", "b", "Ambrosia", "On a bridge near Grayson", "maibatsu-myways-manchez", "", 0, "r", ""],
+    [19, "Maibatsu Partytime Caddy", "c", "Port Gellhorn", "In front of the milk bar", "maibatsu-partytime-caddy", "", 0, "r", ""],
+    [19, "Maibatsu Punk Putter Caddy", "c", "Waning Sands", "Mount Hailes Country Club", "maibatsu-punk-putter-caddy", "", 0, "r", ""],
+    [19, "Maibatsu Speedy Boomazoom", "b", "Vice City", "Garage in Little Cuba", "maibatsu-speedy-boomazoom", "", 0, "r", ""],
+    [19, "Maibatsu Yesteryear Boomazoom", "b", "Port Gellhorn", "Behind a thrift store", "maibatsu-yesteryear-boomazoom", "", 0, "r", ""],
+    [19, "Nagasaki Rudolph Tao", "o", "Key Lento", "Outside a house in Key Lento", "nagasaki-rudolph-tao", "", 0, "r", ""],
+    [19, "Osprey Erotic Journey", "c", "Watson Bay", "RV park in Watson Bay", "osprey-erotic-journey-171", "", 0, "r", ""],
+    [19, "Piccia Big Cat Furia", "c", "Vice Beach", "Luxury residence on Starfish Island", "piccia-big-cat-furia", "", 0, "r", ""],
+    [19, "Seashark Westbound Azure", "o", "Watson Bay", "Near its owner in Pelican Valley", "seashark-westbound-azure", "", 0, "r", ""],
+    [19, "Vapid AudaCity Sandking", "c", "Unknown", "Tied to a Papa AudaCity stunt; spot unknown", "", "", 0, "r", ""],
+    [19, "Vapid Finns Reclaimer", "c", "Waning Sands", "Roadside in Millport", "vapid-finns-reclaimer", "", 0, "r", ""],
+    [19, "Willard Preacher's Moocher", "c", "Ambrosia", "Mountain road in Moreau", "willard-preacher-s-moocher", "", 0, "r", ""],
+    [20, "Bravado Acid Youga", "c", "Capri", "Party house near Gellhorn Raceway", "bravado-acid-youga", "", 0, "r", ""],
+    [20, "Bravado Circles of Hell Youga", "c", "Port Gellhorn", "With a Satanist group", "bravado-circles-of-hell-youga", "", 0, "r", ""],
+    [20, "Bravado Elven Queen Youga", "c", "Capri", "Outside a party house near Gellhorn Raceway", "bravado-elven-queen-youga", "", 0, "r", ""],
+    [20, "Bravado Interdimensional Youga", "c", "Mount Kalaga", "Abandoned in Mount Kalaga National Park", "", "", 0, "r", ""],
+    [20, "Bravado King of Swing Youga", "c", "Watson Bay", "RV park in Watson Bay", "bravado-king-of-swing-youga", "", 0, "r", ""],
+    [20, "Bravado Third Eye Youga", "c", "Port Gellhorn", "Outside a woman's home", "bravado-third-eye-youga-1091134", "", 0, "r", ""],
+    [20, "Bravado Tropic Dawn Youga", "c", "Key Lento", "Boat repair business", "bravado-tropic-dawn-youga", "", 0, "r", ""],
+    [20, "Calder Dot Matrix Dibnah", "o", "Vice City", "Docked at Rialto Islands", "calder-dot-matrix-dibnah", "", 0, "r", ""],
+    [20, "Declasse Flower Powered Rancher", "c", "Ambrosia", "Barn near Kalaga Reservoir", "declasse-flower-powered-rancher", "", 0, "r", ""],
+    [20, "Declasse Tap-Tap Walton", "c", "Vice City", "Gas station in La Perle", "declasse-tap-tap-walton", "", 0, "r", ""],
+    [20, "Declasse Trippin' Picador", "c", "Port Gellhorn", "Farm in Frogswater", "declasse-trippin-picador", "", 0, "r", ""],
+    [20, "Dinka Ahol Blista", "c", "Reward", "Reward: all Geographies of Trash street art", "", "", 0, "r", ""],
+    [20, "Nagasaki Hung Carbon RS", "b", "Ambrosia", "Hanging from a tree near a Belville biker bar", "nagasaki-hung-carbon-rs", "", 0, "r", ""],
+    [20, "Pegassi Splattered Vitello", "c", "Capri", "Outside a matching home in Capri", "pegassi-splattered-vitello", "", 0, "r", ""],
+    [20, "Schyster Flower Child Woodland", "c", "Key Lento", "By a psychic's parlor", "schyster-flower-child-woodland", "", 0, "r", ""],
+    [20, "Shitzu Street Art Squalo", "o", "Key Lento", "Outside a Key Lento residence", "shitzu-street-art-squalo", "", 0, "r", ""],
+    [20, "Übermacht Pop Art Cypher", "c", "Vice City", "Parking garage in Bayside", "ubermacht-pop-art-cypher", "", 0, "r", ""],
+    [21, "Bravado Alpha Bison", "c", "Ambrosia", "Highway patrol station in Moreau", "bravado-alpha-bison", "", 0, "r", ""],
+    [21, "Buckingham Lacewing Maverick", "a", "Vice City", "Rooftop in Crosstown", "", "", 0, "r", ""],
+    [21, "Invetero Enforcer Coquette", "c", "Capri", "On display outside police HQ in Capri", "invetero-enforcer-coquette", "", 0, "r", ""],
+    [21, "Lure Predator Cold Case L35P", "o", "Watson Bay", "Lost in the Watson Bay swamps", "lure-predator-cold-case-l35p", "", 0, "r", ""],
+    [21, "Pegassi Valiant Tempesta", "c", "Vice Beach", "VCPD recruitment drive", "pegassi-valiant-tempesta-police", "", 0, "r", ""],
+    [22, "Albany Booty Bang Cavalcade", "c", "Hamlet", "Founder's home in Peacock Estates", "albany-booty-bang-cavalcade", "", 0, "r", ""],
+    [22, "Albany Narcos Cavalcade", "c", "Vice City", "Parking garage Downtown", "albany-narcos-cavalcade", "", 0, "r", ""],
+    [22, "Benefactor DWNPLY's Schutzen", "c", "Vice City", "Outside a Pay 'n' Spray in Stockyard", "benefactor-dwnply-s-schutzen", "", 0, "r", ""],
+    [22, "Bravado Copperheads Gauntlet", "c", "Ambrosia", "A superfan's garage", "bravado-copperheads-gauntlet", "", 0, "r", ""],
+    [22, "Lapwing Booty Bang Nimbus", "a", "Vice City", "Hangar at VCIA", "lapwing-booty-bang-nimbus", "", 0, "r", ""],
+    [22, "Lure Predator Rainbow Ripple L20S", "o", "Key Lento", "Near a small island in Gambit Bay", "lure-predator-rainbow-ripple-l20s", "", 0, "r", ""],
+    [22, "Maibatsu Jackals Sanchez", "b", "Waning Sands", "Motocross track", "maibatsu-jackals-sanchez", "", 0, "r", ""],
+    [22, "Vapid Jackals Caracara", "c", "Capri", "The team's home stadium", "vapid-jackals-caracara", "", 0, "r", ""],
+    [23, "Del Perro Candyman Scorcher", "b", "Port Gellhorn", "In front of Sarena's Bargain Store", "del-perro-candyman-scorcher", "", 0, "r", ""],
+    [23, "Del Perro Glacier Erode", "b", "Port Gellhorn", "Back of a store", "del-perro-glacier-erode", "", 0, "r", ""],
+    [23, "Del Perro Midsummer Erode", "b", "Ambrosia", "Hanging from a wooden figure near Bonanza", "del-perro-midsummer-erode", "", 0, "r", ""],
+    [23, "Tuff Immortal BMX", "b", "Hamlet", "By an abandoned pool", "tuff-immortal-bmx", "", 0, "r", ""],
+    [23, "Tuff Millionaire BMX", "b", "Vice City", "Behind a payday loan store in Little Cuba", "tuff-millionaire-bmx", "", 0, "r", ""],
+    [23, "Walter Ghost Cruiser", "b", "Port Gellhorn", "Roadside memorial", "walter-ghost-cruiser", "", 0, "r", ""],
+    [24, "Albany Cuban Hermes", "c", "Port Gellhorn", "Shipping container on Draper Island", "albany-cuban-hermes", "", 0, "r", ""],
+    [24, "Bravado Love Fist Youga", "c", "Vice City", "Hangar at VCIA", "bravado-love-fist-youga", "", 0, "r", ""],
+    [24, "Buckingham Love Fist Shamal", "a", "Vice City", "Hangar at VCIA", "buckingham-love-fist-shamal", "", 0, "r", ""],
+    [24, "Declasse Bugstars Burrito", "c", "Capri", "Outside a residence in Capri", "declasse-bugstars-burrito", "", 0, "r", ""],
+    [24, "Western Malibu Zombie Bobber", "b", "Vice Beach", "Reward after a side-quest event at the power plant", "western-malibu-zombie-bobber", "", 1, "r", ""]
+  ];
+  // [id, name, where, how you get it, spots, list price, Family Savings price, edition, story-linked, conf, note]
+  var GARAGES = [
+    ['scuttlebutt', 'Scuttlebutt Drive', 'Location not confirmed yet', 'Free · Chapter 1 story mission', 1, 0, 0, '', 1, 'r', 'One source lists it as purchasable instead.'],
+    ['gellhorn-station', 'Port Gellhorn Station', 'Port Gellhorn', 'Free · Chapter 2 story mission', 1, 0, 0, '', 1, 'v', ''],
+    ['southside', 'Southside Storage', 'Salton · door code 1010', 'Free · find all five 1010 murals (Chapter 3, missable)', 1, 0, 0, '', 0, 'v', 'Comes with the 1010 Cheetah.'],
+    ['del-rio', 'Del Rio Boulevard', 'La Perle, next to Auntie\'s Place · code 92665', 'Free · unlock the laptop in your Chapter 3 apartment (missable)', 1, 0, 0, '', 0, 'v', 'Vanessa\'s Growler is inside.'],
+    ['thompson', 'Thompson Court', 'Ocean Beach, south Vice Beach', 'Free · Chapter 4 story mission', 2, 0, 0, '', 1, 'v', ''],
+    ['domestic-timbers', 'Domestic Timbers', 'Balsero', 'Free · finish Randy\'s questline (Chapter 4)', 1, 0, 0, '', 1, 'r', 'Comes with a Tempesta.'],
+    ['ne15th', 'NE 15th Street', 'South of the Vice Decor District', 'Free · Chapter 5 story mission', 2, 0, 0, '', 1, 'v', ''],
+    ['pegassi-res', 'Pegassi Residences', 'Tequesta Retreat', 'Free · Chapter 5 story mission', 3, 0, 0, '', 1, 'v', 'The biggest garage: 3 spots.'],
+    ['mitchell', 'Mitchell Auto Center', 'Central Kelly County', 'Real Estate app', 1, 5000, 4000, '', 0, 'v', 'Cheapest spot.'],
+    ['persistence', 'Persistence Road', 'Western Belville', 'Real Estate app', 1, 9500, 7600, '', 0, 'v', ''],
+    ['7th-ave', '7th Avenue', 'East of the Vice City airport', 'Real Estate app', 1, 15000, 12000, '', 0, 'v', ''],
+    ['store-n-bolt', 'Store N\' Bolt', 'Northern Ambrosia', 'Real Estate app, after a side mission', 1, 21000, 16800, '', 1, 'r', ''],
+    ['wyatt', 'Wyatt Motors', 'Central Ambrosia', 'Real Estate app', 1, 27000, 21600, '', 0, 'v', ''],
+    ['vela-rota', 'Vela Rota Drive', 'Central Capri', 'Real Estate app', 1, 30000, 24000, '', 0, 'v', ''],
+    ['bonita', 'Bonita Court', 'Bay Harbor, Washington Island', 'Real Estate app', 1, 42500, 34000, '', 0, 'v', ''],
+    ['atlantic', 'Atlantic Court', 'Ocean Beach, across from the Y Hotel', 'Real Estate app', 1, 50000, 40000, '', 0, 'v', ''],
+    ['paradise', 'Paradise', 'Northeast Watson Bay', 'Ultimate Edition · Chapter 2', 1, 0, 0, 'ue', 0, 'r', ''],
+    ['mcclane', 'McClane', 'Eastern Hamlet, near Big Shots', 'Ultimate Edition · after the story', 1, 0, 0, 'ue', 1, 'r', 'Comes with an edition car and pistol.'],
+    ['shore', 'Shore Court', 'Shore Drive, Ocean Beach', 'Pre-order bonus pack · Chapter 3', 1, 0, 0, 'pre', 0, 'r', ''],
+    ['caledonia', 'Caledonia Boulevard', 'Crosstown, Vice City', 'GTA+ · Chapter 3', 1, 0, 0, 'gtap', 0, 'r', 'Comes with the Venturas BLVD Elegy.']
+  ];
+
+  var TYPES = { c: 'Car', b: 'Bike', o: 'Boat', a: 'Aircraft' };
+  var EDS = { ue: 'Ultimate Edition', gtap: 'GTA+', pre: 'Pre-order bonus' };
+  var GB = 'https://www.gtaboss.gg/gta-6/map/standout-vehicles-';
+  function slugify(n) { return n.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  STANDOUTS.forEach(function (v) { v.id = slugify(v[1]); });
+  var PICKS = [
+    ['Ocelot Bloodless Jugular', 'Best all-rounder for everyday jobs'],
+    ['Pegassi Charred Toros', 'Early tank: pre-upgraded, no tracker'],
+    ['Bravado DriveShaft Youga', '10-bag van for multi-store runs'],
+    ['Principe Burnished Alvino', 'Fastest escape; pair it with throwaway outfits'],
+    ['Canis Gunrunner Kamacho', 'Winch for ATM jobs'],
+    ['Vapid Smuggler Caracara', 'Off-road escapes'],
+    ['Buckingham Dragonfly Volatus', 'Backup helicopter downtown'],
+    ['Truffade Andrew Node\'s Thrax', 'Fastest car'],
+    ['Progen Honeycomb Emerus', 'Second-fastest car'],
+    ['Pegassi Dante\'s Vitello', 'Thrax-level top speed'],
+    ['Annis Drifter Elegy', 'Handling king, from Chapter 2']
+  ];
+  var RULES = [
+    ['**Registering:** Moses registers cars with no tracker from Chapter 2 (your first one is free). From Chapter 3 any Pay \'n\' Spray registers cars with a standard tracker. Advanced-tracker cars come later; sources put it around Randy\'s questline in Chapter 4.', 'v'],
+    ['Every registered car needs a free garage spot. Garages you buy hold one car each.', 'v'],
+    ['**Scan first:** WAiNK shows a car\'s lock, tracker, value and registration cost.', 'v'],
+    ['**Slim Jim** comes from the Moses mission; the **Key Cloner** from Randy in Chapter 3, for cars that need a key clone.', 'v'],
+    ['An **advanced tracker** reports the car\'s position to police unless you\'re moving fast.', 'r'],
+    ['Wasted or Busted in a personal car sends it to the impound. Scooter Bros gets it back for a fee, or you can steal it back.', 'v'],
+    ['You can\'t register or store aircraft.', 'v'],
+    ['**Garage discount:** putting $100,000 into Family Savings (BuckMe) cuts garage prices by 20%. That money can\'t be withdrawn.', 'r'],
+    ['Owning all 8 Real Estate garages earns the **Little Boxes** trophy; free and edition garages don\'t count.', 'v'],
+    ['**14 mod shops**, each built around one kind of vehicle. Rideout Customs and One-Eyed Willie\'s are Ultimate Edition only.', 'v'],
+    ['**Double bash bars** (front and rear bumper) make a car much tougher for ramming.', 'r'],
+    ['A **winch** on some pickups rips ATMs out of walls.', 'r'],
+    ['Breaking in through a garage door doesn\'t set off an alarm.', 'r'],
+    ['Pay \'n\' Sprays buy up to three stolen cars a day.', 'r'],
+    ['Standouts don\'t count toward 100%; for that, scan 200 base vehicles with WAiNK. The game tracks standouts under Progress › Vehicles › Standout, in the same 25 sets as below.', 'v']
+  ];
+  var gf = { q: '', type: '', area: '', open: {} };
+  function canGet(ed) { return !ed || state.own[ed]; }
+  function money(n) { return '$' + n.toLocaleString('en-US'); }
+  function edTag(ed) { return ed ? '<span class="tag ed">' + EDS[ed] + '</span>' : ''; }
+  function spoil(txt, sp) { return sp ? '<span class="spoil" tabindex="0" role="button" title="Story detail: tap to reveal" aria-label="Story detail hidden. Activate to reveal.">' + esc(txt) + '</span>' : esc(txt); }
+  function soVisible(v) {
+    if (state.conf === 'verified' && v[8] !== 'v' && !state.found[v.id]) return false;
+    if (state.hideFound && state.found[v.id]) return false;
+    if (state.hideCant && !canGet(v[6])) return false;
+    if (gf.type && v[2] !== gf.type) return false;
+    if (gf.area && v[3] !== gf.area) return false;
+    if (gf.q) { var t = (v[1] + ' ' + v[3] + ' ' + (v[7] ? '' : v[4]) + ' ' + STANDOUT_SETS[v[0]]).toLowerCase(); if (t.indexOf(gf.q) < 0) return false; }
+    return true;
+  }
+  function soRow(v) {
+    var got = state.found[v.id], cant = !canGet(v[6]);
+    var h = '<div class="vrow' + (got ? ' got' : '') + (cant ? ' cant' : '') + '">';
+    h += '<div class="cks"><label class="ck"><input type="checkbox" data-found="' + v.id + '"' + (got ? ' checked' : '') + '> Found</label>';
+    h += v[2] === 'a' ? '' : '<label class="ck"><input type="checkbox" data-kept="' + v.id + '"' + (state.kept[v.id] ? ' checked' : '') + '> Kept</label>';
+    h += '</div><div><div class="vname">' + esc(v[1]) + '<span class="tag">' + TYPES[v[2]] + '</span>' + edTag(v[6]) + (v[8] === 'v' && state.conf !== 'verified' ? '<span class="badge v">Verified</span>' : '') + '</div>';
+    h += '<div class="vwhere"><b>' + esc(v[3]) + '</b> · ' + spoil(v[4], v[7]) + '</div>';
+    if (v[9]) h += '<div class="vnote">' + esc(v[9]) + '</div>';
+    h += '</div>' + (v[5] ? '<a class="vmap" href="' + GB + v[5] + '" target="_blank" rel="noopener" aria-label="' + esc(v[1]) + ' on the GTABoss map">Map ↗</a>' : '<span class="vmap none" title="No GTABoss page yet">No map</span>');
+    return h + '</div>';
+  }
+  function renderSoList() {
+    var all = STANDOUTS.length, found = STANDOUTS.filter(function (v) { return state.found[v.id]; }).length;
+    var kept = STANDOUTS.filter(function (v) { return state.kept[v.id]; }).length;
+    var shown = 0, html = '';
+    STANDOUT_SETS.forEach(function (name, si) {
+      var inSet = STANDOUTS.filter(function (v) { return v[0] === si; });
+      var rows = inSet.filter(soVisible);
+      if (!rows.length) return;
+      shown += rows.length;
+      var f = inSet.filter(function (v) { return state.found[v.id]; }).length;
+      var open = gf.open[si] || !!gf.q || !!gf.type || !!gf.area;
+      html += '<details class="vset" data-set="' + si + '"' + (open ? ' open' : '') + '><summary><span>' + esc(name) + '</span><span class="cnt' + (f === inSet.length ? ' done' : '') + '">' + f + ' / ' + inSet.length + ' found</span></summary>' + rows.map(soRow).join('') + '</details>';
+    });
+    document.getElementById('soTally').textContent = found + ' of ' + all + ' found · ' + kept + ' kept' + (shown < all ? ' · showing ' + shown : '');
+    document.getElementById('soList').innerHTML = html || '<p class="empty">Nothing matches. Clear the search or filters.</p>';
+  }
+  function renderGarList() {
+    var rows = GARAGES.filter(function (g) { return state.conf !== 'verified' || g[9] === 'v' || state.garages[g[0]]; });
+    var owned = GARAGES.filter(function (g) { return state.garages[g[0]]; });
+    var spots = owned.reduce(function (a, g) { return a + g[4]; }, 0);
+    var re = GARAGES.filter(function (g) { return g[5] && state.garages[g[0]]; }).length;
+    var avail = GARAGES.filter(function (g) { return canGet(g[7]); }).reduce(function (a, g) { return a + g[4]; }, 0);
+    document.getElementById('garTally').textContent = owned.length + ' garage' + (owned.length === 1 ? '' : 's') + ' owned · ' + spots + ' of ' + avail + ' spots you can get · Real Estate garages ' + re + ' / 8';
+    document.getElementById('garList').innerHTML = rows.map(function (g) {
+      var got = state.garages[g[0]], cant = !canGet(g[7]);
+      return '<div class="grow' + (got ? ' got' : '') + (cant ? ' cant' : '') + '"><div class="cks"><label class="ck"><input type="checkbox" data-garage="' + g[0] + '"' + (got ? ' checked' : '') + '> Owned</label></div>' +
+        '<div><div class="vname">' + esc(g[1]) + '<span class="tag">' + g[4] + ' spot' + (g[4] > 1 ? 's' : '') + '</span>' + edTag(g[7]) + (g[9] === 'r' && state.conf !== 'verified' ? '<span class="badge u">Unverified</span>' : '') + '</div>' +
+        '<div class="vwhere"><b>' + esc(g[2]) + '</b></div><div class="vnote">' + spoil(g[3], g[8]) + (g[10] ? ' · ' + esc(g[10]) : '') + '</div></div>' +
+        '<div class="gprice">' + (g[5] ? money(g[6]) + '<small>list ' + money(g[5]) + '</small>' : 'Free') + '</div></div>';
+    }).join('');
+  }
+  function renderGarage() {
+    var areas = {}; STANDOUTS.forEach(function (v) { areas[v[3]] = 1; });
+    var picks = PICKS.map(function (p) {
+      var v = STANDOUTS.filter(function (x) { return x[1] === p[0]; })[0];
+      return '**' + p[0] + '** · ' + p[1] + (v ? ' (' + v[3] + ')' : '');
+    });
+    var pickNotes = picks.map(function (t) { return [t, 'v']; });
+    pickNotes.push(['**Karin Contender** (not a standout) · heavy-duty off-road escape. Guarded garage in a restricted area on Gloriana Key; needs a key clone, standard tracker only.', 'r']);
+    var h = '';
+    h += '<section class="section" id="g-picks"><div class="sec-head"><h2><span class="num">G1</span>Heist picks</h2></div><p class="intro">Vehicles that earn their spot for robberies. Full locations are in the list below; ticks there count here too.</p><div class="grid">' + renderCard({ title: 'Worth grabbing early', conf: 'v', wide: true, notes: pickNotes }) + '</div></section>';
+    h += '<section class="section" id="g-standouts"><div class="sec-head"><h2><span class="num">G2</span>Standout vehicles</h2></div>';
+    h += '<p class="intro">All 281 one-of-a-kind vehicles, in the game\'s own 25 sets. Tick <b>Found</b> when you\'ve driven one and <b>Kept</b> once it\'s registered. Locations come from one guide site, so treat them as Unverified unless marked Verified; your own Found ticks count as checked. Story-linked details are blurred: tap to reveal.</p>';
+    h += '<div class="own" role="group" aria-labelledby="lbl-own"><span class="ctl-lbl" id="lbl-own">I own</span>' + ['ue', 'gtap', 'pre'].map(function (k) { return '<button type="button" class="pill" data-own="' + k + '" aria-pressed="' + state.own[k] + '">' + EDS[k] + '</button>'; }).join('') + '</div>';
+    h += '<div class="filters"><input type="search" id="soQ" placeholder="Search name, area or place" aria-label="Search standout vehicles" value="' + esc(gf.q) + '">';
+    h += '<select id="soType" aria-label="Vehicle type"><option value="">All types</option>' + Object.keys(TYPES).map(function (k) { return '<option value="' + k + '"' + (gf.type === k ? ' selected' : '') + '>' + TYPES[k] + 's</option>'; }).join('') + '</select>';
+    h += '<select id="soArea" aria-label="Area"><option value="">All areas</option>' + Object.keys(areas).sort().map(function (a) { return '<option' + (gf.area === a ? ' selected' : '') + '>' + esc(a) + '</option>'; }).join('') + '</select>';
+    h += '<label><input type="checkbox" id="soHideFound"' + (state.hideFound ? ' checked' : '') + '> Hide found</label>';
+    h += '<label><input type="checkbox" id="soHideCant"' + (state.hideCant ? ' checked' : '') + '> Hide ones I can\'t get</label></div>';
+    h += '<p class="tally" id="soTally" aria-live="polite"></p><div id="soList"></div></section>';
+    h += '<section class="section" id="g-garages"><div class="sec-head"><h2><span class="num">G3</span>Garages</h2></div><p class="intro">Every registered car needs a spot. Prices show the Family Savings price, with the list price under it. Edition garages are tagged; set what you own above.</p><p class="tally" id="garTally" aria-live="polite"></p><div class="card wide" style="padding:0;overflow:hidden" id="garList"></div></section>';
+    h += '<section class="section" id="g-rules"><div class="sec-head"><h2><span class="num">G4</span>Owning cars</h2></div><div class="grid">' + renderCard({ title: 'How it works', conf: 'v', wide: true, notes: RULES }) + '</div></section>';
+    document.getElementById('garage').innerHTML = h;
+    renderSoList(); renderGarList();
+  }
+
+  // ═══════ VIEWS ═══════
+  var GUIDE_TOC = SECTIONS.map(function (s) { return [s.id, s.nav]; });
+  var GARAGE_TOC = [['g-picks', 'Picks'], ['g-standouts', 'Standouts'], ['g-garages', 'Garages'], ['g-rules', 'Owning cars']];
+  var view = '';
+  function viewFromHash() { var h = location.hash.slice(1); return h === 'garage' || h.indexOf('g-') === 0 ? 'garage' : 'guide'; }
+  function setView(v) {
+    if (v === view) return;
+    view = v;
+    document.body.classList.toggle('v-garage', v === 'garage');
+    document.getElementById('guide').hidden = v !== 'guide';
+    document.getElementById('garage').hidden = v !== 'garage';
+    document.querySelectorAll('[data-view]').forEach(function (a) { if (a.getAttribute('data-view') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.getElementById('toc').innerHTML = (v === 'garage' ? GARAGE_TOC : GUIDE_TOC).map(function (t) { return '<a href="#' + t[0] + '" data-toc="' + t[0] + '">' + esc(t[1]) + '</a>'; }).join('');
+    document.title = (v === 'garage' ? 'Garage · ' : '') + 'GTA 6 Field Guide · gorgon.live';
+    observe();
+  }
+  function observe() { if (io) { io.disconnect(); document.querySelectorAll('main:not([hidden]) .section').forEach(function (s) { io.observe(s); }); } }
+
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -1068,12 +1618,10 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     document.querySelectorAll('[data-plat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-plat') === state.platform)); });
     document.querySelectorAll('[data-scheme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scheme') === state.scheme)); });
     document.querySelectorAll('[data-conf]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-conf') === state.conf)); });
-    if (io) { io.disconnect(); document.querySelectorAll('.section').forEach(function (s) { io.observe(s); }); }
+    renderGarage();
+    observe();
   }
 
-  document.getElementById('toc').innerHTML = SECTIONS.map(function (s) {
-    return '<a href="#' + s.id + '" data-toc="' + s.id + '">' + esc(s.nav) + '</a>';
-  }).join('');
   document.querySelectorAll('[data-plat]').forEach(function (b) {
     b.addEventListener('click', function () { state.platform = b.getAttribute('data-plat'); save(); render(); });
   });
@@ -1109,12 +1657,53 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     }
   });
 
+  var gEl = document.getElementById('garage');
+  gEl.addEventListener('change', function (e) {
+    var t = e.target, id;
+    if ((id = t.getAttribute('data-found'))) { if (t.checked) state.found[id] = 1; else delete state.found[id]; save(); renderSoList(); }
+    else if ((id = t.getAttribute('data-kept'))) {
+      if (t.checked) { state.kept[id] = 1; state.found[id] = 1; } else delete state.kept[id];
+      save(); renderSoList();
+    }
+    else if ((id = t.getAttribute('data-garage'))) { if (t.checked) state.garages[id] = 1; else delete state.garages[id]; save(); renderGarList(); }
+    else if (t.id === 'soType') { gf.type = t.value; renderSoList(); }
+    else if (t.id === 'soArea') { gf.area = t.value; renderSoList(); }
+    else if (t.id === 'soHideFound') { state.hideFound = t.checked; save(); renderSoList(); }
+    else if (t.id === 'soHideCant') { state.hideCant = t.checked; save(); renderSoList(); }
+    else return;
+    if (t.getAttribute('data-found') || t.getAttribute('data-kept') || t.getAttribute('data-garage')) {
+      var again = gEl.querySelector('[' + (t.getAttribute('data-found') ? 'data-found' : t.getAttribute('data-kept') ? 'data-kept' : 'data-garage') + '="' + id + '"]');
+      if (again) again.focus();
+    }
+  });
+  gEl.addEventListener('input', function (e) { if (e.target.id === 'soQ') { gf.q = e.target.value.trim().toLowerCase(); renderSoList(); } });
+  gEl.addEventListener('toggle', function (e) { var d = e.target; if (d.classList && d.classList.contains('vset') && !gf.q && !gf.type && !gf.area) gf.open[d.getAttribute('data-set')] = d.open; }, true);
+  gEl.addEventListener('click', function (e) {
+    var p = e.target.closest ? e.target.closest('[data-own]') : null;
+    if (p) { var k = p.getAttribute('data-own'); state.own[k] = !state.own[k]; save(); p.setAttribute('aria-pressed', String(state.own[k])); renderSoList(); renderGarList(); return; }
+    var sp = e.target.closest ? e.target.closest('.spoil') : null;
+    if (sp) sp.classList.add('shown');
+  });
+  gEl.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('spoil')) { e.preventDefault(); e.target.classList.add('shown'); } });
+  window.addEventListener('hashchange', function () { setView(viewFromHash()); });
+  document.querySelectorAll('[data-view]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var v = a.getAttribute('data-view');
+      history.pushState(null, '', v === 'garage' ? '#garage' : location.pathname + location.search);
+      setView(v);
+      window.scrollTo(0, 0);
+    });
+  });
+
   // Keep the sticky bar under the shared gorgon.live nav bar when it loads.
   window.addEventListener('load', function () {
     if (document.getElementById('gorgon-nav')) document.getElementById('topbar').style.top = '36px';
   });
 
   render();
+  setView(viewFromHash());
+  if (location.hash.length > 1) { var tgt = document.getElementById(location.hash.slice(1)); if (tgt) tgt.scrollIntoView(); }
 })();
 </script>
 </body>
