@@ -3,6 +3,16 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.3.0] — 2026-12-10
+
+### Added
+- **Go to GTABoss Map** link in the header: a glowing map icon with the label under it, to the right of the intro on desktop and tablet, and above the title, right-aligned, on phones. Opens https://www.gtaboss.gg/gta-6/map in a new tab.
+
+### Changed
+- **Tablets, landscape phones and touch screens** now get the fold-away settings button too (it was phones only). The sticky bar drops from about 205–260 px to about 102 px on an iPad in either orientation, and from 261 px of a 390 px-tall landscape phone screen to 102 px.
+- **Landscape phones:** the header shrinks (about 440 → 280 px) so content starts on the first screen; the opened settings panel can use more of the height.
+- **Touch targets:** on touch screens, ▶ Show me buttons, Found / Kept / Owned and filter checkboxes, Map ↗ links and section links are at least 36 px tall (some were 13–31 px).
+
 ## [2.2.0] — 2026-12-07
 
 ### Added

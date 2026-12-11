@@ -70,6 +70,18 @@ a { color: var(--cyan); }
 .legend .lbl { font: 700 11px/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: .85; margin-right: 2px; }
 .legend .badge { background: rgba(22,10,44,.72); }
 
+/* ── GTABoss map link (hero, right of the copy) ── */
+.hero-copy { display: grid; grid-template-columns: minmax(0, 640px) auto; justify-content: start; align-items: end; column-gap: 44px; }
+.hero-text { min-width: 0; }
+@keyframes map-glow { 0%,100% { box-shadow: 0 0 12px rgba(var(--cyanrgb),.35), inset 0 0 10px rgba(var(--cyanrgb),.12); } 50% { box-shadow: 0 0 26px rgba(var(--cyanrgb),.75), inset 0 0 14px rgba(var(--cyanrgb),.22); } }
+.maplink { display: flex; flex-direction: column; align-items: center; gap: 9px; margin-bottom: 2px; padding: 6px; border-radius: 16px; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.maplink .mi { display: flex; align-items: center; justify-content: center; width: 66px; height: 66px; border-radius: 18px; background: rgba(22,10,44,.74); border: 1.5px solid rgba(var(--cyanrgb),.7); color: var(--cyan); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: map-glow 4.5s ease-in-out infinite; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.maplink .mi svg { width: 38px; height: 38px; display: block; }
+.maplink .ml { font: 700 11.5px/1.25 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; text-align: center; max-width: 118px; text-wrap: balance; text-shadow: 0 1px 8px rgba(50,8,70,.9); }
+.maplink:hover .mi, .maplink:focus-visible .mi { transform: translateY(-3px); border-color: var(--cyan); background: rgba(30,14,60,.88); }
+.maplink:active .mi { transform: translateY(0) scale(.96); }
+.maplink:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
 /* ── Sticky control bar ── */
 .topbar {
   position: -webkit-sticky; position: sticky; top: 0; z-index: 50;
@@ -298,17 +310,43 @@ details.vset > summary:focus-visible { outline: 2px solid var(--cyan); outline-o
 footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; line-height: 1.6; }
 @media (max-width: 600px) {
   .hero { min-height: 400px; }
-  .hero-copy { padding-top: 96px; }
   .row .keys { flex-basis: 112px; }
   .ctl { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
   .seg button { padding: 0 11px; font-size: 12.5px; }
   .chx { display: none; }
   .seg.ch button { padding: 0 10px; }
-  .tb-more { display: inline-flex; }
   .views a { padding: 11px 12px; font-size: 12px; }
+  /* Map link moves above the title, right-aligned in the empty sky; label still under the icon. */
+  .hero-copy { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .hero-copy { padding-top: calc(24px + env(safe-area-inset-top)); }
+  .maplink { order: -1; justify-self: end; margin: 0 -6px 6px 0; gap: 6px; }
+  .maplink .mi { width: 54px; height: 54px; border-radius: 15px; }
+  .maplink .mi svg { width: 31px; height: 31px; }
+  .maplink .ml { font-size: 10.5px; letter-spacing: .1em; max-width: 96px; }
+}
+/* Fold Story / Controller / Scheme / Show behind one button on phones, portrait
+   and landscape tablets, landscape phones and any touch screen: the full bar is
+   205-260 px tall, a quarter or more of those screens. */
+@media (max-width: 900px), (max-height: 560px), (hover: none) and (pointer: coarse) {
+  .tb-more { display: inline-flex; }
   .topbar:not(.open) .tb-panel { display: none; }
-  .topbar.open .tb-panel { max-height: calc(100vh - 200px); overflow-y: auto; }
+  .topbar.open .tb-panel { max-height: calc(100vh - 200px); max-height: calc(100dvh - 200px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
   html { scroll-padding-top: 150px; }
+}
+/* Landscape phones: the hero shouldn't fill the whole screen. */
+@media (max-height: 560px) and (min-width: 601px) {
+  .hero { min-height: 0; }
+  .hero-copy { padding-top: 64px; padding-bottom: 24px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 44px); }
+  .topbar.open .tb-panel { max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); }
+}
+/* Touch screens: fingers need bigger targets than the mouse-sized ones. */
+@media (pointer: coarse) {
+  .demo-btn { min-height: 36px; padding: 8px 12px; font-size: 12.5px; }
+  .ck { min-height: 36px; }
+  label > input[type="checkbox"] { width: 20px; height: 20px; }
+  .vmap { padding: 11px 13px; }
+  .toc a { padding: 11px 12px; }
 }
 </style>
 </head>
@@ -387,6 +425,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     <rect width="1200" height="440" fill="url(#fade)"/>
   </svg>
   <div class="hero-copy">
+    <div class="hero-text">
     <div class="eyebrow">Fan field guide · Leonida</div>
     <h1>GTA 6 Field Guide</h1>
     <p class="sub">Controls and systems for playing GTA 6 the Red Dead way: Focus, a car that works like your horse, a body to keep in shape, a reputation that sticks, and robberies that pay best when nobody sees you.</p>
@@ -395,6 +434,18 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
       <span class="badge v">Verified</span>
       <span class="badge u">Unverified</span>
     </div>
+    </div>
+    <a class="maplink" href="https://www.gtaboss.gg/gta-6/map" target="_blank" rel="noopener" aria-label="Go to the GTABoss map (opens in a new tab)">
+      <span class="mi" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M3 8.5 11 5l10 3.5L29 5v18.5L21 27l-10-3.5L3 27Z" fill="currentColor" fill-opacity=".12"/>
+          <path d="M11 5v18.5M21 8.5V27"/>
+          <path class="mi-pin" d="M16 20.5s-4.6-4.3-4.6-7.6a4.6 4.6 0 0 1 9.2 0c0 3.3-4.6 7.6-4.6 7.6Z" fill="#160a2c" stroke="#FFD36E"/>
+          <circle class="mi-pin" cx="16" cy="12.9" r="1.6" fill="#FFD36E" stroke="none"/>
+        </svg>
+      </span>
+      <span class="ml">Go to GTABoss Map</span>
+    </a>
   </div>
 </header>
 
