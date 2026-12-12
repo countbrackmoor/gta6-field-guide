@@ -25,6 +25,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - "Heist picks" section renamed "Picks"; the GTABoss Best Cars page is linked from it and credited in the footer.
 - Service worker cache bumped to `gta6-guide-2.4.0`.
 
+### Fixed
+- **App icons:** the four PNG icons (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`) are now in `icons/`. Since 2.2.0 they were missing, so iOS used a page screenshot for the home-screen icon. If you added the app before this, remove it and add it again to pick up the icon.
+
 ## [2.3.0] — 2026-12-10
 
 ### Added
