@@ -3,6 +3,20 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.4.0] — 2026-12-11
+
+### Added
+- **Garage › Picks: "Best car for each job"** (street, early game, later game, races, getaways, ATMs, hauling, off-road, toughest, sedans, supercars, muscle), drawn from GTABoss's Best Cars page and rewritten. Unverified (one source).
+- **Top 11, fully upgraded:** GTABoss's max Road or Off-Road rating, bag count, registration cost and tracker for each car, plus the cheaper Standout versions. Tapping a Standout searches for it in the Standouts list. Story Standouts past your chapter show as 🔒. On phones each car is a card instead of a sideways-scrolling table. Hidden under Show › Verified only.
+- **Owning cars:** armor by vehicle class, check Standouts before registering a street car, and the lift-kit-first order for road-and-dirt SUV builds. The armor tip conflicts with the guide's "One-Eyed Willie's is Ultimate Edition only", so it's flagged.
+
+### Changed
+- Standout notes gained GTABoss details: no tracker, registration costs and pre-fitted parts for the Truth & Justice Caracara, Firebug Dominator, Black Moth and Gunrunner Kamacho, Charred Toros, Gentrifier Comet, Purple Drank / Royal Ruby / Black Widow Emerus, Andrew Node's Thrax (ten No Flusher tags in Vice Beach), Devil's Rope Gauntlet, Vanessa's Growler and Bloodless Jugular. "Same upgraded performance as a street car" notes on the Bubblegum and Hornet Growlers, Lustrous Toros and Pink Licorice Astron.
+- **Now Verified** (two sources agree): Truth & Justice Caracara, Firebug Dominator, Black Moth Kamacho, Gentrifier Comet, Purple Drank, Royal Ruby and Black Widow Emerus, Devil's Rope Gauntlet, Moses' Sultan.
+- **Moses' Sultan** unlocks beside Watkins Auto Parts after Moses' seven Chapter 2 vehicle requests: chapter 2 (was unconfirmed, so it now shows from Chapter 2 instead of only with Show Everything).
+- "Heist picks" section renamed "Picks"; the GTABoss Best Cars page is linked from it and credited in the footer.
+- Service worker cache bumped to `gta6-guide-2.4.0`.
+
 ## [2.3.0] — 2026-12-10
 
 ### Added
