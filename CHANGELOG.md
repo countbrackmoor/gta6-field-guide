@@ -3,6 +3,35 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.5.0] — 2026-12-11
+
+### Added
+- **Wanted & heat, rebuilt with IGN's Wanted guide:** how stars start (a cop sees it, a witness calls, a wrong-place blame, or dispatch for big crimes); **gray stars** (reported, or they lost sight of you: the moment to slip away); what **each star level from 1 to 6** sends and which crimes jump straight to it; Tasers; chopper refuel windows; the police scanner from an early Chapter 1 mission; a **Losing them** step list; ducking in a parked car; splitting up as a distraction (hold D-pad Right, then Triangle). Heat icons now cover all of them: Appearance, Outfit, Vehicle, Weapon (visible weapon), Partner, Camera (local footage) and Cloud (can't be wiped).
+- **Garage › Selling cars:** Moses, Randy and Pay 'n' Spray moved here from Money, with **tick-off checklists** for Moses' request list and Randy's 19-car Wish List (chapter-locked).
+- **Search the Field Guide:** a search box above the sections (and in the section links; press / to jump to it) filters to the matching lines and opens folded cards.
+- **Fold any card** with the ▾ on its title; folded cards stay folded.
+- **Sources, confidence and known conflicts** panel in the footer, collecting every flagged disagreement in one place.
+- **Update notice:** when a new version arrives in the background, a toast offers to reload.
+
+### Changed
+- **Section order follows play:** Settings first ("Before you start"), then Controls, Gunplay, Melee, Stealth, Focus, Gear, Body, People, Driving, Wanted & heat, Criminal Profile (now its own section), Robberies, Money.
+- **Robberies is how; Money is what pays.** Robberies keeps the targets, unlocks, the quiet robbery, ATMs and two new cards split from Getaway: **Escape** and **Loot & stash**. Money gains **What jobs pay** (store takes, banks, ATMs, safes, Gruppe 6).
+- **One home per fact:** winch and ATMs (Robberies), bash bars (Garage › Owning cars), garage doors don't trip alarms (Stealth), Yasmani's rates (Money › Fences), cash cap (one line), selling to Pay 'n' Spray (Selling cars).
+- **One tag per card:** lines inside a card are tagged only when they differ from the card (much less pink). Untagged lines take the card's tag, including for Show › Verified only.
+- **Tagline and page description** now cover wanted levels, money and the Garage.
+- **Wording:** "Pay 'n' Spray", "stash bags" (was also "duffel bags"), "$70,000" (was "$70K"), "Smash 'n' Grab", "WAiNK" everywhere.
+- **Confirmed by a second source (IGN):** the four star colors, the Appearance / Outfit / Vehicle icons, on-site vs. cloud footage, and the police scanner.
+- `localStorage` schema 5 adds `moses`, `wish` and `fold`; older saves keep everything and start these empty.
+- Service worker: the page is revalidated with the server on every open (`no-cache`), so a release shows on the first visit instead of after the browser's 10-minute cache; cache `gta6-guide-2.5.0`.
+
+### Fixed
+- **Spoilers at Chapter 1:** the ATMs note and a Fences note named Chapter 3 characters, and the Moses / Randy checklist headings showed before their chapters. All now locked or reworded.
+- The "Weapon" heat icon means a visible weapon (holster it or stash it), per IGN; it said "police know a weapon was used".
+- Wasted vs. Busted: surrendering doesn't lower the cost (IGN). IGN also says both cost the same; that disagreement is listed under Known conflicts.
+
+### Removed
+- The PDF cheatsheet is retired; the Notion cheatsheet is the companion and is updated with every release.
+
 ## [2.4.0] — 2026-12-11
 
 ### Added

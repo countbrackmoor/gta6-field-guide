@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GTA 6 Guide">
 <title>GTA 6 Field Guide · gorgon.live</title>
-<meta name="description" content="Fan field guide for GTA 6: RDR2-style controls, Focus, inventory, Criminal Profile, wanted heat and robberies, with PlayStation / Xbox and control-scheme toggles.">
+<meta name="description" content="Fan field guide for GTA 6: controls, Focus, stealth, wanted levels and heat, robberies and money, with PlayStation / Xbox and control-scheme toggles, a story spoiler gate, and a Garage tracker for every standout vehicle and garage.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd36e'/%3E%3Cstop offset='1' stop-color='%23ff4fa3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='%23241046'/%3E%3Ccircle cx='16' cy='17' r='9' fill='url(%23g)'/%3E%3Crect x='4' y='19' width='24' height='1.6' fill='%23241046'/%3E%3Crect x='4' y='22.4' width='24' height='2' fill='%23241046'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -327,6 +327,30 @@ table.best td b .so-find { color: #fff; }
 .gate-box .gate-hint { margin: 12px 0 0; font-size: 12.5px; color: var(--dim); }
 @media (max-width: 420px) { .gate-chs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
+/* ── Folding cards, search, sources, update toast ── */
+.ctog { -webkit-appearance: none; appearance: none; display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; border: 0; background: none; padding: 0; margin: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ctog::after { content: '▾'; color: var(--pink); font-size: .8em; transition: transform .2s ease; }
+.ctog[aria-expanded="false"]::after { transform: rotate(-90deg); }
+.ctog:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+.cbody.fold { display: none; }
+.card.sr-open .cbody.fold { display: block; }
+.sr-hide { display: none !important; }
+.gsearch { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.gsearch input { flex: 1 1 260px; min-width: 0; font: 500 15px/1 var(--f-body); color: var(--text); background: var(--chip-bg); border: 1px solid var(--chip-line); border-radius: 10px; min-height: 44px; padding: 0 14px; }
+.gsearch input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.gq-count { font: 600 13px/1.3 var(--f-ui); color: var(--sun); }
+.sub-list { grid-column: 1 / -1; }
+.sub-h { margin: 10px 0 4px; font: 700 18px/1.25 var(--f-ui); color: #fff; }
+details.srcs { margin-top: 10px; border: 1px solid var(--line2); border-radius: 10px; padding: 0 14px; }
+details.srcs > summary { cursor: pointer; padding: 12px 0; font: 600 13px/1.3 var(--f-ui); color: var(--muted); }
+details.srcs > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+details.srcs h4 { margin: 10px 0 4px; font: 700 11px/1.3 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+details.srcs ul { margin: 4px 0 8px; padding-left: 18px; }
+details.srcs b { color: var(--text); }
+footer p { margin: 0 0 8px; }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 400; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 24px); padding: 10px 12px 10px 16px; border-radius: 12px; background: #1d0c3a; border: 1px solid var(--pink); box-shadow: 0 10px 40px rgba(0,0,0,.6); font: 600 13.5px/1.3 var(--f-ui); color: #fff; }
+.toast button { -webkit-appearance: none; appearance: none; border: 0; border-radius: 999px; min-height: 36px; padding: 0 14px; background: linear-gradient(180deg, #ff6db5, var(--pink)); color: #22062e; font: 700 13px/1 var(--f-ui); cursor: pointer; }
+
 /* ── App install box ── */
 .appbox { margin-top: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 16px 18px; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px 14px; align-items: start; }
 .appbox img { width: 56px; height: 56px; border-radius: 13px; grid-row: span 2; }
@@ -459,7 +483,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     <div class="hero-text">
     <div class="eyebrow">Fan field guide · Leonida</div>
     <h1>GTA 6 Field Guide</h1>
-    <p class="sub">Controls and systems for playing GTA 6 the Red Dead way: Focus, a car that works like your horse, a body to keep in shape, a reputation that sticks, and robberies that pay best when nobody sees you.</p>
+    <p class="sub">Everything you need to play GTA 6 the Red Dead way: controls and Focus, staying ahead of the cops, robberies that pay best when nobody sees you, and where the money is. Plus a Garage tracker for every standout vehicle and garage.</p>
     <div class="legend">
       <span class="lbl">Confidence</span>
       <span class="badge v">Verified</span>
@@ -532,6 +556,10 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
 </div>
 
 <div class="wrap">
+  <div class="gsearch guide-only" id="gsearch" role="search">
+    <input type="search" id="gq" placeholder="Search the Field Guide  ( / )" aria-label="Search the Field Guide" autocomplete="off">
+    <span class="gq-count" id="gqCount" aria-live="polite"></span>
+  </div>
   <main id="guide"></main>
   <main id="garage" hidden></main>
   <section class="appbox" id="appBox" aria-labelledby="appTitle">
@@ -547,10 +575,25 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     <p class="ap-msg" id="appMsg" aria-live="polite"></p>
   </section>
   <footer>
-    Unofficial fan reference. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Change your scheme in game under Settings › Control Scheme; Default, Classic and Left-handed are the three presets, and buttons can't be rebound on console.
-    Verified items are confirmed by post-launch guides, the in-game settings screens, in-game tips or hands-on testing. Unverified items come from a single source or haven't been tested yet; switch Show to Verified only to hide them.
-    Garage data: standout vehicle and garage lists from AlcastHQ; map links go to GTABoss; picks from GameSpot and Arekkz Gaming; best-cars rankings, ratings, storage and registration costs from GTABoss; stealth tips from Sleepy Drago. Money plan, fences, car buyers, store takes, ATMs, hideouts and wanted-star states from GTABoss's money and wanted guides.
-    <br>Sources: allthings.how, gtabase, PC Gamer, GameSpot, gta6bible, Beebom, Insider Gaming, gamerfuzion, vulkk, AlcastHQ, Neon Lights Media, meowdb, IGN, Hazard (YouTube), keengamer, gamerblurb, Destructoid, TweakTown and others.
+    <p>Unofficial fan reference. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.</p>
+    <details class="srcs">
+      <summary>Sources, confidence and known conflicts</summary>
+      <h4>Confidence</h4>
+      <p><b>Verified</b> means two or more independent sources agree, or it was checked in game (settings screens, in-game tips, hands-on testing). <b>Unverified</b> means one source or not yet tested. Each card carries one tag; a line inside it is tagged only when it differs. Switch Show to Verified only to hide unverified lines.</p>
+      <h4>Known conflicts</h4>
+      <ul>
+        <li><b>Splitting up after a robbery:</b> written guides say split Jason and Lucia when you're made; one creator says stay together once you're both in the car.</li>
+        <li><b>Bank and payday-loan alarms:</b> one creator says they can't be switched off and police come instantly; the general robbery steps say kill the alarm.</li>
+        <li><b>Bash bars:</b> GTABoss fits them at One-Eyed Willie's, which this guide lists as Ultimate Edition only.</li>
+        <li><b>Chapter 2 car buyer's request list:</b> six cars in GTABoss's money guide, seven on its Best Cars page.</li>
+        <li><b>Scuttlebutt Drive garage:</b> free from a Chapter 1 mission, or bought (one source).</li>
+        <li><b>Wasted vs. Busted:</b> IGN says both cost the same (pocket cash plus a little checking); other guides list different losses for each.</li>
+      </ul>
+      <h4>Sources</h4>
+      <p>Garage: standout vehicle and garage lists from AlcastHQ; map links and Best Cars rankings, ratings, storage and registration costs from GTABoss; picks from GameSpot and Arekkz Gaming. Stealth tips from Sleepy Drago. Money plan, fences, car buyers, store takes, ATMs, hideouts and wanted-star states from GTABoss's money and wanted guides; star levels, heat icons and escaping from IGN's Wanted guide.</p>
+      <p>Also: allthings.how, gtabase, PC Gamer, GameSpot, gta6bible, Beebom, Insider Gaming, gamerfuzion, vulkk, Neon Lights Media, meowdb, Hazard (YouTube), keengamer, gamerblurb, Destructoid, TweakTown and others.</p>
+      <p>Controls: change your scheme in game under Settings › Control Scheme. Default, Classic and Left-handed are the three presets, and buttons can't be rebound on console.</p>
+    </details>
   </footer>
 </div>
 
@@ -573,6 +616,8 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     </div>
   </div>
 </div>
+
+ <div class="toast" id="upd" role="status" hidden><span>A new version of the guide is ready.</span><button type="button" id="updGo">Reload</button></div>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
   <div class="gate-box">
@@ -605,10 +650,10 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
 
   // ═══════ STORAGE (schema-versioned) ═══════
   var KEY = 'gta6-field-guide';
-  var SCHEMA = 4;
+  var SCHEMA = 5;
   function load() {
     var d = { schema: SCHEMA, platform: 'ps', scheme: 'default', conf: 'all',
-      own: { ue: false, gtap: false, pre: false }, found: {}, kept: {}, garages: {}, hideFound: false, hideCant: false, chapter: null };
+      own: { ue: false, gtap: false, pre: false }, found: {}, kept: {}, garages: {}, moses: {}, wish: {}, fold: {}, hideFound: false, hideCant: false, chapter: null };
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!raw || typeof raw !== 'object') return d;
@@ -619,7 +664,8 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
       // Schema 3 adds the Garage tab: editions owned, found/kept standouts, owned garages, list filters.
       // Schema 1–2 saves have none of these, so they start empty.
       if (raw.own && typeof raw.own === 'object') ['ue', 'gtap', 'pre'].forEach(function (k) { d.own[k] = raw.own[k] === true; });
-      ['found', 'kept', 'garages'].forEach(function (k) {
+      // Schema 5 adds the car-buyer checklists (moses, wish) and folded cards (fold). Older saves start them empty.
+      ['found', 'kept', 'garages', 'moses', 'wish', 'fold'].forEach(function (k) {
         if (raw[k] && typeof raw[k] === 'object') for (var id in raw[k]) if (raw[k][id] === 1) d[k][id] = 1;
       });
       d.hideFound = raw.hideFound === true; d.hideCant = raw.hideCant === true;
@@ -715,6 +761,18 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
   function R(k, a, c, cl, d, ch) { return { k: k, a: a, c: c, cl: cl, d: d, ch: ch }; }
 
   var SECTIONS = [
+    { id: 'settings', title: 'Before you start: settings', nav: 'Settings', intro: 'Set these once for the RDR2 feel.', cards: [
+      { title: 'Recommended', conf: 'v', wide: true, notes: [
+        ['**Control scheme: Default.** Run on a stick click, as in RDR2. Settings › Control Scheme cycles Default, Classic and Left-handed.'],
+        ['**Auto Drive: Unrestricted** (Gameplay tab).'],
+        ['**Minimap:** shrink or hide it and navigate by {down} plus the cinematic camera.'],
+        ['**Camera:** turn down camera shake and motion blur (motion blur strength is a listed setting).'],
+        ['**Aim:** lower the aim assist strength or use free aim, and lean on Focus for precision.'],
+        ['With aim assist on, firing point-blank auto-hits the enemy in front of you. Handy if you\'re caught off guard sneaking.', 'r'],
+        ['**Also worth a look:** Aim Response Curve, Weapon Sway and the Dynamic minimap.']
+      ]}
+    ]},
+
     { id: 'controls', title: 'Core controls', nav: 'Controls', cards: [
       { title: 'On foot', conf: 'v', rows: [
         R('{l3}', 'Run · press again to sprint', null, '{cross}'),
@@ -733,7 +791,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
         ['Default and Left-handed put Run on a stick click, RDR2\'s layout. Classic puts it back on the bottom face button, GTA 5 style.']
       ]},
       { title: 'D-pad and menus', conf: 'v', rows: [
-        R('{up}', 'Phone · hold: WAINK app'),
+        R('{up}', 'Phone · hold: WAiNK app'),
         R('{left}', 'Radio · hold: radio menu'),
         R('{down}', 'Objective / minimap · hold: quick navigation'),
         R('{right}', 'Detonate explosives · hold: **Partner menu**'),
@@ -881,7 +939,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
         R('{r2}', 'Hold hands (on prompt, calm walking)'),
         R('{right} [hold]', 'Partner menu: commands, relationship'),
         R('{r1}', 'In the partner menu: switch character'),
-        R('{right} [hold]', 'Pass a duffel bag to your partner', 'r')
+        R('{right} [hold]', 'Pass a stash bag to your partner', 'r')
       ], notes: [
         ['Free switching unlocks after **Breakfast Run** (Chapter 2).', null, null, 2],
         ['The relationship has 4 levels. Time together (dates, gym, pool, kayaking, robbing as a pair) raises it; ignoring texts lowers it.'],
@@ -903,7 +961,6 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
       ], notes: [
         ['**Vehicle menu:** hold {left} (listed on the Control Scheme screen).', 'r'],
         ['Pushing a flipped car or beached boat upright.', 'u'],
-        ['**Double bash bars** (front and rear bumper, at a mod shop) make a car much tougher for ramming.', 'r'],
         ['Owning, registering and storing cars, plus every standout vehicle and garage: see the **Garage** tab at the top.']
       ]},
       { title: 'Auto-drive: the cinematic ride', conf: 'v', steps: [
@@ -915,53 +972,80 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
       ]}
     ]},
 
-    { id: 'heat', title: 'Wanted & Criminal Profile', nav: 'Wanted', cards: [
-      { title: 'Wanted stars', conf: 'r', rows: [
-        R('#Solid white', 'The cops are after you. Hide or get out of their search area, shaded on the map.', 'r'),
-        R('#Solid red', 'You lost them, but they\'re still searching and have your description.', 'r'),
-        R('#Outlined red', 'You still have heat, but they have no description left and can\'t ID you. Wait it out.', 'r'),
-        R('#Outlined white', 'You weren\'t identified. Keep a low profile.', 'r')
+    { id: 'heat', title: 'Wanted & heat', nav: 'Wanted', intro: 'Stars come from what gets reported, not from what you do. Get away while the stars are gray, then clear what the police know about you.', cards: [
+      { title: 'How you get stars', conf: 'v', notes: [
+        ['A crime counts once it\'s **reported**: a cop sees it, a witness calls it in (you can often watch them do it), someone blames you for something nearby, or it\'s big enough that dispatch sends units straight away (explosions, high-security areas, stealing a plane).'],
+        ['Because it\'s report-based, response times vary a lot, and crimes nobody sees may never earn a star.', 'r'],
+        ['One or two gunshots, or a few seconds of alarm, don\'t call police. Gang camps call in units about 1.5–2 minutes into sustained shooting; jewelry stores get a much faster response.', 'r'],
+        ['Witnesses may livestream your crime, and {r3} lets you watch it.', 'r'],
+        ['**Police scanner** (from an early Chapter 1 story mission): dispatch says what was reported, which way they think you went, and when a chopper leaves to refuel. Focus also shows if cops are nearby.']
+      ]},
+      { title: 'Star colors', conf: 'v', rows: [
+        R('#Gray', 'Reported. Police are coming with your description but haven\'t seen you. Stars also go gray when they lose sight of you. The best moment to slip away.', 'r'),
+        R('#White', 'They can see you: full pursuit. Break line of sight.'),
+        R('#Red', 'They lost you, but the area is on alert and they\'re looking for someone who matches your description.'),
+        R('#Red outline', 'A crime is known here, but you no longer match the description. They\'ll still respond fast to anything new nearby.'),
+        R('#White outline', 'Reported, but nobody knows who did it: you cleared your icons before they saw you, or shots were heard but not seen. Leave the area.')
       ], notes: [
-        ['**Six star slots**, top right. More crimes at five stars push you to six, and then they don\'t give up.', 'r'],
-        ['The **search area** tooltip on the map lists what they know (Outfit, Appearance, Vehicle). Anything suspicious inside it draws attention.', 'r'],
-        ['**Heat stays after the chase.** Areas where you still have it are marked on the map, and cops there recognize you faster unless you\'ve changed clothes and appearance. It fades on its own.', 'r'],
-        ['A wanted level alone doesn\'t change your Criminal Profile; how you deal with the cops does.', 'r']
+        ['**Six star slots**, top right. The search area is outlined and shaded red on the map, and its tooltip lists what they know.'],
+        ['**Heat lingers** in an area after the chase and stays marked on the map until it cools. Get spotted or commit a crime there and red stars refill to white.', 'r']
+      ]},
+      { title: 'Star levels', conf: 'r', wide: true, rows: [
+        R('#1 star', '1–3 cruisers, often with Tasers if you\'re unarmed. From assault, firing a gun in public, aiming at a cop, stealing a car with no tracker, or trespassing. Leave the search area, or break line of sight and hide.'),
+        R('#2 stars', 'More cops, more aggressive. Straight to 2 for assaulting an officer, killing a civilian, blowing up a gas station, or stealing a car whose advanced tracker goes off.'),
+        R('#3 stars', 'Rifles, body armor, ramming, roadblocks and a helicopter; K9 units if you run on foot. Straight to 3 for killing a cop or several civilians with an explosive; also reached by beating up a dozen cops, a long chase or a string of robberies.'),
+        R('#4 stars', 'SWAT in armored vehicles, and the choppers open fire. Stealing a plane from the airport is an instant 4 and brings fighter jets, so bring a parachute.'),
+        R('#5 stars', 'The last level you can escape: several choppers, armored cars, roadblocks, constant fire at your tires, and air searches long after you lose them.'),
+        R('#6 stars', 'Only from a long, high-body-count rampage at 5. The whole map becomes the search area and they never give up; it ends in death or a reload.')
+      ], notes: [
+        ['**Tasers** drain stamina. With a lightning bolt next to the mash prompt, breaking free is much harder.', 'r'],
+        ['Drawing a gun makes cops answer with guns. Shooting tires and yellow (non-lethal) Focus points raises stars far more slowly than shooting to kill, and shooting out a chasing cruiser\'s tires can stop it.', 'r'],
+        ['**Helicopters:** when dispatch says the chopper is heading off to refuel, the stars go gray. Get off the main roads and hide right then. A few shots also make a chopper back off.', 'r']
       ]},
       { title: 'What the police know', conf: 'v', rows: [
-        R('#Outfit known', 'The hanger icon. Change clothes: from the trunk, or buy an outfit tagged "Will remove outfit heat".'),
-        R('#Appearance known', 'The face icon. Change hairstyle or accessories, or adjust your hat and glasses. Mask up before the crime.'),
-        R('#Vehicle known', 'The car icon. Swap cars, or respray at a Pay \'n\' Spray (whether that ends an active wanted level isn\'t confirmed).'),
-        R('#Weapon', 'Police know a weapon was used'),
-        R('#CCTV', 'Camera footage: wipe it in the security room'),
-        R('#Pair', 'Seen together: split up, reportedly −1 star', 'r')
+        R('#Appearance', 'The face icon. Mask up before the crime; afterwards take it off and change hat, glasses, accessories or hairstyle.'),
+        R('#Outfit', 'The hanger icon. Change from the trunk, buy an outfit tagged "Will remove outfit heat", or take a store\'s temporary outfit after threatening the clerk.'),
+        R('#Vehicle', 'The car icon. Swap cars or respray at a Pay \'n\' Spray (whether that ends an active wanted level isn\'t confirmed). Change clothes and stow guns before you ditch it.'),
+        R('#Weapon', 'A visible weapon: holster a sidearm with {l1}; long guns go in the trunk or get dropped.', 'r'),
+        R('#Partner', 'You were seen together. Split up, or switch to your partner and change what they know about them, such as their outfit.', 'r'),
+        R('#Camera', 'Footage stored on site: destroy it in the security room.'),
+        R('#Cloud', 'Footage uploaded to the cloud, common at banks. It can\'t be wiped, so just get out.')
       ], notes: [
-        ['Clear Outfit, Appearance and Vehicle and they can\'t ID you. The game names those three; GTABoss hasn\'t confirmed the camera, two-person and weapon icons yet.', 'r'],
-        ['A crime has to be **witnessed or set off an alarm** before it is reported.'],
-        ['**Spot cops:** Focus shows if any are nearby. A **cop scanner** (an encrypted radio scanner) lets you listen to police radio and flags dispatch areas.', 'r'],
-        ['**Things that bring them:** a tracked car driven too slowly, open carry (people back off, scatter or call it in), and going in loud, which makes police more aggressive. You can\'t equip a weapon in your own neighborhood.', 'r'],
-        ['Shooting out a chasing cruiser\'s tires can stop it.', 'r'],
-        ['Witnesses may livestream your crime, and {r3} lets you watch it.', 'r'],
-        ['**Map arrow:** a black ring around it means you\'re hidden, white means you\'re being chased. It also shows how much noise you\'re making. Break line of sight mid-fight to slip back into stealth.', 'r'],
-        ['Firing an **unsuppressed** gun while police are searching shows them exactly where you are. Don\'t shoot while you\'re being chased.', 'r'],
+        ['Clear Appearance, Outfit and Vehicle and they can\'t ID you. If they spot you with only some cleared, expect to clear appearance and outfit again.', 'r'],
         ['A **mask alone** gets your appearance flagged, even with no witnesses; hats and sunglasses don\'t. Mask on for the job, off right after.', 'r'],
         ['After a gang fight with no civilian witnesses: take off the mask, drop long guns and holster, and arriving police won\'t link you to it.', 'r'],
-        ['One or two gunshots, or a few seconds of alarm, don\'t call police. Gang camps call in units about 1.5–2 minutes into sustained shooting; jewelry stores get a much faster response.', 'r']
+        ['**Things that bring them:** a tracked car driven too slowly, open carry (people back off, scatter or call it in), and going in loud, which makes police more aggressive. You can\'t equip a weapon in your own neighborhood.', 'r']
       ]},
-      { title: 'Criminal Profile (the Honor system)', conf: 'v', ladder: true, notes: [
+      { title: 'Losing them', conf: 'v', steps: [
+        'Stars still gray? Just leave: they haven\'t seen you.',
+        'Once they\'re white, break line of sight: sharp turns, back roads, or ditch the car and go on foot. Straight lines and freeways let them keep eyes on you and set up roadblocks, and the search area follows you while they can see you.',
+        'Out of sight, the stars go gray. Leave the search area and they flash, then clear. Hide inside it long enough and they turn red instead.',
+        'Clear your icons (outfit, appearance, car, partner) so red becomes a red outline, then let the heat fade or leave the area.'
+      ], notes: [
+        ['**Map arrow:** a black ring around it means you\'re hidden, white means you\'re being chased. It also shows how much noise you\'re making. Break line of sight mid-fight to slip back into stealth.', 'r'],
+        ['Firing an **unsuppressed** gun while police are searching shows them exactly where you are.', 'r'],
+        ['**Split up as a distraction:** hold {right}, then press {triangle}. Your partner texts when they\'re clear to meet back up.', 'r'],
+        ['In a parked car, duck to hide with {circle}. Laying low anywhere (a bar, a meal, a safehouse) works while the search runs down.', 'r']
+      ]}
+    ]},
+
+    { id: 'profile', title: 'Criminal Profile', nav: 'Profile', intro: 'The Honor system: how much you kill, and who sees it, changes how Leonida treats you.', cards: [
+      { title: 'How it works', conf: 'v', ladder: true, wide: true, notes: [
         ['Jason and Lucia each keep a **separate** profile. It is driven mostly by how much you kill.'],
         ['You can move between the first four tiers. **Staying Psycho too long tips you into Irredeemable, which is permanent.**'],
         ['It reads context: petting dogs for an hour won\'t wash off a massacre.'],
         ['At low tiers, ordinary NPCs treat you very differently.'],
-        ['Only crimes that are **witnessed or reported** count. If nobody sees it and no alarm goes off, it stays off your record.']
+        ['Only crimes that are **witnessed or reported** count. If nobody sees it and no alarm goes off, it stays off your record.'],
+        ['A wanted level alone doesn\'t change your profile; how you deal with the cops does.', 'r']
       ]}
     ]},
 
-    { id: 'robbery', title: 'Robberies', nav: 'Robberies', intro: 'Quiet pays. Control the staff, kill the alarm, wipe the cameras, take the loot, then leave looking like someone else.', custom: 'targets', cards: [
+    { id: 'robbery', title: 'Robberies', nav: 'Robberies', intro: 'Quiet pays. Control the staff, kill the alarm, wipe the cameras, take the loot, then leave looking like someone else. What each job pays is under Money.', custom: 'targets', cards: [
       { title: 'Unlock these first', conf: 'v', notes: [
         ['**Snap Gun:** from Yasmani in Chapter 3. Finish one of his jewelry jobs and bring him the piece. It picks locked doors without tripping their alarm: work {lstick} until the lock turns purple, then pump {r2}.', null, null, 3],
         ['**Dye Pack Jammer:** from Raul\'s crew in *Credit Check* (Chapter 3). Fences won\'t buy marked bills without it. That mission also opens payday loans and small banks.', null, null, 3],
         ['**Vaults** open up after an optional mission at the very end of Chapter 4.', null, null, 4],
-        ['**Kit:** a suppressor on every gun you\'ll use, masks (gun-store neckwear) and spare outfits in the trunk.']
+        ['**Kit:** a suppressor on every gun you\'ll use, masks (gun-store neckwear) and spare outfits in the trunk. Scope the target first: entrances, exits and security, and the building layout on the map.']
       ]},
       { title: 'The quiet robbery', conf: 'v', steps: [
         'Check the map card: security level (Low / Med / High), whether there is a safe, and the rough take.',
@@ -970,104 +1054,87 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
         'Kill the alarm: a white wall panel, usually in the back room. Focus highlights it.',
         'Cameras: wipe the footage in the security room. Shoot cloud-uploading cameras first, ideally suppressed.',
         'Safe codes change every visit: sticky notes, computer screens, whiteboards, staff. Blowing a safe is loud and destroys part of what\'s inside.',
-        'Loot goes in duffel bags (2 each, 4 for the pair) and is worth nothing until you fence it.',
+        'Loot goes in stash bags (2 each, 4 for the pair) and is worth nothing until you fence it.',
         'Marked bills burst a dye pack if you go too far without the Jammer.',
         'A store you hit stays closed until the next in-game day (an hourglass on the minimap), and its take is lower for a while after.'
       ]},
-      { title: 'Getaway', conf: 'v', wide: true, notes: [
+      { title: 'Escape', conf: 'v', notes: [
         ['**Park out of sight:** around the back, in an alley or a parking garage, so witnesses don\'t get your car.'],
-        ['**After you\'re out:** swap outfits from the trunk, change glasses or hat, take off the mask, and put long guns in the trunk. That clears what the police know about you, so they can\'t ID you.'],
+        ['**Once you\'re out of sight:** mask off, change outfit and hat or glasses, and put long guns in the trunk. Wanted & heat › Losing them has the rest.'],
         ['**Splitting up, where sources conflict:** written guides say split Jason and Lucia when you\'re made, and whoever escapes keeps the bags; one creator says stay together once you\'re both in the car. Default: split if you\'re spotted on foot, stay together if you\'re already driving away clean.'],
+        ['**Helicopter backup:** park one near the job as a second way out. You can\'t own or store aircraft.', 'v'],
+        ['**Throwaway outfits:** rob a clothing store and its racks switch to 3 temporary outfits. You wear one over your clothes and drop it anytime, even riding.', 'r'],
+        ['**Bikes** have no trunk wardrobe, but your weapon loadout still works from the back of the bike.', 'r'],
+        ['**Getaway car:** a sporty sedan, pickup or SUV with 4+ trunk slots for stores, a van for banks. Specific picks are in Garage › Picks.', 'r']
+      ]},
+      { title: 'Loot & stash', conf: 'v', notes: [
         ['**Protect the loot:** don\'t leave bags in the getaway car. It can be impounded if you\'re busted, and you lose any bags you\'re carrying if you die.'],
+        ['If you don\'t escape after a hit, you may lose your stash bags, whether you carry them or they\'re in the trunk.', 'r'],
         ['Stash bags in a second car you own. The **Bravado DriveShaft Youga** van holds 10.', 'v'],
         ['Fast cars often have little or no trunk space. Jason\'s Kamacho holds 6 bags against 2–4 for most vehicles.', 'r'],
         ['**Stash bag pickup:** call the Vape & Smoke Shop from Contacts (in-game tip).', 'v'],
-        ['**Throwaway outfits:** rob a clothing store and its racks switch to 3 temporary outfits. You wear one over your clothes and drop it anytime, even riding.', 'r'],
-        ['**Bikes** have no trunk wardrobe, but your weapon loadout still works from the back of the bike.', 'r'],
-        ['**Helicopter backup:** park one near the job as a second way out. You can\'t own or store aircraft.', 'v'],
-        ['**Fence it yourself.** Yasmani pays the most for marked bills.', null, null, 3],
-        ['Yasmani also pays the most for jewelry, and more jobs for him raise his rates. Sending your partner with the **Fence Goods** order saves the drive but pays slightly less.', null, null, 3],
-        ['A dark green map icon means a place you\'ve already hit; light green means fresh.', 'r'],
-        ['Getaway car: a sporty sedan, pickup or SUV with 4+ trunk slots for stores, a van for banks.', 'r']
-      ]},
-      { title: 'What stores pay', conf: 'r', rows: [
-        R('#Low security', 'Liquor stores, gas and convenience: $100–$2,000. Fast food: $1,000–$3,000.', 'r'),
-        R('#Pawn shops', '$1,000–$12,000. They also buy collectibles: cards, doubloons, meteorites.', 'r'),
-        R('#Small jewelry', 'The Jewelry Place $1,000–$10,000; All That Glitters $9,000–$20,000.', 'r'),
-        R('#Large jewelry', 'Richardson $4,500–$12,000; Skala and Legendary Custom Jewelry $14,000–$25,000.', 'r'),
-        R('#Small banks', '14 of them, $5,000–$45,000, from *Credit Check* (Chapter 3).', 'r', null, null, 3)
-      ], notes: [
-        ['Takes shown are for a store that hasn\'t just been robbed. **Safes** swing a run: one paid $1,051, a two-bundle safe $9,820. One stash bag fenced for $5,800.', 'r'],
-        ['**Gruppe 6 armored trucks** (Chapter 3) pay marked-bill pickups that go to a drop-off, not straight to your wallet.', 'r', null, 3]
+        ['**Fence it yourself;** which fence pays best for what is under Money › Fences. Sending your partner with the **Fence Goods** order saves the drive but pays slightly less.'],
+        ['A dark green map icon means a place you\'ve already hit; light green means fresh.', 'r']
       ]},
       { title: 'ATMs', conf: 'r', wide: true, notes: [
         ['Break the cash cassettes out by dragging the ATM or with explosives (in-game tip).', 'v'],
-        ['**About 100 outdoor ATMs** can be pulled; ones inside buildings can\'t. Possible from Chapter 1, but they pay far better once you have the Dye Pack Jammer and Yasmani (Chapter 3). With a winch fitted, nearby ATMs show on the minimap.', 'r'],
-        ['**You need a tow truck or a winch.** Tow trucks show up in traffic and at police impound lots (one on Key Lento in Chapter 1). A winch costs about $1,600–$1,800 at a mod shop (Bodywork › Towing › Winch) and fits pickups, 4x4s and some SUVs you own, so register the truck first (Chapter 2). The Canis Gunrunner Kamacho comes with one.', 'r'],
-        ['**Pull it:** reverse until the cable hooks (an Unhook prompt appears), then floor it, easing off and pulling again until it rips loose. Police are alerted the moment it comes free, so plan your route; open roads beat downtown.', 'r'],
-        ['**Crack it:** drag and bash it until it breaks, or unhook it somewhere open, move the truck away and use a sticky bomb. If your truck blows up, the stash bags inside are gone. Shoot or stomp the cash boxes open.', 'r'],
-        ['**Payout:** usually $4,000–$10,000 in marked bills, as little as $700–$1,200 if only one or two boxes drop. Your truck holds several bags, so chain a few before you fence.', 'r'],
-        ['**Before the Jammer**, ATM bills can carry dye packs. Drag the ATM near a fence that buys marked bills before you crack it, and sell straight away.', 'r'],
+        ['**About 100 outdoor ATMs** can be pulled; ones inside buildings can\'t. Possible from Chapter 1, but they pay far better from Chapter 3, once dye packs stop being a problem and better fences open. With a winch fitted, nearby ATMs show on the minimap.'],
+        ['**You need a tow truck or a winch.** Tow trucks show up in traffic and at police impound lots (one on Key Lento in Chapter 1). A winch costs about $1,600–$1,800 at a mod shop (Bodywork › Towing › Winch) and fits pickups, 4x4s and some SUVs you own, so register the truck first (Chapter 2). The Canis Gunrunner Kamacho comes with one.'],
+        ['**Pull it:** reverse until the cable hooks (an Unhook prompt appears), then floor it, easing off and pulling again until it rips loose. Police are alerted the moment it comes free, so plan your route; open roads beat downtown.'],
+        ['**Crack it:** drag and bash it until it breaks, or unhook it somewhere open, move the truck away and use a sticky bomb. If your truck blows up, the stash bags inside are gone. Shoot or stomp the cash boxes open.'],
+        ['**Payout:** usually $4,000–$10,000 in marked bills, as little as $700–$1,200 if only one or two boxes drop. Your truck holds several bags, so chain a few before you fence.'],
+        ['**Before the Jammer**, ATM bills can carry dye packs. Drag the ATM near a fence that buys marked bills before you crack it, and sell straight away.'],
         ['Later in Chapter 3, after his jewelry jobs, **Yasmani marks cash-heavy ATMs** on your map, and his back room sells sticky bombs. A pickup with a winch is often parked behind his place.', 'r', null, 3]
       ]}
     ]},
 
-    { id: 'money', title: 'Money', nav: 'Money', intro: 'Push the story instead of grinding early: better buyers and bigger jobs open each chapter.', cards: [
+    { id: 'money', title: 'Money', nav: 'Money', intro: 'Push the story instead of grinding early: better buyers and bigger jobs open each chapter. Selling cars is in the Garage tab.', cards: [
       { title: 'Money plan by chapter', conf: 'r', wide: true, notes: [
-        ['**Chapter 1: don\'t grind.** Buy a tactical rifle ($900) and body armor ($250), then put spare cash into Family Savings.', 'r'],
-        ['**Family Savings goal 1: $5,000.** Hitting it pays $2,000 interest and upgrades you to Silver Checking, raising your checking limit from $15,000 to $100,000. The next goal is $100,000.', 'r'],
+        ['**Chapter 1: don\'t grind.** Buy a tactical rifle ($900) and body armor ($250), then put spare cash into Family Savings.'],
+        ['**Family Savings goal 1: $5,000.** Hitting it pays $2,000 interest and upgrades you to Silver Checking, raising your checking limit from $15,000 to $100,000. The next goal is $100,000.'],
         ['**Chapter 2:** Lucia\'s *Earn Cash* task ($5,000) points you at Stick Ups: diners, liquor, gas, convenience, grocery, fast food and thrift stores. Small grabs, but a diner with a hostage came to about $1,265.', 'r', null, 2],
         ['**Chapter 2 races:** first in Gellhorn Raceway\'s *Keep It PG* Basic Loop paid $5,000; Thrillbilly Mud Club races (through Billy) pay prize money too.', 'r', null, 2],
         ['**Late Chapter 2 into 3:** once Jason recovers, Smash \'n\' Grabs at jewelry stores and pawn shops replace Stick Ups. Rotate areas while hit stores reopen the next day.', 'r', null, 2],
         ['**Chapter 3 is the jump:** *Credit Check* opens the small banks, Tyrone and Yasmani pay far better, Randy buys Wish List cars, Pay \'n\' Spray buys standard-tracker cars, and *Hit \'N Run VC* street races pay prize money.', 'r', null, 3]
       ]},
+      { title: 'What jobs pay', conf: 'r', rows: [
+        R('#Low security', 'Liquor stores, gas and convenience: $100–$2,000. Fast food: $1,000–$3,000.'),
+        R('#Pawn shops', '$1,000–$12,000. They also buy collectibles: cards, doubloons, meteorites.'),
+        R('#Small jewelry', 'The Jewelry Place $1,000–$10,000; All That Glitters $9,000–$20,000.'),
+        R('#Large jewelry', 'Richardson $4,500–$12,000; Skala and Legendary Custom Jewelry $14,000–$25,000.'),
+        R('#Small banks', '14 of them, $5,000–$45,000, from *Credit Check* (Chapter 3).', 'r', null, null, 3),
+        R('#ATMs', 'Usually $4,000–$10,000 in marked bills (see Robberies › ATMs).')
+      ], notes: [
+        ['Takes shown are for a store that hasn\'t just been robbed. **Safes** swing a run: one paid $1,051, a two-bundle safe $9,820. One stash bag fenced for $5,800.'],
+        ['**Gruppe 6 armored trucks** (Chapter 3) pay marked-bill pickups that go to a drop-off, not straight to your wallet.', 'r', null, 3]
+      ]},
       { title: 'Fences', conf: 'r', rows: [
-        R('#Brian\'s lockup', 'Narcotics, jewelry and marked bills all Very Low. Chapter 1.', 'r'),
-        R('#Donnie\'s trailer', 'Narcotics Low; jewelry and bills Very Low. Chapter 1.', 'r'),
+        R('#Brian\'s lockup', 'Narcotics, jewelry and marked bills all Very Low. Chapter 1.'),
+        R('#Donnie\'s trailer', 'Narcotics Low; jewelry and bills Very Low. Chapter 1.'),
         R('#Dunk\'s Trailer', 'Narcotics and jewelry Low; bills Very Low.', 'r', null, null, 2),
         R('#Tyrone', 'Narcotics **High**; jewelry and bills Medium. Pays cash on the spot.', 'r', null, null, 3),
-        R('#Yasmani', 'Jewelry and bills **High**; narcotics Medium. Pays cash on the spot.', 'r', null, null, 3)
+        R('#Yasmani', 'Jewelry and bills **High**; narcotics Medium. Pays cash on the spot, and more jobs for him raise his rates.', 'v', null, null, 3)
       ], notes: [
-        ['Brian, Donnie and Dunk take goods through a drop box and pay after. From Chapter 3, split runs by loot: narcotics to Tyrone, jewelry and bills to Yasmani.', 'r'],
+        ['The early fences take goods through a drop box and pay after.'],
+        ['From Chapter 3, split runs by loot: narcotics to Tyrone, jewelry and bills to Yasmani.', 'r', null, 3],
         ['**Yasmani\'s one-off requests:** Diamond Ring $9,000, Buffalo Skull Chain $6,300, Amethyst Necklace $4,700, each paid once on delivery.', 'r', null, 3]
       ]},
-      { title: 'Car buyers', conf: 'r', rows: [
-        R('#Moses', 'Watkins Auto Parts, Port Gellhorn. Untracked everyday cars, with a bonus for clean ones. No tracked or large vehicles, or cars stolen near his shop.', 'r', null, null, 2),
-        R('#Randy', 'Leonida Auto World, Vice City. Cars on his 19-car Wish List; clean deliveries add a bonus that can push top cars past $30,000.', 'r', null, null, 3),
-        R('#Pay \'n\' Spray', 'Untracked and standard-tracker cars, usually $2,500–$4,000+, up to a daily limit.', 'r', null, null, 3)
-      ], notes: [
-        ['**Moses** closes for about two minutes after each sale; sleeping at a safehouse skips the wait. His request list (listing prices; sales can come in lower): Declasse Yosemite 1500 ($1,850, Bastion St.), Karin Futo ($1,500, Draper Island Docks lockup), Annis Hellion ($1,400, Orchard Ave driveway), BF Bandito ($3,350, Buckskin Swamp), Declasse Vamos ($4,200, shed in Grayson), Western Nightblade ($6,310, The Final Chapter MC, Ambrosia). Finishing it unlocks his Sultan.', 'r', null, 2],
-        ['**Randy\'s Wish List:** Ascot Paragon, Grotti Itali RSX, Übermacht Cypher, Pegassi Tempesta, Pegassi Toros, Bravado Gauntlet Hellfire, Granforma Zorrusso, Piccia Furia, Pfister Growler, Buckingham Windsor Drop, Grotti Carbonizzare, \'96 Pegassi Infernus, Gallivanter Baller ST-D, Ocelot Jugular, Benefactor Dubsta, Pfister Neon, Pegassi Vitello, Buckingham Jubilee, Bravado Banshee. Track it under pause map › Robberies › Randy\'s Wish List; text Randy from Reminders for locations and WAiNK-scan to confirm the model.', 'r', null, 3],
-        ['In Chapter 3, an advanced-tracker car that isn\'t on the Wish List has no buyer yet.', 'r', null, 3]
-      ]},
       { title: 'Illegal Operations', conf: 'r', notes: [
-        ['Gang hideouts worth clearing between jobs. **With the key valuables still inside:** Janjak\'s Garage $11,300–$16,800, Sunrise RV Park $10,700–$17,900, Kingpin Bowling $8,100–$15,500, Farm Fix Meth Lab $4,700–$10,100, Slator Towing $3,000–$4,000.', 'r'],
-        ['**After the key valuables are found** (the take drops, then rebuilds; Brooks Boatworks fell from $15,300–$21,500): La Cascara Motel $14,600–$32,100, Irons Building Supply $5,300–$11,900, Brooks Boatworks $5,600–$11,800, Gas Station Meth Front $4,400–$8,000, Fishing Shacks $2,400–$7,200.', 'r'],
-        ['Clearing one disbands the gang for a while; it grays out on the map until it restocks. Key valuables, Unique Weapon variants, watches, cards and hidden cars come only once.', 'r']
+        ['Gang hideouts worth clearing between jobs. **With the key valuables still inside:** Janjak\'s Garage $11,300–$16,800, Sunrise RV Park $10,700–$17,900, Kingpin Bowling $8,100–$15,500, Farm Fix Meth Lab $4,700–$10,100, Slator Towing $3,000–$4,000.'],
+        ['**After the key valuables are found** (the take drops, then rebuilds; Brooks Boatworks fell from $15,300–$21,500): La Cascara Motel $14,600–$32,100, Irons Building Supply $5,300–$11,900, Brooks Boatworks $5,600–$11,800, Gas Station Meth Front $4,400–$8,000, Fishing Shacks $2,400–$7,200.'],
+        ['Clearing one disbands the gang for a while; it grays out on the map until it restocks. Key valuables, Unique Weapon variants, watches, cards and hidden cars come only once.']
       ]},
       { title: 'Cash vs. bank', conf: 'v', notes: [
-        ['**Carried cash is lost when you die or get arrested.**'],
-        ['Up to **$20,000** in pocket cash each. Stores take cash only for buys up to $1,000; anything bigger comes out of BuckMe.'],
-        ['Each character carries up to $20,000 and two stash bags, so switch between Jason and Lucia to spread a big haul ($40,000 together). Go home and stash cash after any big score.', 'r'],
-        ['**Family Savings** can never be withdrawn, but can never be lost either. When checking hits its cap, new pay is held back until you spend some or move it to savings.', 'r'],
+        ['**Carried cash is lost when you die or get arrested.** Go home and stash it after any big score.'],
+        ['Up to **$20,000** in pocket cash and two stash bags each ($40,000 together), so switch between Jason and Lucia to spread a big haul. Stores take cash only for buys up to $1,000; anything bigger comes out of BuckMe.'],
         ['**Bank it at an ATM:** BuckMe › ATM Finder › Set Destination. There\'s no deposit from the phone.'],
+        ['**Family Savings** can never be withdrawn, but can never be lost either. When checking hits its cap, new pay is held back until you spend some or move it to savings.', 'r'],
         ['**No bank account yet?** Stash cash under the loose floorboards in Jason\'s bedroom.']
       ]},
       { title: 'Wasted vs. Busted', conf: 'v', notes: [
         ['**Wasted:** you lose pocket cash, pay a BuckMe fee, and drop looted weapons and any stash bags (with the loot inside). Weapons you own are safe in your trunk or an Ammu-Nation locker. You wake at the nearest safe location.'],
-        ['**Busted:** you lose pocket cash and pay a BuckMe fine. Looted weapons and some clothing are taken; bought gear and anything in your car stays. The car you were driving goes to the nearest lockup, so you\'ll have to sneak in or break it out. You respawn at your last safehouse.']
-      ]}
-    ]},
-
-    { id: 'settings', title: 'Settings for the RDR2 feel', nav: 'Settings', cards: [
-      { title: 'Recommended', conf: 'v', wide: true, notes: [
-        ['**Control scheme: Default.** Run on a stick click, as in RDR2. Settings › Control Scheme cycles Default, Classic and Left-handed.'],
-        ['**Auto Drive: Unrestricted** (Gameplay tab).'],
-        ['**Minimap:** shrink or hide it and navigate by {down} plus the cinematic camera.'],
-        ['**Camera:** turn down camera shake and motion blur (motion blur strength is a listed setting).'],
-        ['**Aim:** lower the aim assist strength or use free aim, and lean on Focus for precision.'],
-        ['With aim assist on, firing point-blank auto-hits the enemy in front of you. Handy if you\'re caught off guard sneaking.', 'r'],
-        ['**Also worth a look:** Aim Response Curve, Weapon Sway and the Dynamic minimap.']
+        ['**Busted:** you lose pocket cash and pay a BuckMe fine. Looted weapons and some clothing are taken; bought gear and anything in your car stays. The car you were driving goes to the nearest lockup, so you\'ll have to sneak in or break it out. You respawn at your last safehouse.'],
+        ['Surrendering when you\'re cornered doesn\'t lower the cost.', 'r']
       ]}
     ]}
   ];
@@ -1085,7 +1152,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
       ['Small safes and lockboxes open without a code.'],
       ['The register pays little; the money is in the back room (wallets, small safes, pawnable items).']
     ]},
-    { tier: 'Smash ’n’ Grab', name: 'Jewelry / diamond store', take: '$10,000–$25,000, depending on the store', notes: [
+    { tier: 'Smash \'n\' Grab', name: 'Jewelry / diamond store', take: '$10,000–$25,000, depending on the store', notes: [
       ['Guards across several rooms, an alarm panel, a CCTV room, a code safe and display cases.'],
       ['Case it unmasked first, then come in the **back door with the Snap Gun**.', null, null, 3],
       ['Order: knock out staff › alarm › footage › safe › **display cases last** (smashing one while the alarm is live trips it).'],
@@ -1390,15 +1457,23 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     if (k.charAt(0) === '#') return '<span class="chip lbl">' + esc(k.slice(1)) + '</span>';
     return rich(k.replace(/<\+>/g, '\u0001')).replace(/\u0001/g, '<span class="plus">+</span>');
   }
+  // One tag per card: items only get their own tag when it differs from the card's
+  // (an Unverified line in a Verified card, or a Verified line in an Unverified card).
+  var CC = null, curSec = 'x';
+  function ib(c) {
+    if (state.conf === 'verified') return '';
+    if (isUnv(CC)) return c === 'v' ? badge('v') : '';
+    return isUnv(c) ? badge(c) : '';
+  }
   function renderRows(rows) {
     return '<div class="rows">' + rows.map(function (r) {
       var useClassic = state.scheme === 'classic' && r.cl;
-      return '<div class="row' + (useClassic ? ' changed' : '') + '"><div class="keys">' + keysHtml(useClassic ? r.cl : r.k) + '</div><div class="act inline">' + rich(r.a) + badge(r.c) + demoBtns(r.d) + '</div></div>';
+      return '<div class="row' + (useClassic ? ' changed' : '') + '"><div class="keys">' + keysHtml(useClassic ? r.cl : r.k) + '</div><div class="act inline">' + rich(r.a) + ib(r.c) + demoBtns(r.d) + '</div></div>';
     }).join('') + '</div>';
   }
   function renderNotes(notes) {
     if (!notes || !notes.length) return '';
-    return '<ul class="notes inline">' + notes.map(function (n) { return '<li>' + rich(n[0]) + badge(n[1]) + demoBtns(n[2]) + '</li>'; }).join('') + '</ul>';
+    return '<ul class="notes inline">' + notes.map(function (n) { return '<li>' + rich(n[0]) + ib(n[1]) + demoBtns(n[2]) + '</li>'; }).join('') + '</ul>';
   }
   function renderSteps(steps) {
     return '<ol class="steps inline">' + steps.map(function (s) { return '<li><span>' + rich(s) + '</span></li>'; }).join('') + '</ol>';
@@ -1414,15 +1489,22 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
   function renderCard(c) {
     if (!chOk(c.ch)) return stubCard(c.title, c.ch, c.wide);
     var locked = [];
-    var rows = (c.rows || []).filter(function (r) { if (!vis(r.c)) return false; if (!chOk(r.ch)) { locked.push(r.ch); return false; } return true; });
-    var notes = (c.notes || []).filter(function (n) { if (!vis(n[1])) return false; if (!chOk(n[3])) { locked.push(n[3]); return false; } return true; });
-    var hidden = (c.rows || []).filter(function (r) { return !vis(r.c); }).length + (c.notes || []).filter(function (n) { return !vis(n[1]); }).length;
-    if (!rows.length && !notes.length && !c.steps && !c.ladder) return locked.length ? stubCard(c.title, locked[0], c.wide) : '';
-    var h = '<article class="card' + (c.wide ? ' wide' : '') + '"><h3><span>' + esc(c.title) + '</span>' + badge(c.conf) + '</h3>';
+    // A line with no tag of its own takes the card's tag.
+    var eff = function (x) { return x || c.conf; };
+    var rows = (c.rows || []).filter(function (r) { if (!vis(eff(r.c))) return false; if (!chOk(r.ch)) { locked.push(r.ch); return false; } return true; });
+    var notes = (c.notes || []).filter(function (n) { if (!vis(eff(n[1]))) return false; if (!chOk(n[3])) { locked.push(n[3]); return false; } return true; });
+    var hidden = (c.rows || []).filter(function (r) { return !vis(eff(r.c)); }).length + (c.notes || []).filter(function (n) { return !vis(eff(n[1])); }).length;
+    var stepsOk = c.steps && vis(c.conf);
+    if (!rows.length && !notes.length && !stepsOk && !c.ladder) return locked.length ? stubCard(c.title, locked[0], c.wide) : (hidden ? '<article class="card' + (c.wide ? ' wide' : '') + '"><h3><span>' + esc(c.title) + '</span></h3>' + hidNote(hidden) + '</article>' : '');
+    var key = curSec + '|' + c.title, folded = !!state.fold[key];
+    CC = c.conf;
+    var h = '<article class="card' + (c.wide ? ' wide' : '') + '"><h3><button type="button" class="ctog" data-fold="' + esc(key) + '" aria-expanded="' + !folded + '"><span>' + esc(c.title) + '</span></button>' + badge(c.conf) + '</h3><div class="cbody' + (folded ? ' fold' : '') + '">';
     if (c.ladder) h += renderLadder();
     if (rows.length) h += renderRows(rows);
-    if (c.steps) h += renderSteps(c.steps);
-    return h + renderNotes(notes) + hidNote(hidden) + lockNote(locked) + '</article>';
+    if (stepsOk) h += renderSteps(c.steps);
+    h += renderNotes(notes) + hidNote(hidden) + lockNote(locked) + '</div></article>';
+    CC = null;
+    return h;
   }
   function renderStats() {
     return '<div class="stats">' + STATS.map(function (s) {
@@ -1462,7 +1544,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [0, "Progen Purple Drank Emerus", "c", "Vice City", "Waxman Island, near car thieves", "progen-purple-drank-emerus", "", 0, "v", "No tracker; about $29,900 to register, half a street Emerus."],
     [0, "Progen Royal Ruby Emerus", "c", "Vice City", "Drug lord's home on Rialto Islands", "progen-royal-ruby-emerus", "", 0, "v", "No tracker; about $29,900 to register, half a street Emerus."],
     [0, "Shitzu Typhoon Squalo", "o", "Vice Beach", "Edition reward", "shitzu-typhoon-squalo", "ue", 0, "r", ""],
-    [0, "Truffade Andrew Node's Thrax", "c", "Vice Beach", "Luxury residence on Starfish Island", "truffade-andrew-node-s-thrax", "", 0, "v", "Highest top speed in the game (GameSpot, GTABoss). No tracker; about $70K to register against $100,000 for a street Thrax. Scan the ten No Flusher tags in Vice Beach to open its garage."],
+    [0, "Truffade Andrew Node's Thrax", "c", "Vice Beach", "Luxury residence on Starfish Island", "truffade-andrew-node-s-thrax", "", 0, "v", "Highest top speed in the game (GameSpot, GTABoss). No tracker; about $70,000 to register against $100,000 for a street Thrax. Scan the ten No Flusher tags in Vice Beach to open its garage."],
     [1, "Annis Chameleon Elegy", "c", "Vice Beach", "Behind condos in Ocean Beach", "annis-chameleon-elegy", "", 0, "r", ""],
     [1, "Annis Drifter Elegy", "c", "Port Gellhorn", "Garage at Gellhorn International Raceway", "annis-drifter-elegy", "", 0, "v", "From Chapter 2. Slim Jim only. Top-tier handling."],
     [1, "Annis Pixel Elegy", "c", "Capri", "Container at a construction site (needs Cut-Off Tool)", "annis-pixel-elegy", "", 0, "r", ""],
@@ -1781,7 +1863,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     ['Pfister Astron', 'Hauling SUV · getaways', '743 road', 6, 15500, 'Standard', [['Pfister Pink Licorice Astron', 0, '']], 'r'],
     ['Pfister Comet S2', 'Later-game street car', '865 road', 2, 31250, 'Advanced', [['Pfister Gentrifier Comet', 0, 'no tracker']], 'r'],
     ['Progen Emerus', 'Circuit supercar', '906 road', 2, 59900, 'Advanced', [['Progen Purple Drank Emerus', 0, 'no tracker, $29,900'], ['Progen Royal Ruby Emerus', 0, 'no tracker, $29,900']], 'r'],
-    ['Truffade Thrax', 'Highest top speed', '883 road', 2, 100000, 'Advanced', [["Truffade Andrew Node's Thrax", 0, 'no tracker, about $70K']], 'r']
+    ['Truffade Thrax', 'Highest top speed', '883 road', 2, 100000, 'Advanced', [["Truffade Andrew Node's Thrax", 0, 'no tracker, about $70,000']], 'r']
   ];
   var JOBS = [
     ['**Everyday street:** Emperor Sultan early, Pfister Growler from Chapter 3, Ocelot Jugular for a four-door.', 'r'],
@@ -1811,15 +1893,45 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     ['**Garage discount:** putting $100,000 into Family Savings (BuckMe) cuts garage prices by 20%. That money can\'t be withdrawn.', 'r'],
     ['Owning all 8 Real Estate garages earns the **Little Boxes** trophy; free and edition garages don\'t count.', 'v'],
     ['**14 mod shops**, each built around one kind of vehicle. Rideout Customs and One-Eyed Willie\'s are Ultimate Edition only.', 'v'],
-    ['**Double bash bars** (front and rear bumper) make a car much tougher for ramming.', 'r'],
-    ['**Armor by class:** off-road bumpers on trucks (Wasteland Off-Road, Port Gellhorn), bash bars on street cars and SUVs, a roll cage on supercars. GTABoss fits bash bars at One-Eyed Willie\'s, which this guide lists as Ultimate Edition only; where else sells them isn\'t confirmed.', 'r'],
+    ['**Armor by class:** off-road bumpers on trucks (Wasteland Off-Road, Port Gellhorn), bash bars (front and rear) on street cars and SUVs, a roll cage on supercars. Double bash bars make a car much tougher for ramming. GTABoss fits bash bars at One-Eyed Willie\'s, which this guide lists as Ultimate Edition only; where else sells them isn\'t confirmed.', 'r'],
     ['**Check Standouts before registering a street car.** A Standout usually matches the base car once upgraded, and often skips the tracker and costs less to register.', 'r'],
     ['**Road-and-dirt SUV builds** (Toros and the like): fit the lift kit first, since it resets the wheels, then the Street Racing Setup wheel kit, then all-terrain or rally tires.', 'r'],
-    ['A **winch** on some pickups rips ATMs out of walls.', 'r'],
-    ['Breaking in through a garage door doesn\'t set off an alarm.', 'r'],
-    ['Pay \'n\' Sprays buy up to three stolen cars a day.', 'r'],
     ['Standouts don\'t count toward 100%; for that, scan 200 base vehicles with WAiNK. The game tracks standouts under Progress › Vehicles › Standout, in the same 25 sets as below.', 'v']
   ];
+  // Car buyers and their checklists (GTABoss money guide; Unverified).
+  var BUYERS = [
+    R('#Moses', 'Watkins Auto Parts, Port Gellhorn. Untracked everyday cars, with a bonus for clean ones. No tracked or large vehicles, or cars stolen near his shop. Closes for about two minutes after each sale; sleeping at a safehouse skips the wait.', 'r', null, null, 2),
+    R('#Randy', 'Leonida Auto World, Vice City. Cars on his 19-car Wish List; clean deliveries add a bonus that can push top cars past $30,000.', 'r', null, null, 3),
+    R('#Pay \'n\' Spray', 'Untracked and standard-tracker cars, usually $2,500–$4,000 or more, up to a daily limit (one creator says three cars).', 'r', null, null, 3)
+  ];
+  var BUYER_NOTES = [
+    ['In Chapter 3, an advanced-tracker car that isn\'t on the Wish List has no buyer yet.', 'r', null, 3]
+  ];
+  // [id, car, where, listing price]. Listing prices; a sale can come in lower.
+  var MOSES = [
+    ['yosemite', 'Declasse Yosemite 1500', 'Bastion St., southwest Port Gellhorn', 1850],
+    ['futo', 'Karin Futo', 'A lockup at the Draper Island Docks', 1500],
+    ['hellion', 'Annis Hellion', 'A driveway on Orchard Avenue', 1400],
+    ['bandito', 'BF Bandito', 'Around Buckskin Swamp, southeast Kelly County', 3350],
+    ['vamos', 'Declasse Vamos', 'A shed east of a house in Grayson', 4200],
+    ['nightblade', 'Western Nightblade', 'The Final Chapter MC\'s operation in Ambrosia', 6310]
+  ];
+  var WISH = ['Ascot Paragon', 'Grotti Itali RSX', 'Übermacht Cypher', 'Pegassi Tempesta', 'Pegassi Toros', 'Bravado Gauntlet Hellfire', 'Granforma Zorrusso', 'Piccia Furia', 'Pfister Growler', 'Buckingham Windsor Drop', 'Grotti Carbonizzare', '\'96 Pegassi Infernus', 'Gallivanter Baller ST-D', 'Ocelot Jugular', 'Benefactor Dubsta', 'Pfister Neon', 'Pegassi Vitello', 'Buckingham Jubilee', 'Bravado Banshee'];
+  function checklist(kind, items, ch, label) {
+    if (!chOk(ch)) return '<div class="card wide" style="padding:0;overflow:hidden">' + lockRow(kind === 'moses' ? 'checklist' : 'checklist', ch, 'grow') + '</div>';
+    var done = items.filter(function (it) { return state[kind][it.id]; }).length;
+    return '<p class="tally">' + done + ' / ' + items.length + ' ' + label + '</p><div class="card wide" style="padding:0;overflow:hidden">' + items.map(function (it) {
+      var got = state[kind][it.id];
+      return '<div class="grow' + (got ? ' got' : '') + '"><div class="cks"><label class="ck"><input type="checkbox" data-' + kind + '="' + it.id + '"' + (got ? ' checked' : '') + '> ' + (kind === 'moses' ? 'Delivered' : 'Sold') + '</label></div><div><div class="vname">' + esc(it.name) + '</div>' + (it.where ? '<div class="vwhere">' + esc(it.where) + '</div>' : '') + '</div><div class="gprice">' + (it.price ? money(it.price) + '<small>listing</small>' : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function renderSelling() {
+    var mo = MOSES.map(function (m) { return { id: m[0], name: m[1], where: m[2], price: m[3] }; });
+    var wi = WISH.map(function (n) { return { id: slugify(n), name: n }; });
+    return renderCard({ title: 'Who buys what', conf: 'r', wide: true, rows: BUYERS, notes: BUYER_NOTES }) +
+      (chOk(2) ? '<div class="sub-list"><h3 class="sub-h">Moses\' request list' + badge('r') + '</h3><p class="intro">Finish it for Moses\' Sultan. GTABoss lists six cars here and says seven elsewhere.</p>' + checklist('moses', mo, 2, 'delivered') + '</div>' : stubCard('A car buyer\'s request list', 2, true)) +
+      (chOk(3) ? '<div class="sub-list"><h3 class="sub-h">Randy\'s Wish List' + badge('r') + '</h3><p class="intro">Text Randy from Reminders for where to look, and WAiNK-scan to confirm the model before you break in. The game tracks it under pause map › Robberies › Randy\'s Wish List.</p>' + checklist('wish', wi, 3, 'sold') + '</div>' : stubCard('A car buyer\'s Wish List', 3, true));
+  }
   var gf = { q: '', type: '', area: '', open: {} };
   function canGet(ed) { return !ed || state.own[ed]; }
   function money(n) { return '$' + n.toLocaleString('en-US'); }
@@ -1904,6 +2016,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     var el = document.getElementById('g-standouts'); if (el) el.scrollIntoView();
   }
   function renderGarage() {
+    curSec = 'g';
     var areas = {}; STANDOUTS.forEach(function (v) { areas[v[3]] = 1; });
     var picks = PICKS.map(function (p) {
       var v = STANDOUTS.filter(function (x) { return x[1] === p[0]; })[0];
@@ -1923,14 +2036,15 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     h += '<label><input type="checkbox" id="soHideCant"' + (state.hideCant ? ' checked' : '') + '> Hide ones I can\'t get</label></div>';
     h += '<p class="tally" id="soTally" aria-live="polite"></p><div id="soList"></div></section>';
     h += '<section class="section" id="g-garages"><div class="sec-head"><h2><span class="num">G3</span>Garages</h2></div><p class="intro">Every registered car needs a spot. Prices show the Family Savings price, with the list price under it. Edition garages are tagged; set what you own above.</p><p class="tally" id="garTally" aria-live="polite"></p><div class="card wide" style="padding:0;overflow:hidden" id="garList"></div></section>';
-    h += '<section class="section" id="g-rules"><div class="sec-head"><h2><span class="num">G4</span>Owning cars</h2></div><div class="grid">' + renderCard({ title: 'How it works', conf: 'v', wide: true, notes: RULES }) + '</div></section>';
+    h += '<section class="section" id="g-selling"><div class="sec-head"><h2><span class="num">G4</span>Selling cars</h2></div><div class="grid">' + renderSelling() + '</div></section>';
+    h += '<section class="section" id="g-rules"><div class="sec-head"><h2><span class="num">G5</span>Owning cars</h2></div><div class="grid">' + renderCard({ title: 'How it works', conf: 'v', wide: true, notes: RULES }) + '</div></section>';
     document.getElementById('garage').innerHTML = h;
     renderSoList(); renderGarList();
   }
 
   // ═══════ VIEWS ═══════
   var GUIDE_TOC = SECTIONS.map(function (s) { return [s.id, s.nav]; });
-  var GARAGE_TOC = [['g-picks', 'Picks'], ['g-standouts', 'Standouts'], ['g-garages', 'Garages'], ['g-rules', 'Owning cars']];
+  var GARAGE_TOC = [['g-picks', 'Picks'], ['g-standouts', 'Standouts'], ['g-garages', 'Garages'], ['g-selling', 'Selling cars'], ['g-rules', 'Owning cars']];
   var view = '';
   function viewFromHash() { var h = location.hash.slice(1); return h === 'garage' || h.indexOf('g-') === 0 ? 'garage' : 'guide'; }
   function setView(v) {
@@ -1940,7 +2054,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     document.getElementById('guide').hidden = v !== 'guide';
     document.getElementById('garage').hidden = v !== 'garage';
     document.querySelectorAll('[data-view]').forEach(function (a) { if (a.getAttribute('data-view') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    document.getElementById('toc').innerHTML = (v === 'garage' ? GARAGE_TOC : GUIDE_TOC).map(function (t) { return '<a href="#' + t[0] + '" data-toc="' + t[0] + '">' + esc(t[1]) + '</a>'; }).join('');
+    document.getElementById('toc').innerHTML = (v === 'garage' ? GARAGE_TOC : [['gsearch', '🔍 Search']].concat(GUIDE_TOC)).map(function (t) { return '<a href="#' + t[0] + '" data-toc="' + t[0] + '">' + esc(t[1]) + '</a>'; }).join('');
     document.title = (v === 'garage' ? 'Garage · ' : '') + 'GTA 6 Field Guide · gorgon.live';
     if (typeof tbSummary === 'function' && tbMore) tbSummary();
     observe();
@@ -1956,6 +2070,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
 
   function render() {
     document.getElementById('guide').innerHTML = SECTIONS.map(function (s, i) {
+      curSec = s.id;
       var h = '<section class="section" id="' + s.id + '"><div class="sec-head"><h2><span class="num">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + esc(s.title) + '</h2></div>';
       if (s.intro) h += '<p class="intro">' + esc(s.intro) + '</p>';
       if (s.custom === 'stats') h += renderStats();
@@ -1969,8 +2084,51 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     document.querySelectorAll('[data-ch]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ch') === String(state.chapter))); });
     tbSummary();
     renderGarage();
+    applySearch();
     observe();
   }
+
+  // ═══════ SEARCH (Field Guide) ═══════
+  function applySearch() {
+    var box = document.getElementById('gq'), q = box ? box.value.trim().toLowerCase() : '';
+    var guide = document.getElementById('guide'), hits = 0;
+    guide.querySelectorAll('.sr-hide').forEach(function (e) { e.classList.remove('sr-hide'); });
+    guide.querySelectorAll('.sr-open').forEach(function (e) { e.classList.remove('sr-open'); });
+    var cnt = document.getElementById('gqCount');
+    if (!q) { cnt.textContent = ''; return; }
+    var has = function (e) { return e.textContent.toLowerCase().indexOf(q) >= 0; };
+    guide.querySelectorAll('.section').forEach(function (sec) {
+      var h2 = sec.querySelector('.sec-head');
+      if (h2 && has(h2)) { hits++; return; }
+      var any = false;
+      sec.querySelectorAll('.card, .stat').forEach(function (card) {
+        var head = card.querySelector('h3, .tier'), items = card.querySelectorAll('.row, ul.notes > li, ol.steps > li, .ladder > div');
+        if ((head && has(head)) || (card.classList.contains('stat') && has(card))) { any = true; hits++; card.classList.add('sr-open'); return; }
+        var n = 0;
+        items.forEach(function (it) { if (has(it)) n++; else it.classList.add('sr-hide'); });
+        if (n) { any = true; hits += n; card.classList.add('sr-open'); } else card.classList.add('sr-hide');
+      });
+      var intro = sec.querySelector('.intro'); if (intro && !has(intro)) intro.classList.add('sr-hide');
+      if (!any) sec.classList.add('sr-hide');
+    });
+    cnt.textContent = hits ? hits + ' match' + (hits > 1 ? 'es' : '') : 'Nothing matches';
+  }
+  document.getElementById('gq').addEventListener('input', applySearch);
+  document.addEventListener('keydown', function (e) {
+    var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    if (e.key === '/' && !typing && !demo.id && view === 'guide') { e.preventDefault(); var b = document.getElementById('gq'); b.focus(); b.scrollIntoView({ block: 'center' }); }
+  });
+
+  // ═══════ FOLDING CARDS ═══════
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-fold]') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-fold'), now = !state.fold[k];
+    if (now) state.fold[k] = 1; else delete state.fold[k];
+    save();
+    b.setAttribute('aria-expanded', String(!now));
+    var body = b.closest('.card').querySelector('.cbody'); if (body) body.classList.toggle('fold', now);
+  });
 
   document.querySelectorAll('[data-plat]').forEach(function (b) {
     b.addEventListener('click', function () { state.platform = b.getAttribute('data-plat'); save(); render(); });
@@ -2057,6 +2215,13 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
       save(); renderSoList();
     }
     else if ((id = t.getAttribute('data-garage'))) { if (t.checked) state.garages[id] = 1; else delete state.garages[id]; save(); renderGarList(); }
+    else if ((id = t.getAttribute('data-moses')) || (id = t.getAttribute('data-wish'))) {
+      var kind = t.hasAttribute('data-moses') ? 'moses' : 'wish';
+      if (t.checked) state[kind][id] = 1; else delete state[kind][id];
+      save(); renderGarage();
+      var back = gEl.querySelector('[data-' + kind + '="' + id + '"]'); if (back) back.focus();
+      return;
+    }
     else if (t.id === 'soType') { gf.type = t.value; renderSoList(); }
     else if (t.id === 'soArea') { gf.area = t.value; renderSoList(); }
     else if (t.id === 'soHideFound') { state.hideFound = t.checked; save(); renderSoList(); }
@@ -2135,7 +2300,11 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     location.reload();
   });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    // A visitor who already has a worker gets the new one in the background; tell them to reload.
+    var hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadSW) document.getElementById('upd').hidden = false; });
+    document.getElementById('updGo').addEventListener('click', function () { location.reload(); });
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function (r) { r.update(); }).catch(function () {}); });
   }
   renderApp();
 
