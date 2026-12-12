@@ -275,6 +275,37 @@ details.vset > summary:focus-visible { outline: 2px solid var(--cyan); outline-o
 .gprice small { display: block; color: var(--dim); font-weight: 500; }
 .empty { padding: 16px; color: var(--dim); font-size: 14px; }
 
+/* ── Best-cars table ── */
+.best-wrap { margin-top: 18px; }
+.sec-sub h3 { margin: 0 0 4px; font: 700 18px/1.25 var(--f-ui); color: #fff; }
+.sec-sub .intro { margin: 4px 0 10px; }
+.best-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.best-scroll:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+table.best { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13.5px; }
+table.best th { text-align: left; font: 700 11px/1.2 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.best td { padding: 10px 12px; border-top: 1px solid var(--line2); vertical-align: top; color: var(--muted); }
+table.best td b { color: #fff; font: 600 14px/1.3 var(--f-ui); }
+table.best td.n { color: var(--pink); font: 700 13px/1.3 var(--f-ui); }
+table.best td.c { text-align: center; }
+table.best .role { display: block; font-size: 12.5px; color: var(--dim); margin-top: 2px; }
+table.best .trk.none { color: var(--v); } table.best .trk.advanced { color: var(--u); }
+.so-find { -webkit-appearance: none; appearance: none; border: 0; background: none; padding: 0; color: var(--cyan); font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(var(--cyanrgb), .4); text-underline-offset: 3px; }
+.so-find:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+table.best td b .so-find { color: #fff; }
+.so-why { font-size: 12px; color: var(--dim); }
+@media (max-width: 600px) {
+  .best-scroll { overflow: visible; border: 0; background: none; }
+  table.best { min-width: 0; }
+  table.best thead { display: none; }
+  table.best, table.best tbody { display: block; }
+  table.best tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; position: relative; margin-bottom: 10px; padding: 12px 14px 12px 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table.best td { display: block; padding: 0; border: 0; }
+  table.best td.n { position: absolute; left: 14px; top: 13px; }
+  table.best td.car, table.best td.so { grid-column: 1 / -1; }
+  table.best td.c { text-align: left; }
+  table.best td[data-l]::before { content: attr(data-l); display: block; font: 700 10px/1.3 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 2px; }
+}
+
 /* ── Story chapter (spoiler gate) ── */
 .story-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .seg.ch button { padding: 0 12px; }
@@ -518,7 +549,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
   <footer>
     Unofficial fan reference. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Change your scheme in game under Settings › Control Scheme; Default, Classic and Left-handed are the three presets, and buttons can't be rebound on console.
     Verified items are confirmed by post-launch guides, the in-game settings screens, in-game tips or hands-on testing. Unverified items come from a single source or haven't been tested yet; switch Show to Verified only to hide them.
-    Garage data: standout vehicle and garage lists from AlcastHQ; map links go to GTABoss; picks from GameSpot and Arekkz Gaming; stealth tips from Sleepy Drago.
+    Garage data: standout vehicle and garage lists from AlcastHQ; map links go to GTABoss; picks from GameSpot and Arekkz Gaming; best-cars rankings, ratings, storage and registration costs from GTABoss; stealth tips from Sleepy Drago. Money plan, fences, car buyers, store takes, ATMs, hideouts and wanted-star states from GTABoss's money and wanted guides.
     <br>Sources: allthings.how, gtabase, PC Gamer, GameSpot, gta6bible, Beebom, Insider Gaming, gamerfuzion, vulkk, AlcastHQ, Neon Lights Media, meowdb, IGN, Hazard (YouTube), keengamer, gamerblurb, Destructoid, TweakTown and others.
   </footer>
 </div>
@@ -885,16 +916,30 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     ]},
 
     { id: 'heat', title: 'Wanted & Criminal Profile', nav: 'Wanted', cards: [
-      { title: 'Wanted: 6 stars + heat icons', conf: 'v', rows: [
+      { title: 'Wanted stars', conf: 'r', rows: [
+        R('#Solid white', 'The cops are after you. Hide or get out of their search area, shaded on the map.', 'r'),
+        R('#Solid red', 'You lost them, but they\'re still searching and have your description.', 'r'),
+        R('#Outlined red', 'You still have heat, but they have no description left and can\'t ID you. Wait it out.', 'r'),
+        R('#Outlined white', 'You weren\'t identified. Keep a low profile.', 'r')
+      ], notes: [
+        ['**Six star slots**, top right. More crimes at five stars push you to six, and then they don\'t give up.', 'r'],
+        ['The **search area** tooltip on the map lists what they know (Outfit, Appearance, Vehicle). Anything suspicious inside it draws attention.', 'r'],
+        ['**Heat stays after the chase.** Areas where you still have it are marked on the map, and cops there recognize you faster unless you\'ve changed clothes and appearance. It fades on its own.', 'r'],
+        ['A wanted level alone doesn\'t change your Criminal Profile; how you deal with the cops does.', 'r']
+      ]},
+      { title: 'What the police know', conf: 'v', rows: [
+        R('#Outfit known', 'The hanger icon. Change clothes: from the trunk, or buy an outfit tagged "Will remove outfit heat".'),
+        R('#Appearance known', 'The face icon. Change hairstyle or accessories, or adjust your hat and glasses. Mask up before the crime.'),
+        R('#Vehicle known', 'The car icon. Swap cars, or respray at a Pay \'n\' Spray (whether that ends an active wanted level isn\'t confirmed).'),
         R('#Weapon', 'Police know a weapon was used'),
-        R('#Person', 'Physical description: mask up before the crime'),
-        R('#Outfit', 'Clothing: change it from the trunk wardrobe'),
-        R('#Car', 'Vehicle: swap cars or respray at Pay ’N’ Spray'),
         R('#CCTV', 'Camera footage: wipe it in the security room'),
         R('#Pair', 'Seen together: split up, reportedly −1 star', 'r')
       ], notes: [
+        ['Clear Outfit, Appearance and Vehicle and they can\'t ID you. The game names those three; GTABoss hasn\'t confirmed the camera, two-person and weapon icons yet.', 'r'],
         ['A crime has to be **witnessed or set off an alarm** before it is reported.'],
-        ['**Hollow or flashing stars** mean they are searching, not locked on. Break line of sight and leave the red zone.'],
+        ['**Spot cops:** Focus shows if any are nearby. A **cop scanner** (an encrypted radio scanner) lets you listen to police radio and flags dispatch areas.', 'r'],
+        ['**Things that bring them:** a tracked car driven too slowly, open carry (people back off, scatter or call it in), and going in loud, which makes police more aggressive. You can\'t equip a weapon in your own neighborhood.', 'r'],
+        ['Shooting out a chasing cruiser\'s tires can stop it.', 'r'],
         ['Witnesses may livestream your crime, and {r3} lets you watch it.', 'r'],
         ['**Map arrow:** a black ring around it means you\'re hidden, white means you\'re being chased. It also shows how much noise you\'re making. Break line of sight mid-fight to slip back into stealth.', 'r'],
         ['Firing an **unsuppressed** gun while police are searching shows them exactly where you are. Don\'t shoot while you\'re being chased.', 'r'],
@@ -927,11 +972,11 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
         'Safe codes change every visit: sticky notes, computer screens, whiteboards, staff. Blowing a safe is loud and destroys part of what\'s inside.',
         'Loot goes in duffel bags (2 each, 4 for the pair) and is worth nothing until you fence it.',
         'Marked bills burst a dye pack if you go too far without the Jammer.',
-        'Don\'t hit the same shop back to back; it needs time to restock.'
+        'A store you hit stays closed until the next in-game day (an hourglass on the minimap), and its take is lower for a while after.'
       ]},
       { title: 'Getaway', conf: 'v', wide: true, notes: [
         ['**Park out of sight:** around the back, in an alley or a parking garage, so witnesses don\'t get your car.'],
-        ['**After you\'re out:** swap outfits from the trunk, change glasses or hat, take off the mask, and put long guns in the trunk. That drops you to hollow stars.'],
+        ['**After you\'re out:** swap outfits from the trunk, change glasses or hat, take off the mask, and put long guns in the trunk. That clears what the police know about you, so they can\'t ID you.'],
         ['**Splitting up, where sources conflict:** written guides say split Jason and Lucia when you\'re made, and whoever escapes keeps the bags; one creator says stay together once you\'re both in the car. Default: split if you\'re spotted on foot, stay together if you\'re already driving away clean.'],
         ['**Protect the loot:** don\'t leave bags in the getaway car. It can be impounded if you\'re busted, and you lose any bags you\'re carrying if you die.'],
         ['Stash bags in a second car you own. The **Bravado DriveShaft Youga** van holds 10.', 'v'],
@@ -945,16 +990,66 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
         ['A dark green map icon means a place you\'ve already hit; light green means fresh.', 'r'],
         ['Getaway car: a sporty sedan, pickup or SUV with 4+ trunk slots for stores, a van for banks.', 'r']
       ]},
-      { title: 'ATMs', conf: 'r', notes: [
+      { title: 'What stores pay', conf: 'r', rows: [
+        R('#Low security', 'Liquor stores, gas and convenience: $100–$2,000. Fast food: $1,000–$3,000.', 'r'),
+        R('#Pawn shops', '$1,000–$12,000. They also buy collectibles: cards, doubloons, meteorites.', 'r'),
+        R('#Small jewelry', 'The Jewelry Place $1,000–$10,000; All That Glitters $9,000–$20,000.', 'r'),
+        R('#Large jewelry', 'Richardson $4,500–$12,000; Skala and Legendary Custom Jewelry $14,000–$25,000.', 'r'),
+        R('#Small banks', '14 of them, $5,000–$45,000, from *Credit Check* (Chapter 3).', 'r', null, null, 3)
+      ], notes: [
+        ['Takes shown are for a store that hasn\'t just been robbed. **Safes** swing a run: one paid $1,051, a two-bundle safe $9,820. One stash bag fenced for $5,800.', 'r'],
+        ['**Gruppe 6 armored trucks** (Chapter 3) pay marked-bill pickups that go to a drop-off, not straight to your wallet.', 'r', null, 3]
+      ]},
+      { title: 'ATMs', conf: 'r', wide: true, notes: [
         ['Break the cash cassettes out by dragging the ATM or with explosives (in-game tip).', 'v'],
-        ['A pickup with a **winch** (fitted at a mod shop) rips ATMs out of the wall. The Canis Gunrunner Kamacho comes with one.', 'r']
+        ['**About 100 outdoor ATMs** can be pulled; ones inside buildings can\'t. Possible from Chapter 1, but they pay far better once you have the Dye Pack Jammer and Yasmani (Chapter 3). With a winch fitted, nearby ATMs show on the minimap.', 'r'],
+        ['**You need a tow truck or a winch.** Tow trucks show up in traffic and at police impound lots (one on Key Lento in Chapter 1). A winch costs about $1,600–$1,800 at a mod shop (Bodywork › Towing › Winch) and fits pickups, 4x4s and some SUVs you own, so register the truck first (Chapter 2). The Canis Gunrunner Kamacho comes with one.', 'r'],
+        ['**Pull it:** reverse until the cable hooks (an Unhook prompt appears), then floor it, easing off and pulling again until it rips loose. Police are alerted the moment it comes free, so plan your route; open roads beat downtown.', 'r'],
+        ['**Crack it:** drag and bash it until it breaks, or unhook it somewhere open, move the truck away and use a sticky bomb. If your truck blows up, the stash bags inside are gone. Shoot or stomp the cash boxes open.', 'r'],
+        ['**Payout:** usually $4,000–$10,000 in marked bills, as little as $700–$1,200 if only one or two boxes drop. Your truck holds several bags, so chain a few before you fence.', 'r'],
+        ['**Before the Jammer**, ATM bills can carry dye packs. Drag the ATM near a fence that buys marked bills before you crack it, and sell straight away.', 'r'],
+        ['Later in Chapter 3, after his jewelry jobs, **Yasmani marks cash-heavy ATMs** on your map, and his back room sells sticky bombs. A pickup with a winch is often parked behind his place.', 'r', null, 3]
       ]}
     ]},
 
-    { id: 'money', title: 'Money', nav: 'Money', cards: [
+    { id: 'money', title: 'Money', nav: 'Money', intro: 'Push the story instead of grinding early: better buyers and bigger jobs open each chapter.', cards: [
+      { title: 'Money plan by chapter', conf: 'r', wide: true, notes: [
+        ['**Chapter 1: don\'t grind.** Buy a tactical rifle ($900) and body armor ($250), then put spare cash into Family Savings.', 'r'],
+        ['**Family Savings goal 1: $5,000.** Hitting it pays $2,000 interest and upgrades you to Silver Checking, raising your checking limit from $15,000 to $100,000. The next goal is $100,000.', 'r'],
+        ['**Chapter 2:** Lucia\'s *Earn Cash* task ($5,000) points you at Stick Ups: diners, liquor, gas, convenience, grocery, fast food and thrift stores. Small grabs, but a diner with a hostage came to about $1,265.', 'r', null, 2],
+        ['**Chapter 2 races:** first in Gellhorn Raceway\'s *Keep It PG* Basic Loop paid $5,000; Thrillbilly Mud Club races (through Billy) pay prize money too.', 'r', null, 2],
+        ['**Late Chapter 2 into 3:** once Jason recovers, Smash \'n\' Grabs at jewelry stores and pawn shops replace Stick Ups. Rotate areas while hit stores reopen the next day.', 'r', null, 2],
+        ['**Chapter 3 is the jump:** *Credit Check* opens the small banks, Tyrone and Yasmani pay far better, Randy buys Wish List cars, Pay \'n\' Spray buys standard-tracker cars, and *Hit \'N Run VC* street races pay prize money.', 'r', null, 3]
+      ]},
+      { title: 'Fences', conf: 'r', rows: [
+        R('#Brian\'s lockup', 'Narcotics, jewelry and marked bills all Very Low. Chapter 1.', 'r'),
+        R('#Donnie\'s trailer', 'Narcotics Low; jewelry and bills Very Low. Chapter 1.', 'r'),
+        R('#Dunk\'s Trailer', 'Narcotics and jewelry Low; bills Very Low.', 'r', null, null, 2),
+        R('#Tyrone', 'Narcotics **High**; jewelry and bills Medium. Pays cash on the spot.', 'r', null, null, 3),
+        R('#Yasmani', 'Jewelry and bills **High**; narcotics Medium. Pays cash on the spot.', 'r', null, null, 3)
+      ], notes: [
+        ['Brian, Donnie and Dunk take goods through a drop box and pay after. From Chapter 3, split runs by loot: narcotics to Tyrone, jewelry and bills to Yasmani.', 'r'],
+        ['**Yasmani\'s one-off requests:** Diamond Ring $9,000, Buffalo Skull Chain $6,300, Amethyst Necklace $4,700, each paid once on delivery.', 'r', null, 3]
+      ]},
+      { title: 'Car buyers', conf: 'r', rows: [
+        R('#Moses', 'Watkins Auto Parts, Port Gellhorn. Untracked everyday cars, with a bonus for clean ones. No tracked or large vehicles, or cars stolen near his shop.', 'r', null, null, 2),
+        R('#Randy', 'Leonida Auto World, Vice City. Cars on his 19-car Wish List; clean deliveries add a bonus that can push top cars past $30,000.', 'r', null, null, 3),
+        R('#Pay \'n\' Spray', 'Untracked and standard-tracker cars, usually $2,500–$4,000+, up to a daily limit.', 'r', null, null, 3)
+      ], notes: [
+        ['**Moses** closes for about two minutes after each sale; sleeping at a safehouse skips the wait. His request list (listing prices; sales can come in lower): Declasse Yosemite 1500 ($1,850, Bastion St.), Karin Futo ($1,500, Draper Island Docks lockup), Annis Hellion ($1,400, Orchard Ave driveway), BF Bandito ($3,350, Buckskin Swamp), Declasse Vamos ($4,200, shed in Grayson), Western Nightblade ($6,310, The Final Chapter MC, Ambrosia). Finishing it unlocks his Sultan.', 'r', null, 2],
+        ['**Randy\'s Wish List:** Ascot Paragon, Grotti Itali RSX, Übermacht Cypher, Pegassi Tempesta, Pegassi Toros, Bravado Gauntlet Hellfire, Granforma Zorrusso, Piccia Furia, Pfister Growler, Buckingham Windsor Drop, Grotti Carbonizzare, \'96 Pegassi Infernus, Gallivanter Baller ST-D, Ocelot Jugular, Benefactor Dubsta, Pfister Neon, Pegassi Vitello, Buckingham Jubilee, Bravado Banshee. Track it under pause map › Robberies › Randy\'s Wish List; text Randy from Reminders for locations and WAiNK-scan to confirm the model.', 'r', null, 3],
+        ['In Chapter 3, an advanced-tracker car that isn\'t on the Wish List has no buyer yet.', 'r', null, 3]
+      ]},
+      { title: 'Illegal Operations', conf: 'r', notes: [
+        ['Gang hideouts worth clearing between jobs. **With the key valuables still inside:** Janjak\'s Garage $11,300–$16,800, Sunrise RV Park $10,700–$17,900, Kingpin Bowling $8,100–$15,500, Farm Fix Meth Lab $4,700–$10,100, Slator Towing $3,000–$4,000.', 'r'],
+        ['**After the key valuables are found** (the take drops, then rebuilds; Brooks Boatworks fell from $15,300–$21,500): La Cascara Motel $14,600–$32,100, Irons Building Supply $5,300–$11,900, Brooks Boatworks $5,600–$11,800, Gas Station Meth Front $4,400–$8,000, Fishing Shacks $2,400–$7,200.', 'r'],
+        ['Clearing one disbands the gang for a while; it grays out on the map until it restocks. Key valuables, Unique Weapon variants, watches, cards and hidden cars come only once.', 'r']
+      ]},
       { title: 'Cash vs. bank', conf: 'v', notes: [
         ['**Carried cash is lost when you die or get arrested.**'],
         ['Up to **$20,000** in pocket cash each. Stores take cash only for buys up to $1,000; anything bigger comes out of BuckMe.'],
+        ['Each character carries up to $20,000 and two stash bags, so switch between Jason and Lucia to spread a big haul ($40,000 together). Go home and stash cash after any big score.', 'r'],
+        ['**Family Savings** can never be withdrawn, but can never be lost either. When checking hits its cap, new pay is held back until you spend some or move it to savings.', 'r'],
         ['**Bank it at an ATM:** BuckMe › ATM Finder › Set Destination. There\'s no deposit from the phone.'],
         ['**No bank account yet?** Stash cash under the loose floorboards in Jason\'s bedroom.']
       ]},
@@ -984,7 +1079,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
   ];
 
   var TARGETS = [
-    { tier: 'Stick-up', name: 'Convenience store', take: 'Small · a roadside store shows $50–$500', notes: [
+    { tier: 'Stick-up', name: 'Convenience store', take: '$100–$2,000 (fast food up to $3,000)', notes: [
       ['A clerk, one camera, one alarm. No Snap Gun needed.'],
       ['Mask up, clear the register, wipe the footage in the back.'],
       ['Small safes and lockboxes open without a code.'],
@@ -1003,7 +1098,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
       ['Go at night, when there are fewer customers. Shoot guards in the knees or elbows first: guards who surrendered get back up when backup arrives.', 'r'],
       ['No safe code? Blow the safe last, never mid-robbery.', 'r']
     ]},
-    { tier: 'Bank', ch: 3, name: 'Payday loans & small banks', take: 'A high-security Fleeca: $10,000–$30,000 (drawer + safe)', notes: [
+    { tier: 'Bank', ch: 3, name: 'Payday loans & small banks', take: '14 small banks, $5,000–$45,000; a high-security Fleeca $10,000–$30,000', notes: [
       ['Cameras **upload to the cloud**: footage can\'t be wiped, so shoot the cameras out before anyone sees you.'],
       ['Snap Gun on the back door; you need the Dye Pack Jammer for the bills.'],
       ['Don\'t blow a bank safe; it sets off the alarm.'],
@@ -1361,13 +1456,13 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [0, "Grotti Preziosa Cheetah", "c", "Gloriana Key", "Garage under Giorgio's penthouse", "grotti-preziosa-cheetah", "ue", 0, "r", ""],
     [0, "Pegassi Dante's Vitello", "c", "Vice City", "Dante Fresh's mansion on Starfish Island", "pegassi-dante-s-vitello", "", 0, "v", "Advanced tracker; needs a Key Cloner. About $43,750 to register. Guards."],
     [0, "Pegassi Raul's Tempesta", "c", "Vice City", "Gift from Randy when his car questline ends; waiting in the Domestic Timbers garage in Balsero", "pegassi-raul-s-tempesta", "", 4, "v", "Free and already registered. Comes with the Domestic Timbers garage."],
-    [0, "Pfister Gentrifier Comet", "c", "Gloriana Key", "Outside a motel in Salton", "pfister-gentrifier-comet", "", 0, "r", ""],
+    [0, "Pfister Gentrifier Comet", "c", "Gloriana Key", "Outside a motel in Salton", "pfister-gentrifier-comet", "", 0, "v", "No tracker (a street Comet S2 has an Advanced one), but claiming it takes more than driving up."],
     [0, "Piccia Dragon Gate Furia", "c", "Vice Beach", "Y Hotel", "piccia-dragon-gate-furia", "", 0, "r", ""],
-    [0, "Progen Honeycomb Emerus", "c", "Vice City", "Dolos Exotic Car Rental", "progen-honeycomb-emerus", "", 0, "v", "Advanced tracker; needs a Key Cloner. May need a reload to spawn."],
-    [0, "Progen Purple Drank Emerus", "c", "Vice City", "Waxman Island, near car thieves", "progen-purple-drank-emerus", "", 0, "r", ""],
-    [0, "Progen Royal Ruby Emerus", "c", "Vice City", "Drug lord's home on Rialto Islands", "progen-royal-ruby-emerus", "", 0, "r", ""],
+    [0, "Progen Honeycomb Emerus", "c", "Vice City", "Dolos Exotic Car Rental", "progen-honeycomb-emerus", "", 0, "v", "Advanced tracker; needs a Key Cloner. May need a reload to spawn. Purple Drank and Royal Ruby skip the tracker."],
+    [0, "Progen Purple Drank Emerus", "c", "Vice City", "Waxman Island, near car thieves", "progen-purple-drank-emerus", "", 0, "v", "No tracker; about $29,900 to register, half a street Emerus."],
+    [0, "Progen Royal Ruby Emerus", "c", "Vice City", "Drug lord's home on Rialto Islands", "progen-royal-ruby-emerus", "", 0, "v", "No tracker; about $29,900 to register, half a street Emerus."],
     [0, "Shitzu Typhoon Squalo", "o", "Vice Beach", "Edition reward", "shitzu-typhoon-squalo", "ue", 0, "r", ""],
-    [0, "Truffade Andrew Node's Thrax", "c", "Vice Beach", "Luxury residence on Starfish Island", "truffade-andrew-node-s-thrax", "", 0, "v", "Fastest car in the game per GameSpot. About $70K to register. Garage opens via the NoFlusher tags."],
+    [0, "Truffade Andrew Node's Thrax", "c", "Vice Beach", "Luxury residence on Starfish Island", "truffade-andrew-node-s-thrax", "", 0, "v", "Highest top speed in the game (GameSpot, GTABoss). No tracker; about $70K to register against $100,000 for a street Thrax. Scan the ten No Flusher tags in Vice Beach to open its garage."],
     [1, "Annis Chameleon Elegy", "c", "Vice Beach", "Behind condos in Ocean Beach", "annis-chameleon-elegy", "", 0, "r", ""],
     [1, "Annis Drifter Elegy", "c", "Port Gellhorn", "Garage at Gellhorn International Raceway", "annis-drifter-elegy", "", 0, "v", "From Chapter 2. Slim Jim only. Top-tier handling."],
     [1, "Annis Pixel Elegy", "c", "Capri", "Container at a construction site (needs Cut-Off Tool)", "annis-pixel-elegy", "", 0, "r", ""],
@@ -1376,13 +1471,13 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [1, "Benefactor Lagoon Schafter", "c", "Vice Beach", "Shipping container in Ocean Beach", "benefactor-lagoon-schafter", "", 0, "r", ""],
     [1, "Benefactor Nightlight Schafter", "c", "Vice City", "Old building in Little Cuba", "benefactor-nightlight-schafter", "", 0, "r", ""],
     [1, "Declasse Twinstripe Vigero", "c", "Key Lento", "Outside a private club", "declasse-twinstripe-vigero", "", 0, "r", ""],
-    [1, "Emperor Moses' Sultan", "c", "Port Gellhorn", "Gift from Moses", "emperor-moses-sultan", "", "x", "r", ""],
+    [1, "Emperor Moses' Sultan", "c", "Port Gellhorn", "Gift from Moses: unlocks beside Watkins Auto Parts once you finish his Chapter 2 vehicle request list (GTABoss says six cars in one guide, seven in another)", "emperor-moses-sultan", "", 2, "v", "Cheaper to register, but fully upgraded it's no faster than a street Sultan, so don't wait for it."],
     [1, "Granforma Tsunami Zorrusso", "c", "Hamlet", "Luxury residence in Peacock Estates", "granforma-tsunami-zorrusso", "", 0, "r", ""],
     [1, "Invetero Vice Vinyl Coquette", "c", "Vice Beach", "Garage", "invetero-vice-vinyl-coquette", "", 0, "r", ""],
-    [1, "Ocelot Bloodless Jugular", "c", "Waning Sands", "Wealthy residence in Belville", "ocelot-bloodless-jugular", "", 0, "v", "Needs a key clone. Great handling, survives crashes, has storage. Locals get hostile."],
+    [1, "Ocelot Bloodless Jugular", "c", "Waning Sands", "Wealthy residence in Belville", "ocelot-bloodless-jugular", "", 0, "v", "Needs a key clone. Great handling, survives crashes, has storage (4 bags). Same upgraded performance as a street Jugular. Locals get hostile."],
     [1, "Pegassi Mojito Tempesta", "c", "Gloriana Key", "Outside a hotel in Tequesta Retreat", "pegassi-mojito-tempesta", "", 0, "r", ""],
-    [1, "Pfister Hornet Growler", "c", "Vice Beach", "Parking garage in Ocean Beach", "pfister-hornet-growler", "", 0, "r", ""],
-    [1, "Progen Black Widow Emerus", "c", "Vice City", "Container at Port Vice City", "progen-black-widow-emerus", "", 0, "r", ""],
+    [1, "Pfister Hornet Growler", "c", "Vice Beach", "Parking garage in Ocean Beach", "pfister-hornet-growler", "", 0, "r", "Same upgraded performance as a street Growler."],
+    [1, "Progen Black Widow Emerus", "c", "Vice City", "Container at Port Vice City", "progen-black-widow-emerus", "", 0, "v", "About $29,900 to register."],
     [1, "Vapid Kinetic Dominator", "c", "Vice City", "Parking garage in Rockridge", "vapid-kinetic-dominator", "", 0, "r", ""],
     [1, "Übermacht Bareback Cypher", "c", "Vice City", "Garage in Crosstown", "ubermacht-bareback-cypher", "", 0, "r", ""],
     [2, "Declasse Battler Picador", "c", "Capri", "Barn in South Kelly County", "declasse-battler-picador-149", "", 0, "r", ""],
@@ -1418,7 +1513,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [6, "Buckingham Bourbon Windsor", "c", "Vice City", "At the Sound4Sound studio", "buckingham-bourbon-windsor", "", 0, "r", ""],
     [6, "Declasse Blue Silk Walton", "c", "Vice City", "Rockridge parking lot", "declasse-blue-silk-walton", "", 0, "r", ""],
     [6, "Declasse Pink Gin Tulip", "c", "Vice City", "San4San garage in La Perle", "declasse-pink-gin-tulip", "", 0, "r", ""],
-    [6, "Pegassi Charred Toros", "c", "Vice City", "House in La Perle by San4San", "pegassi-charred-toros", "", 0, "v", "Pre-upgraded, 6 slots. Unlike other Toros: no tracker, no key clone. Gang out front."],
+    [6, "Pegassi Charred Toros", "c", "Vice City", "House in La Perle by San4San", "pegassi-charred-toros", "", 0, "v", "Pre-upgraded, 6 slots. Unlike other Toros: no tracker, no key clone, and far cheaper to register. Matches a fully upgraded Toros. Gang out front."],
     [6, "Vapid Peppermint Stanier", "c", "Vice City", "Outside a store in La Perle", "vapid-peppermint-stanier", "", 0, "r", ""],
     [7, "Albany Cereza Manana", "c", "Vice Beach", "Crime scene in Ocean Beach", "albany-cereza-manana", "", 0, "r", ""],
     [7, "Albany Sunrise Emperor", "c", "Vice City", "Alley with the murals", "albany-sunrise-emperor-114", "", 0, "r", ""],
@@ -1436,7 +1531,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [8, "Western Blood Fever Sovereign", "b", "Vice City", "Garage in La Perle", "western-blood-fever-sovereign", "", 0, "r", ""],
     [8, "Western Oxygen Zombie Bobber", "b", "Vice Beach", "Parking lot in Washington Beach", "western-oxygen-zombie-bobber", "", 0, "r", ""],
     [9, "Bravado Bullion Gauntlet", "c", "Waning Sands", "Cargo container in Millport", "", "", 0, "r", ""],
-    [9, "Bravado Devil's Rope Gauntlet", "c", "Ambrosia", "Ambrosia garage by the Final Chapter", "bravado-devil-s-rope-gauntlet", "", 0, "r", ""],
+    [9, "Bravado Devil's Rope Gauntlet", "c", "Ambrosia", "Ambrosia garage by the Final Chapter", "bravado-devil-s-rope-gauntlet", "", 0, "v", "Nitrous already fitted; no tracker. GTABoss's best muscle car."],
     [9, "Bravado Revenant Gauntlet", "c", "Ambrosia", "Barn in Ambrosia (partly modded, supercharger)", "bravado-revenant-gauntlet", "", 0, "r", ""],
     [9, "Classique Emancipator Stallion", "c", "Ambrosia", "Garage near Ambrosia", "classique-emancipator-stallion", "", 0, "r", ""],
     [9, "Declasse Martha's Vamos", "c", "Ambrosia", "Abandoned shed in Bonanza", "declasse-martha-s-vamos", "", 0, "r", ""],
@@ -1447,7 +1542,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [9, "Sirius Axanthic Transgressor", "c", "Capri", "Reward from Wyman's scrapyard", "sirius-axanthic-transgressor", "ue", 0, "r", ""],
     [9, "Vapid Anarchist Dominator", "c", "Vice City", "Balsero parking garage", "vapid-anarchist-dominator", "", 0, "r", ""],
     [9, "Vapid Citrus Ganado", "c", "Capri", "Residence near Capri", "vapid-citrus-ganado", "", 0, "r", ""],
-    [9, "Vapid Firebug Dominator", "c", "Port Gellhorn", "Outside La Cascara Motel (Kolt hideout)", "vapid-firebug-dominator", "", 0, "r", ""],
+    [9, "Vapid Firebug Dominator", "c", "Port Gellhorn", "Outside La Cascara Motel (Kolt hideout)", "vapid-firebug-dominator", "", 0, "v", "From early Chapter 2. Supercharger and nitrous already fitted; cheap to register."],
     [10, "Bottcher Meteor Duster", "a", "Ambrosia", "Airstrip in North Kelly County", "bottcher-meteor-duster", "", 0, "r", ""],
     [10, "Declasse Applesauce Bobcat", "c", "Port Gellhorn", "Red Apple Orchard, Manifest Canyon", "declasse-applesauce-bobcat", "", 0, "r", ""],
     [10, "Declasse Endurance Mamba GT", "c", "Capri", "Reward from Wyman's scrapyard", "declasse-endurance-mamba-gt", "ue", 0, "r", ""],
@@ -1471,8 +1566,8 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [11, "BF Blood Moon Bandito", "c", "Hamlet", "Boone Speedway", "bf-blood-moon-bandito", "", 0, "r", ""],
     [11, "BF Muckspreader Bandito", "c", "Hamlet", "Container at a Hamlet junkyard", "", "", 0, "r", ""],
     [11, "BF Sludge Wraith Injection", "c", "Ambrosia", "Thrillbilly Mud Club", "bf-sludge-wraith-injection", "", 0, "r", ""],
-    [11, "Canis Black Moth Kamacho", "c", "Watson Bay", "Remote property in Watson Bay", "canis-black-moth-kamacho", "", 0, "r", ""],
-    [11, "Canis Gunrunner Kamacho", "c", "Vice City", "Balsero warehouse with arms dealers", "canis-gunrunner-kamacho", "", 0, "v", "Comes with a winch installed. Guarded."],
+    [11, "Canis Black Moth Kamacho", "c", "Watson Bay", "Remote property in Watson Bay", "canis-black-moth-kamacho", "", 0, "v", "No tracker. Reinforced bumpers and forced induction already fitted; add a winch at a mod shop."],
+    [11, "Canis Gunrunner Kamacho", "c", "Vice City", "Balsero warehouse with arms dealers", "canis-gunrunner-kamacho", "", 0, "v", "Comes with a winch installed. No tracker; about $6,700 to register. Guarded."],
     [11, "Canis Nancy's Crawler", "c", "Ambrosia", "Garage at Nancy's residence in Moreau", "canis-nancy-s-crawler", "", 0, "r", ""],
     [11, "Declasse Mountain Yosemite", "c", "Hamlet", "Outside a residence in Watson Bay", "declasse-mountain-yosemite", "", 0, "r", ""],
     [11, "Dinka Flipside Enduro", "b", "Mount Kalaga", "Shipping container near Mount Kalaga", "dinka-flipside-enduro", "", 0, "r", ""],
@@ -1518,7 +1613,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [15, "Maibatsu Nugget Boomazoom", "b", "Vice City", "Outside a Rialto Islands mansion", "maibatsu-nugget-boomazoom", "", 0, "r", ""],
     [15, "Pegassi Gold Rope Infernus", "c", "Ambrosia", "Outside a house", "pegassi-gold-rope-infernus", "", 0, "r", ""],
     [15, "Pegassi Gold Rush Tempesta", "c", "Vice Beach", "Outside an Ocean Beach restaurant", "pegassi-gold-rush-tempesta-240", "", 0, "r", ""],
-    [15, "Pegassi Lustrous Toros", "c", "Vice Beach", "Residence in Rialto Islands", "pegassi-lustrous-toros", "", 0, "r", ""],
+    [15, "Pegassi Lustrous Toros", "c", "Vice Beach", "Residence in Rialto Islands", "pegassi-lustrous-toros", "", 0, "r", "Same upgraded performance as a street Toros."],
     [15, "Pfister Buttermilk Comet Retro", "c", "Capri", "Mansion on the Capri coast", "pfister-buttermilk-comet-retro", "", 0, "r", ""],
     [15, "Übermacht Booty FCR 1000", "b", "Vice City", "Lockup at VCIA", "ubermacht-booty-fcr-1000", "", 0, "r", ""],
     [16, "Albany Cotton Candy Devanity", "c", "Waning Sands", "Garage of a large property", "albany-cotton-candy-devanity", "", 0, "r", ""],
@@ -1533,9 +1628,9 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [16, "Maibatsu Seashell Boomazoom", "b", "Vice City", "Not found yet", "maibatsu-seashell-boomazoom", "", 0, "r", ""],
     [16, "Nagasaki Azalea Street Blazer", "b", "Watson Bay", "Outside a Watson Bay house", "nagasaki-azalea-street-blazer", "", 0, "r", ""],
     [16, "Pegassi Lipgloss Vitello", "c", "Vice City", "Dolos Exotic Car Rental", "pegassi-lipgloss-vitello", "", 0, "r", ""],
-    [16, "Pfister Bubblegum Growler", "c", "Vice City", "Garage of a Rialto Islands residence", "pfister-bubblegum-growler", "", 0, "r", ""],
-    [16, "Pfister Pink Licorice Astron", "c", "Vice City", "Garage of a Belville house", "pfister-pink-licorice-astron", "", 0, "r", ""],
-    [16, "Pfister Vanessa's Growler", "c", "Vice City", "Del Rio Boulevard garage by Auntie's Place, La Perle (code 92665)", "pfister-vanessa-s-growler", "", 3, "v", "Missable: grab it before Chapter 3 ends."],
+    [16, "Pfister Bubblegum Growler", "c", "Vice City", "Garage of a Rialto Islands residence", "pfister-bubblegum-growler", "", 0, "r", "Same upgraded performance as a street Growler."],
+    [16, "Pfister Pink Licorice Astron", "c", "Vice City", "Garage of a Belville house", "pfister-pink-licorice-astron", "", 0, "r", "Same upgraded performance as a street Astron."],
+    [16, "Pfister Vanessa's Growler", "c", "Vice City", "Del Rio Boulevard garage by Auntie's Place, La Perle (code 92665)", "pfister-vanessa-s-growler", "", 3, "v", "Free and no tracker. Missable: grab it before Chapter 3 ends."],
     [16, "Übermacht Glitterbomb APOC", "c", "Waning Sands", "Suburban residence in Belville", "ubermacht-glitterbomb-apoc", "", 0, "r", ""],
     [17, "BF Beer Buggy Bandito", "c", "Port Gellhorn", "Outside a Wild Hog Point home", "bf-beer-buggy-bandito", "", 0, "r", ""],
     [17, "Bravado Allegiance Dorado", "c", "Ambrosia", "Car wash", "bravado-allegiance-dorado", "", 0, "r", ""],
@@ -1548,7 +1643,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     [17, "Shitzu Shining Sea Squalo", "o", "Port Gellhorn", "Dock by Kolt & Associates", "shitzu-shining-sea-squalo", "", 0, "r", ""],
     [17, "Vapid Beer Monster Marshall", "c", "Ambrosia", "By the Thrillbilly Mud Club bar door", "vapid-beer-monster-marshall", "", 0, "r", ""],
     [17, "Vapid Old Glory Caracara", "c", "Ambrosia", "Allied Crystal", "vapid-old-glory-caracara", "", 0, "r", ""],
-    [17, "Vapid Truth & Justice Caracara", "c", "Port Gellhorn", "Garage by Kolt & Associates", "vapid-truth-justice-caracara", "", 0, "r", ""],
+    [17, "Vapid Truth & Justice Caracara", "c", "Port Gellhorn", "Garage by Kolt & Associates", "vapid-truth-justice-caracara", "", 0, "v", "GTABoss's best all-rounder: toughest crash strength, 6 bags, no tracker, about $5,550 to register. From early Chapter 2. Build: off-road bumpers at Wasteland Off-Road (Port Gellhorn), bed roll cage, snorkel, winch."],
     [18, "Airgator Big Game Airboat", "o", "Ambrosia", "Waters outside Swampy Sal's", "airgator-big-game-airboat", "", 0, "r", ""],
     [18, "Airgator Dr Sheehan's Airboat", "o", "Watson Bay", "Research outpost in Pelican Valley", "airgator-dr-sheehan-s-airboat", "", 0, "r", ""],
     [18, "Airgator Kowaachobee Airboat", "o", "Ambrosia", "Viewing platform in Buckskin Swamp", "airgator-kowaachobee-airboat", "", 0, "r", ""],
@@ -1673,6 +1768,35 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     ['Pegassi Dante\'s Vitello', 'Thrax-level top speed'],
     ['Annis Drifter Elegy', 'Handling king, from Chapter 2']
   ];
+  // GTABoss "Best Cars" (updated 2026-12-08): ratings are fully upgraded, Road or Off-Road. One source, so Unverified.
+  // [name, role, rating, bags, register, tracker, [[cheaper Standout, chapter, note]], conf]
+  var BEST = [
+    ['Vapid Truth & Justice Caracara', 'All-rounder · ATMs · toughest', '862 off-road', 6, 5550, 'None', [], 'r'],
+    ['Emperor Sultan', 'Early car · races · rally', '767 road · 861 off-road build', 4, 5400, 'None', [["Emperor Moses' Sultan", 2, 'cheaper to register']], 'r'],
+    ['Vapid Dominator', 'Early muscle', '756 road', 2, 9900, 'None', [['Vapid Firebug Dominator', 0, 'supercharger + nitrous fitted']], 'r'],
+    ['Pfister Growler', 'Chapter 3 street car', '787 road', 2, 29450, 'Standard', [["Pfister Vanessa's Growler", 3, 'free, no tracker'], ['Pfister Bubblegum Growler', 0, ''], ['Pfister Hornet Growler', 0, '']], 'r'],
+    ['Canis Kamacho', 'ATMs · off-road', '853 off-road', 6, 22250, 'Standard', [['Canis Black Moth Kamacho', 0, 'no tracker, pre-armored'], ['Canis Gunrunner Kamacho', 0, 'no tracker, $6,700']], 'r'],
+    ['Ocelot Jugular', 'Sedan · getaways', '811 road', 4, 28550, 'Standard', [['Ocelot Bloodless Jugular', 0, '']], 'r'],
+    ['Pegassi Toros', 'Road-and-dirt SUV · hauling', '703 road · 692 off-road', 6, 29900, 'Advanced', [['Pegassi Charred Toros', 0, 'no tracker, cheap to register'], ['Pegassi Lustrous Toros', 0, '']], 'r'],
+    ['Pfister Astron', 'Hauling SUV · getaways', '743 road', 6, 15500, 'Standard', [['Pfister Pink Licorice Astron', 0, '']], 'r'],
+    ['Pfister Comet S2', 'Later-game street car', '865 road', 2, 31250, 'Advanced', [['Pfister Gentrifier Comet', 0, 'no tracker']], 'r'],
+    ['Progen Emerus', 'Circuit supercar', '906 road', 2, 59900, 'Advanced', [['Progen Purple Drank Emerus', 0, 'no tracker, $29,900'], ['Progen Royal Ruby Emerus', 0, 'no tracker, $29,900']], 'r'],
+    ['Truffade Thrax', 'Highest top speed', '883 road', 2, 100000, 'Advanced', [["Truffade Andrew Node's Thrax", 0, 'no tracker, about $70K']], 'r']
+  ];
+  var JOBS = [
+    ['**Everyday street:** Emperor Sultan early, Pfister Growler from Chapter 3, Ocelot Jugular for a four-door.', 'r'],
+    ['**Early game:** Emperor Sultan (AWD, 4 bags, no tracker), the Firebug Dominator, or a Maibatsu Penumbra FF \'97 as a cheap front-wheel-drive starter.', 'r'],
+    ['**Later game:** Pfister Comet S2, the quickest car here that still takes both a roll cage and bash bars.', 'r'],
+    ['**Races:** a fully built Sultan stays under the early street-race cap; a full Growler goes over it, so stop one point short until the capped races are done. Progen Emerus for supercar circuits.', 'r'],
+    ['**Getaways:** Ocelot Jugular (AWD, highest sedan rating), Pfister Astron (6 bags, steady in the city), Pegassi Toros (6 bags, highway to dirt).', 'r'],
+    ['**ATMs:** Canis Kamacho, Vapid Truth & Justice Caracara, or a Declasse Rancher \'86 as a budget 6-bag truck with no tracker.', 'r'],
+    ['**Hauling:** Declasse Burrito \'98, a 10-bag van with no tracker (a street van, so no hunting, unlike the DriveShaft Youga); Pfister Astron and Pegassi Toros carry 6.', 'r'],
+    ['**Off-road:** Canis Kamacho, a Sultan on a rally build, or a Karin Contender (6 bags, about the Kamacho\'s dirt pace).', 'r'],
+    ['**Toughest:** the Truth & Justice Caracara with Wasteland Off-Road bumpers.', 'r'],
+    ['**Sedans:** Ocelot Jugular, Albany V-STR (strong highway top speed, 4 bags), Emperor Sultan.', 'r'],
+    ['**Supercars:** Progen Emerus for corners and tight city streets, Truffade Thrax for long straights (brake earlier than in the Emerus).', 'r'],
+    ['**Muscle:** Bravado Devil\'s Rope Gauntlet, nitrous already fitted and no tracker.', 'r']
+  ];
   var RULES = [
     ['**Registering:** cars with no tracker can be registered from Chapter 2, at Moses\'s garage in Port Gellhorn (your first one is free).', 'v', null, 2],
     ['From Chapter 3 any Pay \'n\' Spray registers cars with a **standard tracker**.', 'v', null, 3],
@@ -1688,6 +1812,9 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     ['Owning all 8 Real Estate garages earns the **Little Boxes** trophy; free and edition garages don\'t count.', 'v'],
     ['**14 mod shops**, each built around one kind of vehicle. Rideout Customs and One-Eyed Willie\'s are Ultimate Edition only.', 'v'],
     ['**Double bash bars** (front and rear bumper) make a car much tougher for ramming.', 'r'],
+    ['**Armor by class:** off-road bumpers on trucks (Wasteland Off-Road, Port Gellhorn), bash bars on street cars and SUVs, a roll cage on supercars. GTABoss fits bash bars at One-Eyed Willie\'s, which this guide lists as Ultimate Edition only; where else sells them isn\'t confirmed.', 'r'],
+    ['**Check Standouts before registering a street car.** A Standout usually matches the base car once upgraded, and often skips the tracker and costs less to register.', 'r'],
+    ['**Road-and-dirt SUV builds** (Toros and the like): fit the lift kit first, since it resets the wheels, then the Street Racing Setup wheel kit, then all-terrain or rally tires.', 'r'],
     ['A **winch** on some pickups rips ATMs out of walls.', 'r'],
     ['Breaking in through a garage door doesn\'t set off an alarm.', 'r'],
     ['Pay \'n\' Sprays buy up to three stolen cars a day.', 'r'],
@@ -1754,6 +1881,28 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
         '<div class="gprice">' + (g[5] ? money(g[6]) + '<small>list ' + money(g[5]) + '</small>' : 'Free') + '</div></div>';
     }).join('');
   }
+  function renderBest() {
+    var rows = BEST.filter(function (b) { return vis(b[7]); });
+    var head = '<div class="sec-sub"><h3>Top 11, fully upgraded' + badge('r') + '</h3><p class="intro">GTABoss\'s rating for each car fully upgraded, on road or off-road. Standouts usually match the street car\'s upgraded performance for less; tap one to find it in the list.</p></div>';
+    if (!rows.length) return '<div class="best-wrap">' + head + hidNote(BEST.length) + '</div>';
+    var t = '<div class="best-scroll" tabindex="0" role="region" aria-label="Top 11 cars, fully upgraded"><table class="best"><thead><tr><th>#</th><th>Car</th><th>Max rating</th><th>Bags</th><th>Register</th><th>Tracker</th><th>Cheaper Standout</th></tr></thead><tbody>';
+    t += rows.map(function (b) {
+      var locked = 0, sos = b[6].filter(function (x) { if (!chOk(x[1])) { locked++; return false; } return true; }).map(function (x) {
+        return '<button type="button" class="so-find" data-find="' + esc(x[0]) + '">' + esc(x[0]) + '</button>' + (x[2] ? ' <span class="so-why">' + esc(x[2]) + '</span>' : '');
+      });
+      if (locked) sos.push('<span class="so-why">🔒 ' + locked + ' story Standout' + (locked > 1 ? 's' : '') + '</span>');
+      var self = STANDOUTS.some(function (v) { return v[1] === b[0]; });
+      return '<tr><td class="n">' + (BEST.indexOf(b) + 1) + '</td><td class="car"><b>' + (self ? '<button type="button" class="so-find" data-find="' + esc(b[0]) + '">' + esc(b[0]) + '</button>' : esc(b[0])) + '</b><span class="role">' + esc(b[1]) + '</span></td><td data-l="Max rating">' + esc(b[2]) + '</td><td class="c" data-l="Bags">' + b[3] + '</td><td data-l="Register">' + money(b[4]) + '</td><td class="trk ' + b[5].toLowerCase() + '" data-l="Tracker">' + b[5] + '</td><td class="so" data-l="Cheaper Standout">' + (self ? '<span class="so-why">is a Standout</span>' : sos.join('<br>') || '—') + '</td></tr>';
+    }).join('');
+    return '<div class="best-wrap">' + head + t + '</tbody></table></div></div>';
+  }
+  function findStandout(name) {
+    gf.q = name.toLowerCase(); gf.type = ''; gf.area = '';
+    var q = document.getElementById('soQ'); if (q) q.value = name;
+    document.getElementById('soType').value = ''; document.getElementById('soArea').value = '';
+    renderSoList();
+    var el = document.getElementById('g-standouts'); if (el) el.scrollIntoView();
+  }
   function renderGarage() {
     var areas = {}; STANDOUTS.forEach(function (v) { areas[v[3]] = 1; });
     var picks = PICKS.map(function (p) {
@@ -1763,7 +1912,7 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
     var pickNotes = picks.map(function (t) { return [t, 'v']; });
     pickNotes.push(['**Karin Contender** (not a standout) · heavy-duty off-road escape. Guarded garage in a restricted area on Gloriana Key; needs a key clone, standard tracker only.', 'r']);
     var h = '';
-    h += '<section class="section" id="g-picks"><div class="sec-head"><h2><span class="num">G1</span>Heist picks</h2></div><p class="intro">Vehicles that earn their spot for robberies. Full locations are in the list below; ticks there count here too.</p><div class="grid">' + renderCard({ title: 'Worth grabbing early', conf: 'v', wide: true, notes: pickNotes }) + '</div></section>';
+    h += '<section class="section" id="g-picks"><div class="sec-head"><h2><span class="num">G1</span>Picks</h2></div><p class="intro">Vehicles that earn their spot for robberies, then the best car for each job. Full locations are in the list below; ticks there count here too. Rankings and ratings: <a href="https://www.gtaboss.gg/gta-6/best-cars" target="_blank" rel="noopener">GTABoss Best Cars</a>.</p><div class="grid">' + renderCard({ title: 'Worth grabbing early', conf: 'v', wide: true, notes: pickNotes }) + renderCard({ title: 'Best car for each job', conf: 'r', wide: true, notes: JOBS }) + '</div>' + renderBest() + '</section>';
     h += '<section class="section" id="g-standouts"><div class="sec-head"><h2><span class="num">G2</span>Standout vehicles</h2></div>';
     h += '<p class="intro">All 281 one-of-a-kind vehicles, in the game\'s own 25 sets. Tick <b>Found</b> when you\'ve driven one and <b>Kept</b> once it\'s registered. Locations come from one guide site, so treat them as Unverified unless marked Verified; your own Found ticks count as checked. Story vehicles past your chapter are locked.</p>';
     h += '<div class="own" role="group" aria-labelledby="lbl-own"><span class="ctl-lbl" id="lbl-own">I own</span>' + ['ue', 'gtap', 'pre'].map(function (k) { return '<button type="button" class="pill" data-own="' + k + '" aria-pressed="' + state.own[k] + '">' + EDS[k] + '</button>'; }).join('') + '</div>';
@@ -1921,6 +2070,8 @@ footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
   gEl.addEventListener('input', function (e) { if (e.target.id === 'soQ') { gf.q = e.target.value.trim().toLowerCase(); renderSoList(); } });
   gEl.addEventListener('toggle', function (e) { var d = e.target; if (d.classList && d.classList.contains('vset') && !gf.q && !gf.type && !gf.area) gf.open[d.getAttribute('data-set')] = d.open; }, true);
   gEl.addEventListener('click', function (e) {
+    var fb = e.target.closest ? e.target.closest('[data-find]') : null;
+    if (fb) { findStandout(fb.getAttribute('data-find')); return; }
     var p = e.target.closest ? e.target.closest('[data-own]') : null;
     if (p) { var k = p.getAttribute('data-own'); state.own[k] = !state.own[k]; save(); p.setAttribute('aria-pressed', String(state.own[k])); renderSoList(); renderGarList(); }
   });
